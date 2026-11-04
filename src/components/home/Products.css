@@ -1,0 +1,1030 @@
+/* ==========================================================================
+   CH DIGITAL SOLUTIONS — PRODUCTS SECTION (APPLE-INSPIRED BENTO SHOWCASE)
+   Scoped to .chds-products
+   ========================================================================== */
+
+.chds-products {
+  --prod-bg: var(--bg-primary);
+  --prod-surface-light: #ffffff;
+  --prod-surface-dark: #111111;
+  --prod-text-main: var(--text-primary);
+  --prod-text-muted: var(--text-secondary);
+  --prod-border-light: var(--border-subtle);
+  --prod-border-dark: var(--border-subtle);
+  --prod-radius: 28px;
+
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding-top: clamp(64px, 7vw, 104px);
+  padding-bottom: clamp(72px, 8vw, 120px);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+[data-theme="dark"] .chds-products {
+  --prod-bg: var(--bg-primary);
+  --prod-border-light: rgba(255, 255, 255, 0.10);
+  --prod-border-dark: rgba(255, 255, 255, 0.14);
+}
+
+/* ── Section Header ── */
+.chds-products__header {
+  width: min(100% - 40px, 920px);
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.chds-products__eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #767676;
+  margin-bottom: 14px;
+}
+
+.chds-products__title {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  font-size: clamp(2.15rem, 4.2vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  color: var(--prod-text-main);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .chds-products__title {
+    white-space: nowrap;
+  }
+}
+
+[data-theme="dark"] .chds-products__title {
+  color: #ffffff;
+}
+
+.chds-products__description {
+  max-width: 680px;
+  margin: 16px auto 0;
+  font-size: clamp(0.98rem, 1.35vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--prod-text-muted);
+  font-weight: 400;
+}
+
+[data-theme="dark"] .chds-products__description {
+  color: #8e8e93;
+}
+
+/* ── Bento Grid ── */
+.chds-products__grid {
+  width: min(100% - 40px, 1340px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* ── Base Card ── */
+.chds-product-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--prod-radius);
+  overflow: hidden;
+  display: flex;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  min-height: 380px;
+}
+
+.chds-product-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Card: Light Variant */
+.chds-product-card--light {
+  background:
+    radial-gradient(ellipse at 80% 80%, rgba(0, 0, 0, 0.03) 0%, transparent 60%),
+    linear-gradient(135deg, #ffffff 0%, #fafaf8 60%, #f4f4f0 100%);
+  border: 1px solid var(--prod-border-light);
+}
+
+.chds-product-card--light:hover {
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+[data-theme="dark"] .chds-product-card--light {
+  background:
+    radial-gradient(ellipse at 80% 80%, rgba(255, 255, 255, 0.04) 0%, transparent 60%),
+    linear-gradient(135deg, #1c1c1e 0%, #171719 60%, #121214 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .chds-product-card--light:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Card: Dark Variant (Dark Mode default) */
+.chds-product-card--dark {
+  background:
+    radial-gradient(ellipse at 80% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 65%),
+    linear-gradient(135deg, #161616 0%, #0d0d0d 60%, #070707 100%);
+  border: 1px solid var(--prod-border-dark);
+  color: #ffffff;
+}
+
+.chds-product-card--dark:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Card: Dark Variant in Light Mode (Fully adapts to Light Theme) */
+:root:not([data-theme="dark"]) .chds-product-card--dark,
+[data-theme="light"] .chds-product-card--dark {
+  background:
+    radial-gradient(ellipse at 80% 50%, rgba(0, 0, 0, 0.025) 0%, transparent 65%),
+    linear-gradient(135deg, #ffffff 0%, #fafaf8 60%, #f4f4f0 100%) !important;
+  border: 1px solid var(--prod-border-light) !important;
+  color: #0c0c0e !important;
+}
+
+:root:not([data-theme="dark"]) .chds-product-card--dark:hover,
+[data-theme="light"] .chds-product-card--dark:hover {
+  border-color: rgba(0, 0, 0, 0.16) !important;
+}
+
+:root:not([data-theme="dark"]) .chds-product-card--dark .chds-product-card__title,
+[data-theme="light"] .chds-product-card--dark .chds-product-card__title {
+  color: #0c0c0e !important;
+}
+
+:root:not([data-theme="dark"]) .chds-product-card--dark .chds-product-card__desc,
+[data-theme="light"] .chds-product-card--dark .chds-product-card__desc {
+  color: #4a4a4e !important;
+}
+
+:root:not([data-theme="dark"]) .chds-product-card--dark .chds-product-card__btn,
+[data-theme="light"] .chds-product-card--dark .chds-product-card__btn {
+  background: #121214 !important;
+  color: #ffffff !important;
+  border: 1px solid #121214 !important;
+}
+
+:root:not([data-theme="dark"]) .chds-product-card--dark .chds-product-card__btn:hover,
+[data-theme="light"] .chds-product-card--dark .chds-product-card__btn:hover {
+  background: #27272a !important;
+  border-color: #27272a !important;
+}
+
+:root:not([data-theme="dark"]) .chds-product-card--dark .chds-feature-item,
+[data-theme="light"] .chds-product-card--dark .chds-feature-item {
+  color: #4a4a4e !important;
+}
+
+:root:not([data-theme="dark"]) .chds-product-card--dark .chds-feature-icon,
+[data-theme="light"] .chds-product-card--dark .chds-feature-icon {
+  background: rgba(0, 0, 0, 0.05) !important;
+  color: #222222 !important;
+}
+
+/* Featured Card (ClassControl spans full width) */
+.chds-product-card--featured {
+  grid-column: 1 / -1;
+  min-height: 440px;
+}
+
+/* ── Card Left Info Content ── */
+.chds-product-card__info {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 3.5vw, 42px);
+  max-width: 440px;
+  flex-shrink: 0;
+}
+
+.chds-product-card--featured .chds-product-card__info {
+  max-width: 420px;
+}
+
+.chds-product-card__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.chds-product-card__icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.chds-product-card__icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.chds-product-card__title {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  font-size: clamp(1.45rem, 2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.chds-product-card--light .chds-product-card__title {
+  color: #0c0c0e;
+}
+
+[data-theme="dark"] .chds-product-card--light .chds-product-card__title {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .chds-product-card--dark .chds-product-card__title {
+  color: #ffffff;
+}
+
+.chds-product-card__desc {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  margin: 0 0 24px;
+  font-weight: 400;
+}
+
+.chds-product-card--light .chds-product-card__desc {
+  color: #4a4a4e;
+}
+
+[data-theme="dark"] .chds-product-card--light .chds-product-card__desc {
+  color: #a0a0a5;
+}
+
+[data-theme="dark"] .chds-product-card--dark .chds-product-card__desc {
+  color: #9c9c9e;
+}
+
+/* ── CTA Buttons ── */
+.chds-product-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 550;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  text-decoration: none;
+  width: fit-content;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+/* Light Card Button: Pill with subtle border */
+.chds-product-card--light .chds-product-card__btn {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.chds-product-card--light .chds-product-card__btn:hover {
+  background: #f4f4f4;
+  transform: translateY(-2px);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .chds-product-card--light .chds-product-card__btn {
+  background: #242426;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Dark Card Button: Crisp White Pill (Dark Theme) */
+[data-theme="dark"] .chds-product-card--dark .chds-product-card__btn {
+  background: #ffffff;
+  color: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .chds-product-card--dark .chds-product-card__btn:hover {
+  background: #e8e8e8;
+  transform: translateY(-2px);
+}
+
+.chds-product-card__btn-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.chds-product-card__btn:hover .chds-product-card__btn-arrow {
+  transform: translateX(3px);
+}
+
+/* ── Card Visual Area ── */
+.chds-product-card__visual {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* ── Featured Panel (ClassControl) Mockup & Features ── */
+.chds-featured-visual {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.chds-featured-laptop-wrap {
+  flex: 1;
+  max-width: 580px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.chds-laptop-mockup {
+  width: 100%;
+  position: relative;
+  transform: rotateY(-6deg) rotateX(4deg);
+  transition: transform 0.4s ease;
+}
+
+.chds-product-card:hover .chds-laptop-mockup {
+  transform: rotateY(-3deg) rotateX(2deg) translateY(-4px);
+}
+
+.chds-laptop-screen {
+  background: #0f0f11;
+  border-radius: 14px 14px 0 0;
+  border: 2px solid #28282e;
+  border-bottom: none;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  padding: 8px 10px 10px;
+}
+
+.chds-laptop-notch {
+  width: 48px;
+  height: 4px;
+  background: #1e1e24;
+  border-radius: 4px;
+  margin: 0 auto 6px;
+}
+
+.chds-laptop-ui {
+  background: #121216;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  color: #ffffff;
+}
+
+.chds-laptop-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: #17171d;
+}
+
+.chds-laptop-body {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  min-height: 200px;
+}
+
+.chds-laptop-sidebar {
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #141418;
+}
+
+.chds-laptop-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  color: #888894;
+  font-size: 9.5px;
+}
+
+.chds-laptop-nav-item--active {
+  background: rgba(10, 14, 142, 0.35);
+  color: #ffffff;
+  border: 1px solid rgba(129, 140, 248, 0.3);
+}
+
+.chds-laptop-content {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chds-laptop-greeting {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f0f0f4;
+}
+
+.chds-laptop-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.chds-laptop-metric-card {
+  background: #1a1a22;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.chds-laptop-metric-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.chds-laptop-metric-lbl {
+  font-size: 8.5px;
+  color: #82828e;
+}
+
+.chds-laptop-chart-card {
+  background: #1a1a22;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-top: 2px;
+}
+
+.chds-laptop-base {
+  height: 12px;
+  background: linear-gradient(180deg, #d4d4d8 0%, #9ca3af 100%);
+  border-radius: 0 0 16px 16px;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.chds-laptop-base::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 3px;
+  background: #6b7280;
+  border-radius: 0 0 4px 4px;
+}
+
+/* Feature List on ClassControl & Custom Solutions */
+.chds-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 12px;
+  flex-shrink: 0;
+}
+
+.chds-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4a4a4e;
+}
+
+[data-theme="dark"] .chds-feature-item {
+  color: #a0a0a5;
+}
+
+[data-theme="dark"] .chds-product-card--dark .chds-feature-item {
+  color: #9e9ea2;
+}
+
+.chds-feature-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.05);
+  color: #222222;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .chds-feature-icon {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .chds-product-card--dark .chds-feature-icon {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* Custom Solutions Icon Box */
+.chds-product-card__icon-box--custom {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+[data-theme="light"] .chds-product-card__icon-box--custom,
+:root:not([data-theme="dark"]) .chds-product-card__icon-box--custom {
+  background: rgba(0, 0, 0, 0.06) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  color: #121214 !important;
+}
+
+/* ── Panel 2: Nexamify Dual Phones ── */
+.chds-nexamify-visual {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chds-phone-mockup {
+  position: absolute;
+  width: 175px;
+  height: 290px;
+  border-radius: 28px;
+  background: #09090b;
+  border: 3px solid #27272a;
+  padding: 8px;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+[data-theme="light"] .chds-phone-mockup,
+:root:not([data-theme="dark"]) .chds-phone-mockup {
+  background: #ffffff !important;
+  border-color: #e4e4e7 !important;
+}
+
+[data-theme="light"] .chds-phone-screen,
+:root:not([data-theme="dark"]) .chds-phone-screen {
+  background: #f8f8f6 !important;
+  color: #18181b !important;
+}
+
+[data-theme="light"] .chds-phone-island,
+:root:not([data-theme="dark"]) .chds-phone-island {
+  background: #18181b !important;
+}
+
+.chds-phone-mockup--left {
+  left: 20px;
+  top: 15px;
+  transform: rotate(-5deg);
+  z-index: 2;
+}
+
+.chds-phone-mockup--right {
+  right: 25px;
+  top: 5px;
+  transform: rotate(6deg) scale(0.96);
+  z-index: 1;
+}
+
+.chds-product-card:hover .chds-phone-mockup--left {
+  transform: rotate(-3deg) translateY(-6px);
+}
+
+.chds-product-card:hover .chds-phone-mockup--right {
+  transform: rotate(4deg) translateY(-4px) scale(0.98);
+}
+
+.chds-phone-screen {
+  width: 100%;
+  height: 100%;
+  background: #121216;
+  border-radius: 20px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 10px;
+}
+
+.chds-phone-island {
+  width: 44px;
+  height: 10px;
+  background: #000000;
+  border-radius: 9999px;
+  margin: 0 auto 4px;
+}
+
+/* ── Panel 3: Outvia Phone & Branching Chips ── */
+.chds-outvia-visual {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+}
+
+.chds-outvia-phone {
+  width: 180px;
+  height: 295px;
+  border-radius: 28px;
+  background: #0a0a0c;
+  border: 3px solid #222228;
+  padding: 8px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+  transition: transform 0.4s ease;
+}
+
+.chds-product-card:hover .chds-outvia-phone {
+  transform: translateY(-4px);
+}
+
+.chds-outvia-screen {
+  width: 100%;
+  height: 100%;
+  background: #0b141a;
+  border-radius: 20px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chds-wa-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #1f2c34;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: #e9edef;
+  font-size: 9.5px;
+}
+
+.chds-wa-bubble {
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 8.5px;
+  max-width: 90%;
+  line-height: 1.35;
+}
+
+.chds-wa-bubble--user {
+  background: #1f2c34;
+  color: #d1d7db;
+  align-self: flex-start;
+}
+
+.chds-wa-bubble--bot {
+  background: #005c4b;
+  color: #e9edef;
+  align-self: flex-end;
+}
+
+.chds-wa-action-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.chds-wa-pill {
+  background: rgba(255, 255, 255, 0.1);
+  color: #53bdeb;
+  border-radius: 4px;
+  padding: 4px;
+  text-align: center;
+  font-size: 8px;
+}
+
+.chds-outvia-branches {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.chds-branch-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #4a4a4e;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="dark"] .chds-branch-badge {
+  background: rgba(30, 30, 34, 0.7);
+  color: #d1d1d6;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.chds-wa-floating-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+  margin-bottom: 2px;
+}
+
+/* ── Panel 4: Cafe QR Tablet Menu Mockup ── */
+.chds-cafeqr-visual {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.chds-cafeqr-device {
+  width: 280px;
+  height: 250px;
+  background: #111113;
+  border: 3px solid #2a2a30;
+  border-radius: 20px;
+  padding: 6px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+  display: flex;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+.chds-product-card:hover .chds-cafeqr-device {
+  transform: translateY(-4px) rotate(1deg);
+}
+
+.chds-cafeqr-screen {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  overflow: hidden;
+}
+
+.chds-cafeqr-menu {
+  background: #18181b;
+  padding: 10px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chds-cafeqr-menu-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: #f43f5e;
+}
+
+.chds-cafeqr-items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.chds-cafeqr-item-card {
+  background: #27272a;
+  border-radius: 6px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.chds-cafeqr-item-img {
+  width: 100%;
+  height: 32px;
+  background: #3f3f46;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.chds-cafeqr-qr-panel {
+  background: #fafaf9;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.chds-cafeqr-code-box {
+  width: 64px;
+  height: 64px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Panel 5: Custom Solutions (3D Architectural Glass Cubes) ── */
+.chds-custom-visual {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+}
+
+.chds-cubes-canvas {
+  flex: 1;
+  height: 260px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chds-glass-cubes-svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  overflow: visible;
+  transition: transform 0.4s ease;
+}
+
+[data-theme="light"] .chds-glass-cubes-svg polygon,
+:root:not([data-theme="dark"]) .chds-glass-cubes-svg polygon {
+  stroke: rgba(0, 0, 0, 0.22) !important;
+}
+
+[data-theme="light"] .chds-glass-cubes-svg circle,
+:root:not([data-theme="dark"]) .chds-glass-cubes-svg circle {
+  fill: #18181b !important;
+}
+
+[data-theme="light"] .chds-glass-cubes-svg line,
+:root:not([data-theme="dark"]) .chds-glass-cubes-svg line {
+  stroke: rgba(0, 0, 0, 0.2) !important;
+}
+
+.chds-product-card:hover .chds-glass-cubes-svg {
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* ── Responsive Refinements ── */
+@media (max-width: 1100px) {
+  .chds-product-card--featured {
+    flex-direction: column;
+  }
+
+  .chds-product-card--featured .chds-product-card__info {
+    max-width: 100%;
+  }
+
+  .chds-featured-visual {
+    flex-direction: column;
+    padding-bottom: 20px;
+  }
+
+  .chds-feature-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .chds-products__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .chds-product-card {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .chds-product-card__info {
+    max-width: 100%;
+    padding: 28px 24px 16px;
+  }
+
+  .chds-product-card__visual {
+    min-height: 260px;
+    padding: 10px 20px 24px;
+  }
+
+  .chds-featured-laptop-wrap {
+    max-width: 100%;
+  }
+
+  .chds-laptop-mockup {
+    transform: none;
+  }
+
+  .chds-product-card:hover .chds-laptop-mockup {
+    transform: translateY(-4px);
+  }
+
+  .chds-phone-mockup--left {
+    left: 10px;
+  }
+
+  .chds-phone-mockup--right {
+    right: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .chds-products {
+    padding-top: 48px;
+    padding-bottom: 60px;
+  }
+
+  .chds-products__header {
+    margin-bottom: 32px;
+  }
+
+  .chds-product-card {
+    border-radius: 20px;
+  }
+
+  .chds-product-card__info {
+    padding: 22px 18px 14px;
+  }
+
+  .chds-product-card__visual {
+    padding: 8px 12px 20px;
+    min-height: 240px;
+  }
+
+  .chds-featured-laptop-wrap {
+    width: 100%;
+  }
+
+  .chds-feature-list {
+    display: none;
+  }
+
+  .chds-outvia-branches {
+    display: none;
+  }
+
+  .chds-custom-visual .chds-feature-list {
+    display: none;
+  }
+}

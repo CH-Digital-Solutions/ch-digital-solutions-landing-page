@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Mail, Phone, ArrowRight } from 'lucide-react'
+import { Instagram, Youtube, ChevronRight } from 'lucide-react'
 
-const DARK_LOGO  = '/ch_logo_d.webp'
+const DARK_LOGO = '/ch_logo_d.webp'
 const LIGHT_LOGO = '/CH black color logo with transparent background.svg'
 
 function getTheme() {
-  return document.documentElement.getAttribute('data-theme') || 'light'
+  if (typeof document !== 'undefined') {
+    return document.documentElement.getAttribute('data-theme') || 'light'
+  }
+  return 'light'
 }
 
 export default function Footer() {
@@ -23,163 +26,191 @@ export default function Footer() {
 
   const logoSrc = theme === 'dark' ? DARK_LOGO : LIGHT_LOGO
 
-  const services = [
-    { label: 'Website Development', href: '/website-development-company-mumbai' },
-    { label: 'Custom Software', href: '/custom-software-development-mumbai' },
-    { label: 'Mobile App Development', href: '/mobile-app-development-mumbai' },
-    { label: 'E-Commerce Development', href: '/ecommerce-website-development-mumbai' },
-    { label: 'ERP Software', href: '/erp-software-development-mumbai' },
-    { label: 'WhatsApp Automation', href: '/whatsapp-automation' },
-    { label: 'AI Calling Agent', href: '/ai-calling-agent' },
-  ]
-
-  const quickLinks = [
-    { label: 'Home', href: '/' },
-    { label: 'Services', href: '/#services' },
-    { label: 'Our Work', href: '/#work' },
-    { label: 'Contact Us', href: '/#contact' },
-  ]
-
-  const resources = [
-    { label: 'E-Commerce App Costs', href: '/blog/cost-of-ecommerce-app-development-mumbai' },
-    { label: 'Why Startups Need ERPs', href: '/blog/why-startups-need-custom-erp-software' },
-    { label: 'WhatsApp Automation Guide', href: '/blog/whatsapp-automation-for-small-business-india' },
-    { label: 'Ultimate Software Guide', href: '/blog/ultimate-guide-to-custom-software' },
-    { label: 'Website Cost in Mumbai', href: '/website-development-cost-mumbai' },
-    { label: 'Cost of Custom Software', href: '/cost-of-custom-software-development-india' },
-    { label: 'React vs WordPress', href: '/react-vs-wordpress-for-startups' },
-    { label: 'E-Commerce Guide', href: '/how-to-build-ecommerce-website' },
-    { label: 'ERP for Small Business', href: '/erp-software-for-small-business' },
-  ]
-
   return (
-    <footer
-      className="w-full jakarta"
-      style={{
-        background: 'var(--footer-bg)',
-        borderTop: '1px solid var(--footer-border)',
-      }}
-    >
-      {/* ── Main footer grid ── */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 lg:px-20 xl:px-28 pt-14 pb-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+    <footer className="w-full bg-[var(--bg-primary)] px-4 sm:px-6 lg:px-8 py-8 md:py-12 transition-colors">
+      <div className="max-w-6xl mx-auto bg-[var(--bg-card)] border border-[var(--border-color)] rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 lg:px-10 lg:py-7 transition-colors">
 
-          {/* ── Brand column ── */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Link to="/" className="inline-flex items-center gap-3 mb-5 group">
-              <img loading="lazy" src={logoSrc} width="48" height="48" className="w-10 transition-opacity duration-200" alt="CH Digital Solutions Logo" />
+        {/* ══════════════════════════════════════════════════════════
+            DESKTOP VIEW (matches desktop photo)
+            ══════════════════════════════════════════════════════════ */}
+        <div className="hidden md:block">
+          {/* Top Row: Brand | Links | Socials */}
+          <div className="flex items-center justify-between gap-6">
+            
+            {/* Brand Mark */}
+            <Link to="/" className="inline-flex items-center gap-3 shrink-0 group">
+              <img
+                loading="lazy"
+                src={logoSrc}
+                width="36"
+                height="36"
+                className="w-9 h-9 object-contain transition-opacity duration-200"
+                alt="CH Digital Solutions Logo"
+              />
+              <div className="h-7 w-[1px] bg-[var(--border-color)]" />
               <div className="flex flex-col leading-none">
-                <span className="text-[18px] font-semibold outfit text-[var(--text-primary)]">CH Digital</span>
-                <span className="text-xs font-light pl-0.5 text-[var(--text-primary)]">Solutions</span>
+                <span className="text-[17px] font-semibold jakarta text-[var(--text-primary)]">CH Digital</span>
+                <span className="text-xs font-light text-[var(--text-secondary)] mt-0.5">Solutions</span>
               </div>
             </Link>
-            {/* Contact info */}
-            <div className="flex flex-col gap-3 mt-6">
-              <a
-                href="tel:9022863917"
-                className="flex items-center gap-2.5 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inter group"
+
+            {/* Center Navigation Links */}
+            <nav className="flex items-center gap-7 lg:gap-9 text-sm font-medium inter text-[var(--text-secondary)]" aria-label="Footer Navigation">
+              <a href="/#home" className="hover:text-[var(--text-primary)] transition-colors">Home</a>
+              <a href="/#services" className="hover:text-[var(--text-primary)] transition-colors">Services</a>
+              <a href="/#work" className="hover:text-[var(--text-primary)] transition-colors">Our Work</a>
+              
+              {/* Blogs Pill Button */}
+              <Link
+                to="/blog"
+                className="px-4 py-1.5 rounded-full bg-[var(--bg-hover)] border border-[var(--border-color)] text-[var(--text-primary)] font-semibold text-sm hover:border-[var(--border-hover)] transition-all"
               >
-                <Phone className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors shrink-0" />
-                9022863917 / 9313108560
+                Blogs
+              </Link>
+
+              <a href="/#contact" data-open-contact="true" className="hover:text-[var(--text-primary)] transition-colors cursor-pointer">Contact</a>
+            </nav>
+
+            {/* Social Icons */}
+            <div className="flex items-center gap-3 shrink-0">
+              <div className="h-6 w-[1px] bg-[var(--border-color)] mr-1" />
+              
+              {/* LinkedIn */}
+              <a
+                href="https://www.linkedin.com/company/ch-digital-solutions"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="w-8 h-8 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-all"
+              >
+                <span className="font-bold text-xs tracking-tighter">in</span>
               </a>
+
+              {/* Instagram */}
               <a
-                href="mailto:chdigitalsolutions2025@gmail.com"
-                className="flex items-center gap-2.5 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inter group"
+                href="https://www.instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-8 h-8 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-all"
               >
-                <Mail className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors shrink-0" />
-                chdigitalsolutions2025@gmail.com
+                <Instagram size={15} />
+              </a>
+
+              {/* YouTube */}
+              <a
+                href="https://www.youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="w-8 h-8 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-all"
+              >
+                <Youtube size={15} />
               </a>
             </div>
+
           </div>
 
-          {/* ── Quick Links ── */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)] inter mb-5">
-              Quick Links
-            </h3>
-            <ul className="flex flex-col gap-3">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inter flex items-center gap-1.5 group"
-                  >
-                    <ArrowRight className="w-3 h-3 opacity-0 -translate-x-1.5 group-hover:opacity-60 group-hover:translate-x-0 transition-all duration-200 shrink-0" />
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          {/* Divider */}
+          <div className="border-t border-[var(--border-color)] mt-6 pt-5 flex items-center justify-between text-xs text-[var(--text-muted)] font-light inter">
+            <p>© {new Date().getFullYear()} CH Digital Solutions. All rights reserved.</p>
+            <div className="flex items-center gap-3">
+              <Link to="/terms" className="hover:text-[var(--text-primary)] transition-colors">Terms &amp; Conditions</Link>
+              <span className="text-[var(--border-color)] select-none">|</span>
+              <Link to="/privacy-policy" className="hover:text-[var(--text-primary)] transition-colors">Privacy Policy</Link>
+            </div>
           </div>
-
-          {/* ── Services ── */}
-          <div className="sm:col-span-1 lg:col-span-1">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)] inter mb-5">
-              Services
-            </h3>
-            <ul className="flex flex-col gap-3">
-              {services.map((service) => (
-                <li key={service.label}>
-                  <Link
-                    to={service.href}
-                    className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inter flex items-center gap-1.5 group"
-                  >
-                    <ArrowRight className="w-3 h-3 opacity-0 -translate-x-1.5 group-hover:opacity-60 group-hover:translate-x-0 transition-all duration-200 shrink-0" />
-                    {service.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* ── Resources (Blog) ── */}
-          <div className="sm:col-span-1 lg:col-span-1">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)] inter mb-5">
-              Resources
-            </h3>
-            <ul className="flex flex-col gap-3">
-              {resources.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    to={link.href}
-                    className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors inter flex items-center gap-1.5 group"
-                  >
-                    <ArrowRight className="w-3 h-3 opacity-0 -translate-x-1.5 group-hover:opacity-60 group-hover:translate-x-0 transition-all duration-200 shrink-0" />
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
         </div>
-      </div>
 
-      {/* ── Bottom bar ── */}
-      <div
-        className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 lg:px-20 xl:px-28 py-5 flex flex-col sm:flex-row items-center justify-between gap-3"
-        style={{ borderTop: '1px solid var(--footer-border)' }}
-      >
-        <p className="text-xs font-light text-[var(--text-muted)] inter text-center sm:text-left">
-          © {new Date().getFullYear()} CH Digital Solutions. All rights reserved.
-        </p>
+        {/* ══════════════════════════════════════════════════════════
+            MOBILE VIEW (matches mobile photo)
+            ══════════════════════════════════════════════════════════ */}
+        <div className="block md:hidden">
+          {/* Top Brand Mark */}
+          <Link to="/" className="inline-flex items-center gap-3 group mb-5">
+            <img
+              loading="lazy"
+              src={logoSrc}
+              width="36"
+              height="36"
+              className="w-9 h-9 object-contain transition-opacity duration-200"
+              alt="CH Digital Solutions Logo"
+            />
+            <div className="h-7 w-[1px] bg-[var(--border-color)]" />
+            <div className="flex flex-col leading-none">
+              <span className="text-[17px] font-semibold jakarta text-[var(--text-primary)]">CH Digital</span>
+              <span className="text-xs font-light text-[var(--text-secondary)] mt-0.5">Solutions</span>
+            </div>
+          </Link>
 
-        {/* Legal links */}
-        <div className="flex items-center gap-1 inter">
-          <Link
-            to="/terms"
-            className="text-xs font-light text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors px-3 py-1 rounded-md hover:bg-[var(--accent-light)]"
-          >
-            Terms & Conditions
-          </Link>
-          <span className="text-[var(--footer-border)] text-xs select-none">|</span>
-          <Link
-            to="/privacy-policy"
-            className="text-xs font-light text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors px-3 py-1 rounded-md hover:bg-[var(--accent-light)]"
-          >
-            Privacy Policy
-          </Link>
+          {/* Navigation Stack */}
+          <nav className="flex flex-col gap-3 my-4 text-sm font-medium inter text-[var(--text-primary)]" aria-label="Mobile Footer Navigation">
+            <a href="/#home" className="py-1 hover:text-[var(--text-secondary)] transition-colors">Home</a>
+            <a href="/#services" className="py-1 hover:text-[var(--text-secondary)] transition-colors">Services</a>
+            <a href="/#work" className="py-1 hover:text-[var(--text-secondary)] transition-colors">Our Work</a>
+            
+            {/* Mobile Blogs Pill with Chevron */}
+            <Link
+              to="/blog"
+              className="flex items-center justify-between w-full px-4 py-2.5 rounded-full bg-[var(--bg-hover)] border border-[var(--border-color)] text-[var(--text-primary)] font-semibold text-sm my-0.5 transition-all"
+            >
+              <span>Blogs</span>
+              <ChevronRight size={16} className="text-[var(--text-muted)]" />
+            </Link>
+
+            <a href="/#contact" data-open-contact="true" className="py-1 hover:text-[var(--text-secondary)] transition-colors cursor-pointer">Contact</a>
+          </nav>
+
+          {/* Divider */}
+          <div className="border-t border-[var(--border-color)] my-5" />
+
+          {/* Centered Social Icons */}
+          <div className="flex items-center justify-center gap-3 mb-5">
+            {/* LinkedIn */}
+            <a
+              href="https://www.linkedin.com/company/ch-digital-solutions"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="w-9 h-9 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-all"
+            >
+              <span className="font-bold text-xs tracking-tighter">in</span>
+            </a>
+
+            {/* Instagram */}
+            <a
+              href="https://www.instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="w-9 h-9 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-all"
+            >
+              <Instagram size={16} />
+            </a>
+
+            {/* YouTube */}
+            <a
+              href="https://www.youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+              className="w-9 h-9 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-all"
+            >
+              <Youtube size={16} />
+            </a>
+          </div>
+
+          {/* Copyright & Legal links */}
+          <div className="flex flex-col items-center gap-1.5 text-xs text-[var(--text-muted)] font-light inter text-center">
+            <p>© {new Date().getFullYear()} CH Digital Solutions. All rights reserved.</p>
+            <div className="flex items-center gap-2 mt-0.5">
+              <Link to="/terms" className="hover:text-[var(--text-primary)] transition-colors">Terms &amp; Conditions</Link>
+              <span className="text-[var(--border-color)] select-none">|</span>
+              <Link to="/privacy-policy" className="hover:text-[var(--text-primary)] transition-colors">Privacy Policy</Link>
+            </div>
+          </div>
         </div>
+
       </div>
     </footer>
   )

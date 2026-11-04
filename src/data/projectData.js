@@ -29,7 +29,7 @@ export const projects = [
             quote: 'CH Digital Solutions transformed our business. The website they built perfectly captures our brand and our customers love the shopping experience. Orders have increased significantly since launch.',
             author: 'BloomTale Team',
             role: 'Founder, BloomTale',
-            logo: '/workCover/BloomTale.webp'
+            logo: '/workCover/Logos/bloomtale-logo.svg'
         }
     },
     {
@@ -55,9 +55,6 @@ export const projects = [
             '/workCover/STMS/stms-localprofile.webp',
             '/workCover/STMS/stms-payment.webp',
             '/workCover/STMS/stms-setting.webp',
-
-
-
         ],
         intro: 'STMS-Super Imli Traders Management System is a powerful management system built specifically for Tamarind, designed to centralize and streamline their day-to-day operations with an intuitive and modern digital platform.',
         problem: 'Super Imli Traders was managing their operations through scattered manual processes using paper and pen, causing inefficiencies, data inconsistencies, and a lack of real-time visibility into key business metrics.',
@@ -66,7 +63,7 @@ export const projects = [
             quote: 'The STMS platform built by CH Digital Solutions has completely transformed how we manage our operations at Tamarind. It\'s intuitive, fast, and has saved us countless hours every week.',
             author: 'STMS Team',
             role: 'Founder, STMS',
-            logo: '/workCover/STMS/STMS.webp'
+            logo: '/workCover/Logos/stms-logo.svg'
         }
     },
     {
@@ -96,7 +93,138 @@ export const projects = [
             quote: 'Having this system really made a huge difference for us. Managing our classes used to be a lot of work, but now keeping track of attendance, fees, and new admissions is just easy and saves us so much time.',
             author: 'Saif sir',
             role: 'Founder, MindSeeds Tutorials',
-            logo: '/workCover/Mindseed.svg'
+            logo: '/workCover/Logos/mindseeds-logo.svg'
+        }
+    },
+    {
+        id: 4,
+        slug: 'dreamers-classes',
+        name: 'Dreamers Classes',
+        category: 'Coaching ERP & Management',
+        shortDesc: 'A unified coaching ERP built for Dreamers Classes to manage batch admissions, daily attendance, split-fee installments, teacher assignments, and video lectures.',
+        coverImage: '/workCover/Logos/dreamers-logo.svg',
+        projectDetailImage: '/Coverpage/Dreamers Classes Mockup.webp',
+        link: 'https://dreamersclasses.in/',
+        hideLink: true,
+        techStack: ['React.js', 'Tailwind CSS', 'Node.js', 'MongoDB', 'Express.js', 'REST APIs'],
+        clientName: 'Dreamers Classes',
+        duration: '6 weeks',
+        teamSize: '4 developers',
+        screenshots: [
+            '/workCover/Dreamers/dashboard.webp',
+            '/workCover/Dreamers/student-portal.webp',
+            '/workCover/Dreamers/fee-management.webp',
+            '/workCover/Dreamers/attendance.webp',
+            '/workCover/Dreamers/teachers.webp',
+            '/workCover/Dreamers/video-lectures.webp',
+            '/workCover/Dreamers/payment-record.webp',
+            '/workCover/Dreamers/student-attendance-log.webp'
+        ],
+        intro: 'Dreamers Classes is an end-to-end educational ERP platform built specifically for Dreamers Classes to streamline administration, manage coaching operations, and provide seamless access to digital learning resources across grades 5th to 12th Commerce.',
+        problem: 'Dreamers Classes was experiencing operational friction as student enrollments grew. Tracking split-fee installment payments, recording daily student attendance across multiple classrooms, calculating outstanding student dues, and coordinating video lecture distribution were handled across disparate paper logs and WhatsApp groups, causing tracking errors and administrative burden.',
+        solution: 'We engineered a comprehensive coaching management system featuring automated enrollment tracking, an interactive fee panel with instant installment logging, student-wise attendance records with percentage rate calculations, teacher assignment logs, and a dedicated video lecture publishing module organized by class, subject, and chapter.',
+        testimonial: {
+            quote: 'The ERP platform developed by CH Digital Solutions has completely streamlined how our coaching institute operates. From tracking student fee dues to roll-call attendance and video lectures, everything is organized and easily manageable.',
+            author: 'Dreamers Classes Team',
+            role: 'Director, Dreamers Classes',
+            logo: '/workCover/Logos/dreamers-logo.svg'
+        }
+    },
+    {
+        id: 5,
+        slug: 'muntazar-classes',
+        name: 'Muntazar Classes',
+        category: 'Educational Institute Website',
+        shortDesc: 'A dynamic, high-performance web platform for Govandi’s premier coaching institute, featuring course directories, board topper showcases, event galleries, and automated admission inquiries.',
+        coverImage: '/workCover/Logos/muntazar-logo.svg',
+        projectDetailImage: '/Coverpage/Muntazar Classes Mockup.webp',
+        link: 'https://muntazarclasses.com/',
+        hideLink: true,
+        techStack: ['React.js', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Express.js'],
+        clientName: 'Muntazar Classes',
+        duration: '4 weeks',
+        teamSize: '3 developers',
+        screenshots: [
+            '/workCover/Muntazar/hero.webp',
+            '/workCover/Muntazar/founder-vision.webp',
+            '/workCover/Muntazar/felicitation-gallery.webp',
+            '/workCover/Muntazar/smart-classrooms.webp',
+            '/workCover/Muntazar/academic-programs.webp',
+            '/workCover/Muntazar/annual-events.webp'
+        ],
+        intro: 'Muntazar Classes is the official web platform for Govandi’s leading educational institute, founded in 2008 by Prof. Farman Raza Syed. Serving students across English, Hindi, and Urdu mediums for SSC, HSC, and Degree programs, the platform establishes a strong digital presence celebrating academic excellence and student success.',
+        problem: 'Despite over 18 years of excellence and 3000+ alumni, Muntazar Classes lacked a modern digital destination to showcase their board toppers, faculty credentials, smart classrooms, and annual felicitations. Prospective parents and students were unable to easily explore curriculums or book demo sessions online.',
+        solution: 'We designed and developed an inspiring, mobile-responsive web platform with dedicated Hindi and Urdu medium batch highlights, board topper achievement showcases, an interactive annual events and sports gallery, founder vision profiles, and quick-action demo booking CTAs that integrate directly with their inquiry team.',
+        testimonial: {
+            quote: 'Our new website perfectly represents the legacy and standards of Muntazar Classes. Parents and students from across Govandi can now easily learn about our faculty, view topper achievements, and connect with us online.',
+            author: 'Prof. Farman Raza Syed',
+            role: 'Founder & Director, Muntazar Classes',
+            logo: '/workCover/Logos/muntazar-logo.svg'
+        }
+    },
+    {
+        id: 6,
+        slug: 'zevika',
+        name: 'Zevika',
+        category: 'Inventory & Retail ERP',
+        shortDesc: 'A specialized business management and billing system built for Zevika Premium Fragrance to manage batch production, retail sales, customer credit ledgers (Udhaar), and vendor procurement.',
+        coverImage: '/workCover/Logos/zevika-logo.svg',
+        projectDetailImage: '/Coverpage/Zevika Mockup.webp',
+        link: 'https://zevika.in/',
+        hideLink: true,
+        techStack: ['React.js', 'Tailwind CSS', 'Node.js', 'MongoDB', 'Express.js', 'Chart.js'],
+        clientName: 'Zevika Fragrances',
+        duration: '6 weeks',
+        teamSize: '4 developers',
+        screenshots: [
+            '/workCover/Zevika/dashboard.webp',
+            '/workCover/Zevika/tax-invoice.webp',
+            '/workCover/Zevika/purchases.webp',
+            '/workCover/Zevika/sales-register.webp',
+            '/workCover/Zevika/reports-analytics.webp',
+            '/workCover/Zevika/raw-materials.webp',
+            '/workCover/Zevika/customer-udhaar.webp'
+        ],
+        intro: 'Zevika is a custom business ERP and point-of-sale system built for Zevika Premium Fragrance. Tailored for perfume manufacturing and distribution, it centralizes batch compounding, retail counter billing, wholesale orders, vendor purchases, and customer credit ledger (Udhaar) tracking.',
+        problem: 'The client operates both retail counter and bulk wholesale distribution of fragrances, bottles, and packaging. Managing fluctuating raw material costs, tracking pending customer credit (Udhaar) with due date reminders, generating GST-compliant A4/A5 invoices, and understanding net margins was burdensome with manual paper ledgers.',
+        solution: 'We developed an intuitive, mobile-first business ERP providing real-time sales revenue analytics, compound margin calculations, vendor purchase tracking for raw materials, instant A4 and A5 printable tax invoices with WhatsApp sharing, and an automated customer Udhaar ledger with one-tap payment reminders.',
+        testimonial: {
+            quote: 'The software CH Digital Solutions built for Zevika revolutionized our daily operations. We can generate tax invoices in seconds, monitor our batch compound margins, and follow up on customer udhaar effortlessly.',
+            author: 'Hammad Waris',
+            role: 'Founder, Zevika Fragrances',
+            logo: '/workCover/Logos/zevika-logo.svg'
+        }
+    },
+    {
+        id: 7,
+        slug: 'chhota-school',
+        name: 'Chhota School',
+        category: 'Preschool & Daycare Website',
+        shortDesc: 'A vibrant, child-friendly web portal designed for Chhota School to showcase playgroup curriculums, campus facilities, photo galleries, and facilitate parent school visit scheduling.',
+        coverImage: '/workCover/Logos/chhota-school-logo.svg',
+        projectDetailImage: '/Coverpage/Chhota School Mockup.webp',
+        link: 'https://chhotaschool.com/',
+        hideLink: true,
+        techStack: ['React.js', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Express.js'],
+        clientName: 'Chhota School (Decent Classes)',
+        duration: '4 weeks',
+        teamSize: '3 developers',
+        screenshots: [
+            '/workCover/ChhotaSchool/hero.webp',
+            '/workCover/ChhotaSchool/about-campus.webp',
+            '/workCover/ChhotaSchool/programs.webp',
+            '/workCover/ChhotaSchool/gallery.webp',
+            '/workCover/ChhotaSchool/facilities.webp',
+            '/workCover/ChhotaSchool/admissions.webp'
+        ],
+        intro: 'Chhota School is a delightful, accessible web platform built for Chhota School preschool and daycare. Designed to communicate warmth, creativity, and foundational play-based learning, the portal gives parents complete visibility into early education programs, campus safety, and daily student activities.',
+        problem: 'Chhota School wanted to modernize their parent outreach and admissions pipeline. Parents had limited visibility into classroom environments, curriculum structure for Playgroup, Nursery, Jr. KG, and Sr. KG, and required phone calls or physical visits simply to ask for preliminary details.',
+        solution: 'We built a cheerful, highly engaging responsive website featuring age-specific program guides, a real-life campus photo gallery of joyful student activities, clear facility safety credentials, and an effortless "Book a School Visit" workflow that allows parents to easily schedule campus walkthroughs.',
+        testimonial: {
+            quote: 'Parents love the new website! It is colorful, warm, and gives them complete confidence when enrolling their toddlers. The visit booking system has helped us welcome many new families this term.',
+            author: 'Chhota School Team',
+            role: 'Director, Chhota School',
+            logo: '/workCover/Logos/chhota-school-logo.svg'
         }
     }
 ]

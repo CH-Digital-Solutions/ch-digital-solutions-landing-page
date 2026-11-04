@@ -128,12 +128,15 @@ const HowToBuildEcommerceWebsite = () => {
                         platforms for startups and businesses.
                     </p>
 
-                    <a
-                        href="/#contact"
-                        className="bg-[var(--cta-bg)] text-[var(--cta-text)] px-6 py-3 rounded-lg font-semibold"
+                    <button
+                        type="button"
+                        onClick={() => openContactModal('Ecommerce Website Development')}
+                        data-open-contact="true"
+                        data-service="Ecommerce Website Development"
+                        className="bg-[var(--cta-bg)] text-[var(--cta-text)] px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base inline-flex items-center justify-center cursor-pointer hover:bg-[var(--cta-hover)] transition-all active:scale-[0.98]"
                     >
                         Contact Us
-                    </a>
+                    </button>
 
         </div>
         </div>

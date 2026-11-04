@@ -4,6 +4,7 @@ import frontMatter from 'front-matter'
 import Navbar from '../components/home/Navbar'
 import Footer from '../components/home/Footer'
 import SEO from '../components/SEO'
+import { openContactModal } from '../components/home/ContactModal'
 import { ArrowRight, Clock, User } from 'lucide-react'
 
 // Load all markdown blog files as raw strings
@@ -209,12 +210,14 @@ const BlogIndex = () => {
             <p className="text-[var(--text-muted)] mb-8 max-w-xl mx-auto">
               From website development to custom ERP systems, we help businesses in Mumbai and across India build powerful digital solutions.
             </p>
-            <Link
-              to="/#contact"
-              className="inline-block px-8 py-3 bg-[var(--cta-bg)] text-[var(--cta-text)] rounded-lg font-semibold hover:opacity-90 transition-opacity"
+            <button
+              type="button"
+              onClick={() => openContactModal()}
+              data-open-contact="true"
+              className="inline-flex items-center justify-center px-8 py-3.5 bg-[var(--cta-bg)] text-[var(--cta-text)] rounded-full font-semibold text-sm sm:text-base cursor-pointer hover:bg-[var(--cta-hover)] transition-all active:scale-[0.98]"
             >
               Get a Free Consultation
-            </Link>
+            </button>
           </div>
         </main>
         <Footer />

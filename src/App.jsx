@@ -3,8 +3,10 @@ import { useEffect, lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import ThemeToggle from './components/ThemeToggle'
+import ContactModal from './components/home/ContactModal'
 
 // Lazy-loaded routes — each page loads only when visited
+const Projects = lazy(() => import('./pages/Projects'))
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
 const WebsiteDevelopmentMumbai = lazy(() => import('./pages/WebsiteDevelopmentMumbai'))
 const ServiceLocation = lazy(() => import('./pages/ServiceLocation'))
@@ -49,10 +51,12 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <ThemeToggle />
+      <ContactModal />
+
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/project/:slug" element={<ProjectDetail />} />
           <Route path="/blog/:slug" element={<DynamicBlog />} />

@@ -118,12 +118,7 @@ function ProjectDetail() {
 
                     {/* Right: Project Info */}
                     <div className="flex-1 lg:ml-12">
-                        {/* Category Badge */}
-                        <div className="flex items-center gap-3 mb-4">
-                            <span className="bg-[var(--badge-bg)] text-[var(--badge-text)] text-xs inter font-medium px-3.5 py-1.5 rounded-full border border-[var(--badge-border)]">
-                                {project.category}
-                            </span>
-                        </div>
+
 
                         {/* Project Name */}
                         <h1 className="text-[var(--text-primary)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold jakarta leading-tight">

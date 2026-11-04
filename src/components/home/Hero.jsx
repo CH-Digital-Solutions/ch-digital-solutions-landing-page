@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { motion } from 'framer-motion'
+import './Hero.css'
 
 /* ── Animation variants ── */
 const container = {
@@ -72,9 +73,11 @@ function Hero() {
   const tickerItems = [...keywords, ...keywords]
 
   return (
-    <div
+    <section
+      id="home"
       ref={heroRef}
-      className='relative w-full min-h-screen md:min-h-0 lg:min-h-screen bg-[var(--bg-primary)] px-4 md:px-0 overflow-hidden'
+      className="relative w-full min-h-screen md:min-h-0 lg:min-h-screen bg-[var(--bg-primary)] px-4 md:px-0 overflow-hidden transition-colors"
+      aria-label="Introduction"
     >
       {/* Mouse spotlight */}
       <div ref={spotlightRef} className="hero-spotlight" style={{ opacity: 0 }} aria-hidden="true" />
@@ -84,30 +87,30 @@ function Hero() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 text-[var(--text-primary)] w-full min-h-screen md:min-h-0 md:py-28 lg:min-h-screen lg:py-0 flex flex-col justify-center items-center jakarta md:pt-50 lg:pt-14"
+        className="relative z-10 text-[var(--text-primary)] w-full min-h-screen md:min-h-0 md:py-28 lg:min-h-screen lg:py-0 flex flex-col justify-center items-center pt-28 sm:pt-32 md:pt-44 lg:pt-14"
       >
 
         {/* Title */}
         <div className="text-center overflow-visible">
           <motion.div
             variants={fadeUp}
-            className='hero-title-gradient text-5xl sm:text-5xl md:text-7xl lg:text-[90px] font-bold tracking-[-0.03em] leading-[1.1]'
+            className="hero-title-gradient text-5xl sm:text-6xl md:text-7xl lg:text-[90px] font-bold tracking-[-0.03em] leading-[1.08] jakarta"
           >
             Simplifying
           </motion.div>
           <motion.div
             variants={fadeUp}
-            className='hero-title-gradient text-5xl mb-5 md:mb-0 sm:text-5xl md:text-7xl lg:text-[90px] font-bold mt-2 tracking-[-0.03em] leading-[1.1] pb-1'
+            className="hero-title-gradient text-5xl mb-4 sm:mb-5 md:mb-0 sm:text-6xl md:text-7xl lg:text-[90px] font-bold mt-1 sm:mt-2 tracking-[-0.03em] leading-[1.08] jakarta pb-1"
           >
             Operations
           </motion.div>
         </div>
 
         {/* Description */}
-        <motion.div variants={fadeUp} className="max-w-70 mb-3 md:mb-0 sm:max-w-md md:max-w-2xl mt-5 md:mt-7">
-          <div className="text-[var(--text-secondary)] text-[13px] md:w-[560px] sm:text-sm md:text-[15px] font-light text-center leading-5 md:leading-7">
+        <motion.div variants={fadeUp} className="max-w-xs sm:max-w-md md:max-w-2xl mt-4 sm:mt-5 md:mt-7 px-2 sm:px-0">
+          <p className="text-[var(--text-secondary)] text-[13px] sm:text-sm md:text-[15px] font-light text-center leading-relaxed inter">
             From complex problems to clear solutions, We build software that reduces effort and removes manual work.
-          </div>
+          </p>
         </motion.div>
 
         {/* Keyword ticker */}
@@ -127,20 +130,18 @@ function Hero() {
 
         {/* Buttons */}
         <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center gap-3 mt-6 md:mt-8 w-full sm:w-auto px-4 sm:px-0">
-          <a href='/#contact' className="w-full sm:w-auto">
-            <div className="hero-cta-primary bg-[var(--cta-bg)] h-11 sm:h-12 group sm:w-52 rounded-lg text-[13px] md:text-sm sm:text-sm font-semibold text-[var(--cta-text)] inter flex items-center justify-center sm:justify-start sm:pl-4 cursor-pointer">
-              Discuss your Use Case
-              <ArrowRight className="ml-2 group-hover:ml-3 transition-all text-[var(--cta-text)] size-4 sm:size-5" />
+          <a href="/#contact" className="w-full sm:w-auto">
+            <div className="hero-cta-primary bg-[var(--cta-bg)] h-11 sm:h-12 group sm:px-7 px-6 rounded-full text-[13px] md:text-sm font-semibold text-[var(--cta-text)] inter flex items-center justify-center cursor-pointer transition-all">
+              <span>Discuss your Use Case</span>
+              <ArrowRight className="ml-2 group-hover:ml-3 transition-all text-[var(--cta-text)] size-4 sm:size-5 shrink-0" />
             </div>
           </a>
-          <a href='/#work' className="w-full sm:w-auto">
-            <div className="hero-cta-secondary bg-[var(--cta2-bg)] h-11 sm:h-12 border border-[var(--cta2-border)] font-medium w-full sm:w-42 rounded-lg text-[13px] md:text-sm sm:text-sm text-[var(--cta2-text)] inter flex items-center justify-center cursor-pointer">
+          <a href="/#work" className="w-full sm:w-auto">
+            <div className="hero-cta-secondary bg-[var(--cta2-bg)] h-11 sm:h-12 border border-[var(--cta2-border)] font-medium sm:px-7 px-6 rounded-full text-[13px] md:text-sm text-[var(--cta2-text)] inter flex items-center justify-center cursor-pointer transition-all">
               Explore Our Work
             </div>
           </a>
         </motion.div>
-
-
 
       </motion.div>
 
@@ -153,7 +154,7 @@ function Hero() {
 
       {/* ── Bottom divider ── */}
       <div className="hero-bottom-fade absolute bottom-0 left-0 right-0 h-px z-10" aria-hidden="true" />
-    </div>
+    </section>
   )
 }
 

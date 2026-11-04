@@ -1,15 +1,41 @@
 import { useState, useEffect } from 'react'
 import { Sun, Moon } from 'lucide-react'
 
+function getInitialTheme() {
+  if (typeof window === 'undefined') return 'dark'
+  const attr = document.documentElement.getAttribute('data-theme')
+  if (attr) return attr
+  const stored = localStorage.getItem('theme')
+  if (stored) return stored
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 export default function ThemeToggle({ inline = false }) {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'light'
-  })
+  const [theme, setTheme] = useState(getInitialTheme)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     localStorage.setItem('theme', theme)
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]')
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#050505' : '#fafaf8')
+    }
+
+    // Notify any components listening for theme updates
+    window.dispatchEvent(new CustomEvent('chds-theme-change', { detail: { theme } }))
   }, [theme])
+
+  // Listen for storage changes from other tabs or components
+  useEffect(() => {
+    const handleStorage = (e) => {
+      if (e.key === 'theme' && e.newValue) {
+        setTheme(e.newValue)
+      }
+    }
+    window.addEventListener('storage', handleStorage)
+    return () => window.removeEventListener('storage', handleStorage)
+  }, [])
 
   const toggle = () => {
     setTheme(prev => prev === 'dark' ? 'light' : 'dark')
@@ -21,8 +47,10 @@ export default function ThemeToggle({ inline = false }) {
   return (
     <button
       onClick={toggle}
-      aria-label="Toggle theme"
+      type="button"
+      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       className={inline ? 'theme-toggle-inline' : 'theme-toggle-btn'}
+      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
     >
       {theme === 'dark' ? (
         <Sun className={iconSize} strokeWidth={strokeW} />

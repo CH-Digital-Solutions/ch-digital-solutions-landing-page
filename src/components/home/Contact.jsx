@@ -1,198 +1,193 @@
-import React, { useRef, useState } from 'react'
-import { Phone, Mail } from 'lucide-react'
-import emailjs from '@emailjs/browser'
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { openContactModal } from './ContactModal';
 
 function Contact() {
-  const formRef = useRef(null);
-  const [status, setStatus] = useState(''); // 'sending', 'success', 'error'
-
-  const SERVICE_ID = 'service_86kewxi';
-  const TEMPLATE_ID = 'template_m95s72k';
-  const PUBLIC_KEY = '890ar0HyIcIrep8te';
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setStatus('sending');
-
-    emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, PUBLIC_KEY)
-      .then(() => {
-        setStatus('success');
-        formRef.current.reset();
-        setTimeout(() => setStatus(''), 3000);
-      })
-      .catch(() => {
-        setStatus('error');
-        setTimeout(() => setStatus(''), 3000);
-      });
-  };
-
-  /*
-    MOBILE DESIGN PHILOSOPHY (< md):
-      – "Grouped Card" pattern (iOS Settings / banking apps)
-      – ONE rounded card wraps ALL fields
-      – Fields separated by a hairline divider, no borders on individual inputs
-      – Small muted label above each input within the card
-      – Inputs are transparent with no own border — card provides the container
-      – Submit button sits BELOW the card, full-width, tall for thumb comfort
-
-    DESKTOP DESIGN (≥ md):
-      – Original grid card: rounded-3xl, bg, border, shadow, p-8
-      – Inputs side-by-side in pairs with their own borders/rounding
-  */
-
-  // Shared field-row class: mobile padding + divider / desktop: remove both
-  const fieldRow = 'px-4 pt-4 pb-3.5 border-b border-[var(--form-border)] md:border-b-0 md:p-0 md:flex-1'
-
-  // Shared label: visible on mobile only
-  const label = 'block text-[9px] inter uppercase tracking-widest text-[var(--text-muted)] mb-1.5 md:hidden'
-
-  // Shared input: transparent on mobile (card is the container), full boxed on desktop
-  const input =
-    'bg-transparent w-full h-9 text-sm inter text-[var(--text-primary)] ' +
-    'placeholder:text-[var(--input-placeholder)] focus:outline-none caret-[var(--text-primary)] ' +
-    'md:bg-[var(--input-bg)] md:h-12 md:px-4 md:rounded-xl ' +
-    'md:border md:border-[var(--input-border)] md:focus:border-[var(--input-focus-border)] md:transition-colors'
-
   return (
-    <div className='bg-(--bg-primary) w-full overflow-hidden'>
-      <div className='bg-[var(--contact-section-bg)] rounded-t-[30px] md:rounded-t-[55px] w-full py-12 md:py-16 lg:py-20'>
-        <div className="text-[var(--text-primary)] w-full flex flex-col lg:flex-row px-8 sm:px-8 md:px-16 lg:px-20 xl:px-28 max-w-7xl mx-auto">
+    <div className="w-full bg-[var(--bg-primary)] py-12 md:py-20 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
+      <div className="max-w-6xl mx-auto">
 
-          {/* ── Contact Info — untouched ── */}
-          <div className="w-full lg:w-1/2 flex flex-col items-center lg:items-start">
-            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold jakarta mb-3">Get in Touch</h2>
-            <p className="text-[var(--text-muted)] text-sm sm:text-base inter font-light mb-8 lg:mb-10 text-center lg:text-left max-w-sm">
-              Have a project in mind? We'd love to hear from you and discuss how we can help.
-            </p>
-            <div className='flex flex-col gap-5 w-full max-w-sm'>
-              <div className='flex flex-row items-center gap-4'>
-                <div className="bg-[var(--contact-icon-bg)] hover:bg-[var(--contact-icon-hover)] cursor-pointer w-14 h-14 sm:w-16 sm:h-16 flex justify-center items-center rounded-2xl transition-all shrink-0">
-                  <Phone className="w-6 h-6 sm:w-7 sm:h-7 text-[var(--contact-icon-color)]" />
-                </div>
-                <div className='flex flex-col'>
-                  <div className='text-xs inter text-[var(--text-muted)] uppercase tracking-wider'>Phone</div>
-                  <div className='text-sm sm:text-base inter text-[var(--text-secondary)] mt-0.5'>9022863917 | 9313108560</div>
-                </div>
-              </div>
-              <div className='flex flex-row items-center gap-4'>
-                <div className="bg-[var(--contact-icon-bg)] hover:bg-[var(--contact-icon-hover)] cursor-pointer w-14 h-14 sm:w-16 sm:h-16 flex justify-center items-center rounded-2xl transition-all shrink-0">
-                  <Mail className="w-6 h-6 sm:w-7 sm:h-7 text-[var(--contact-icon-color)]" />
-                </div>
-                <div className='flex flex-col'>
-                  <div className='text-xs inter text-[var(--text-muted)] uppercase tracking-wider'>Email</div>
-                  <div className='text-sm sm:text-base inter text-[var(--text-secondary)] mt-0.5 break-all'>chdigitalsolutions2025@gmail.com</div>
-                </div>
-              </div>
-            </div>
+        {/* ── CTA Banner Card (Adaptive Monochrome) ── */}
+        <div className="chds-contact-banner relative w-full rounded-3xl md:rounded-[36px] overflow-hidden px-6 py-16 sm:py-20 md:py-24 text-center">
+
+          {/* Luminous Cosmic Sphere Arcs & Lighting (SVG + Radial Gradients) */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+            {/* Ambient specular glows */}
+            <div
+              className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full blur-3xl opacity-20"
+              style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%)' }}
+            />
+            <div
+              className="absolute -left-20 top-1/4 w-[500px] h-[500px] rounded-full blur-[100px] opacity-25"
+              style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 65%)' }}
+            />
+            <div
+              className="absolute -right-20 top-1/3 w-[500px] h-[500px] rounded-full blur-[100px] opacity-20"
+              style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 65%)' }}
+            />
+
+            {/* Precision SVG Curves */}
+            <svg
+              className="absolute inset-0 w-full h-full"
+              viewBox="0 0 1200 450"
+              fill="none"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <defs>
+                <linearGradient id="arcGlowLeft" x1="0.2" y1="0" x2="0.8" y2="1">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+                  <stop offset="40%" stopColor="#ffffff" stopOpacity="0.5" />
+                  <stop offset="75%" stopColor="#ffffff" stopOpacity="0.1" />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                </linearGradient>
+
+                <linearGradient id="arcGlowRight" x1="0.9" y1="0.1" x2="0.1" y2="1">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+                  <stop offset="35%" stopColor="#ffffff" stopOpacity="0.5" />
+                  <stop offset="70%" stopColor="#ffffff" stopOpacity="0.1" />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                </linearGradient>
+
+                <linearGradient id="arcGlowBottom" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+                  <stop offset="25%" stopColor="#ffffff" stopOpacity="0.25" />
+                  <stop offset="50%" stopColor="#ffffff" stopOpacity="0.45" />
+                  <stop offset="75%" stopColor="#ffffff" stopOpacity="0.25" />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                </linearGradient>
+
+                <filter id="crescentBloom" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="6" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              {/* Left sphere ring arc */}
+              <circle
+                cx="60"
+                cy="225"
+                r="360"
+                stroke="url(#arcGlowLeft)"
+                strokeWidth="7"
+                opacity="0.25"
+                filter="url(#crescentBloom)"
+              />
+              <circle
+                cx="60"
+                cy="225"
+                r="360"
+                stroke="url(#arcGlowLeft)"
+                strokeWidth="2.5"
+                opacity="0.55"
+                filter="url(#crescentBloom)"
+              />
+              <circle
+                cx="60"
+                cy="225"
+                r="360"
+                stroke="url(#arcGlowLeft)"
+                strokeWidth="1.2"
+                opacity="0.95"
+              />
+
+              {/* Right sphere ring arc */}
+              <circle
+                cx="1140"
+                cy="225"
+                r="360"
+                stroke="url(#arcGlowRight)"
+                strokeWidth="7"
+                opacity="0.25"
+                filter="url(#crescentBloom)"
+              />
+              <circle
+                cx="1140"
+                cy="225"
+                r="360"
+                stroke="url(#arcGlowRight)"
+                strokeWidth="2.5"
+                opacity="0.55"
+                filter="url(#crescentBloom)"
+              />
+              <circle
+                cx="1140"
+                cy="225"
+                r="360"
+                stroke="url(#arcGlowRight)"
+                strokeWidth="1.2"
+                opacity="0.95"
+              />
+
+              {/* Bottom intersecting arc */}
+              <ellipse
+                cx="600"
+                cy="480"
+                rx="480"
+                ry="240"
+                stroke="url(#arcGlowBottom)"
+                strokeWidth="3"
+                opacity="0.3"
+                filter="url(#crescentBloom)"
+              />
+              <ellipse
+                cx="600"
+                cy="480"
+                rx="480"
+                ry="240"
+                stroke="url(#arcGlowBottom)"
+                strokeWidth="1"
+                opacity="0.6"
+              />
+            </svg>
+
+            {/* Subtle top border illumination */}
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
           </div>
 
-          {/* ── Form Section ── */}
-          <div className="w-full lg:w-1/2 lg:max-w-lg lg:ml-auto mt-10 lg:mt-0">
-            <h3 className="text-lg sm:text-xl font-semibold jakarta mb-5 text-center lg:text-left">
-              Send us a Message
-            </h3>
+          {/* Banner Content (Relative Z-10) */}
+          <div className="relative z-10 flex flex-col items-center max-w-3xl mx-auto">
+            {/* Top indicator notch */}
+            <div className="chds-contact-banner__notch" />
 
-            <form ref={formRef} onSubmit={handleSubmit}>
-              {/*
-                MOBILE : one unified card — rounded-2xl, bg, border, overflow-hidden
-                         fields separated by hairline dividers inside (border-b)
-                DESKTOP: rounded-3xl card with p-8 padding
-              */}
-              <div
-                className="rounded-2xl border border-[var(--form-border)] bg-[var(--form-bg)] overflow-hidden md:rounded-3xl md:border md:border-[var(--form-border)] md:p-8"
-                style={{ boxShadow: 'var(--shadow-soft)' }}
-              >
+            {/* Overline label */}
+            <p className="text-xs uppercase tracking-[0.24em] font-medium chds-contact-banner__overline mb-3 select-none">
+              GET IN TOUCH
+            </p>
 
-                {/* ── Name + Phone ── */}
-                <div className="md:flex md:flex-row md:gap-4 md:mb-4">
-                  {/* Name */}
-                  <div className={fieldRow}>
-                    <label className={label}>Your Name</label>
-                    <input type="text" name="name" required placeholder="Your Name" className={input} />
-                  </div>
-                  {/* Phone */}
-                  <div className={fieldRow}>
-                    <label className={label}>Phone Number</label>
-                    <input type="text" name="phone" required placeholder="Phone Number" className={input} />
-                  </div>
-                </div>
+            {/* Headline */}
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold tracking-tight chds-contact-banner__title jakarta leading-[1.12] mb-4">
+              Let&apos;s Build Something <br className="hidden sm:inline" />
+              <span className="chds-contact-banner__title-accent">
+                Great
+              </span>{' '}
+              Together
+            </h2>
 
-                {/* ── Email + Service ── */}
-                <div className="md:flex md:flex-row md:gap-4 md:mb-4">
-                  {/* Email */}
-                  <div className={fieldRow}>
-                    <label className={label}>Email Address</label>
-                    <input type="email" name="email" required placeholder="Email Address" className={input} />
-                  </div>
-                  {/* Service */}
-                  <div className={fieldRow}>
-                    <label className={label}>Service</label>
-                    <select
-                      name="service"
-                      required
-                      className={
-                        'bg-transparent w-full h-9 text-sm inter text-[var(--text-primary)] ' +
-                        'focus:outline-none cursor-pointer ' +
-                        'md:bg-[var(--input-bg)] md:h-12 md:px-4 md:rounded-xl ' +
-                        'md:border md:border-[var(--input-border)] md:focus:border-[var(--input-focus-border)] md:transition-colors'
-                      }
-                    >
-                      <option value="" className='bg-[var(--select-option-bg)]'>Select Service</option>
-                      <option className='bg-[var(--select-option-bg)]' value="Website Development">Website Development</option>
-                      <option className='bg-[var(--select-option-bg)]' value="Custom Software Development">Custom Software Development</option>
-                      <option className='bg-[var(--select-option-bg)]' value="Mobile App Development">Mobile App Development</option>
-                      <option className='bg-[var(--select-option-bg)]' value="Ecommerce Website Development">Ecommerce Website Development</option>
-                      <option className='bg-[var(--select-option-bg)]' value="ERP Software Development">ERP Software Development</option>
-                      <option className='bg-[var(--select-option-bg)]' value="WhatsApp Automation">WhatsApp Automation</option>
-                      <option className='bg-[var(--select-option-bg)]' value="AI Calling Agent">AI Calling Agent</option>
-                      <option className='bg-[var(--select-option-bg)]' value="Others">Others</option>
-                    </select>
-                  </div>
-                </div>
+            {/* Subtitle */}
+            <p className="chds-contact-banner__desc text-sm sm:text-base inter font-light max-w-xl mx-auto leading-relaxed mb-8 sm:mb-10">
+              Have a project in mind? We&apos;d love to hear from you and discuss how we can turn your ideas into real solutions.
+            </p>
 
-                {/* ── Message ── last row: no bottom divider */}
-                <div className="px-4 pt-4 pb-4 border-b border-[var(--form-border)] md:border-b-0 md:p-0 md:mb-5">
-                  <label className={label}>Message</label>
-                  <textarea
-                    name="message"
-                    rows="4"
-                    placeholder="Tell us about your project..."
-                    className={
-                      'bg-transparent w-full text-sm inter text-[var(--text-primary)] ' +
-                      'placeholder:text-[var(--input-placeholder)] focus:outline-none resize-none ' +
-                      'caret-[var(--text-primary)] ' +
-                      'md:bg-[var(--input-bg)] md:rounded-xl md:p-4 ' +
-                      'md:border md:border-[var(--input-border)] md:focus:border-[var(--input-focus-border)] md:transition-colors'
-                    }
-                  />
-                </div>
-
-                {/* ── Status + Submit — inside the card on both mobile & desktop ── */}
-                <div className="px-4 py-4 md:px-0 md:pb-0 md:pt-0">
-                  {status === 'success' && (
-                    <div className="text-green-500 text-sm mb-3 text-center inter">✓ Message sent successfully!</div>
-                  )}
-                  {status === 'error' && (
-                    <div className="text-red-500 text-sm mb-3 text-center inter">✗ Failed to send. Please try again.</div>
-                  )}
-                  {/* Taller on mobile for comfortable thumb tap */}
-                  <button
-                    type="submit"
-                    disabled={status === 'sending'}
-                    className="bg-[var(--cta-bg)] w-full h-14 md:h-12 rounded-xl text-sm cursor-pointer inter hover:bg-[var(--cta-hover)] text-[var(--cta-text)] font-semibold transition-all disabled:opacity-50"
-                  >
-                    {status === 'sending' ? 'Sending...' : 'Send Message'}
-                  </button>
-                </div>
-
-              </div>
-            </form>
+            {/* The Trigger Button */}
+            <button
+              type="button"
+              onClick={() => openContactModal()}
+              data-open-contact="true"
+              className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full chds-contact-banner__btn font-semibold text-sm sm:text-base cursor-pointer transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
+            >
+              <span>Send a Message</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </button>
           </div>
 
         </div>
+
       </div>
     </div>
-  )
+  );
 }
 
-export default Contact
+export default Contact;

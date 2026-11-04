@@ -5,6 +5,7 @@ import frontMatter from 'front-matter';
 import Navbar from '../components/home/Navbar';
 import Footer from '../components/home/Footer';
 import SEO from '../components/SEO';
+import { openContactModal } from '../components/home/ContactModal';
 import { ArrowLeft, Clock, User, ArrowRight } from 'lucide-react';
 
 // Load all markdown files as raw strings
@@ -183,8 +184,47 @@ const DynamicBlog = () => {
             prose-pre:bg-[#0d1117] prose-pre:border prose-pre:border-[var(--border-color)]
             prose-img:rounded-xl prose-img:shadow-lg"
           >
-            <ReactMarkdown>{content}</ReactMarkdown>
+            <ReactMarkdown
+              components={{
+                a: ({ href, children, ...props }) => {
+                  if (href === '/#contact' || href === '#contact') {
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => openContactModal()}
+                        data-open-contact="true"
+                        className="text-indigo-400 hover:text-indigo-300 underline font-medium cursor-pointer inline p-0 m-0 bg-transparent border-none"
+                        {...props}
+                      >
+                        {children}
+                      </button>
+                    );
+                  }
+                  return <a href={href} {...props}>{children}</a>;
+                }
+              }}
+            >
+              {content}
+            </ReactMarkdown>
           </article>
+
+          {/* Article End CTA */}
+          <section className="mt-16 text-center bg-[var(--bg-card)] border border-[var(--border-color)] rounded-3xl p-8 sm:p-12">
+            <h2 className="text-2xl sm:text-3xl font-bold jakarta text-[var(--text-primary)] mb-3">
+              Ready to Build or Scale Your Project?
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-light max-w-xl mx-auto leading-relaxed inter mb-6">
+              Contact CH Digital Solutions for a free architectural consultation and discover how we can transform your business processes.
+            </p>
+            <button
+              type="button"
+              onClick={() => openContactModal()}
+              data-open-contact="true"
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[var(--cta-bg)] text-[var(--cta-text)] font-semibold text-sm sm:text-base cursor-pointer hover:bg-[var(--cta-hover)] transition-all active:scale-[0.98]"
+            >
+              Get a Free Quote
+            </button>
+          </section>
 
           {/* Related Posts Section */}
           {relatedPosts.length > 0 && (

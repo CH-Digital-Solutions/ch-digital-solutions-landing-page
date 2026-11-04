@@ -3,7 +3,21 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#050505">
+
+  <!-- Instant Zero-FOUC Theme Initialization -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored ? stored : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#050505' : '#fafaf8');
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Secure Privacy Consent Banner -->
   <script defer src="https://app.secureprivacy.ai/script/6a2d0bdcda66626834c9f972.js"></script>
@@ -43,7 +57,7 @@
   <meta name="author" content="CH Digital Solutions" />
 
   <!-- Mobile Optimization -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
   <!-- Geographic Meta Tags for Local SEO -->
   <meta name="geo.region" content="IN-MH" />
@@ -72,7 +86,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
   <!-- Organization Schema -->

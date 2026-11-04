@@ -1,0 +1,113 @@
+/* ==========================================================================
+   CH DIGITAL SOLUTIONS — CLASSIC HERO SECTION
+   ========================================================================== */
+
+/* Marquee ticker */
+@keyframes hero-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee 45s linear infinite;
+}
+
+.hero-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.hero-marquee-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+/* Mouse spotlight */
+.hero-spotlight {
+  pointer-events: none;
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.035) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+  z-index: 1;
+}
+
+[data-theme="dark"] .hero-spotlight {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
+}
+
+/* Scroll indicator — line style */
+@keyframes hero-scroll-line {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  30% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+    transform-origin: bottom;
+  }
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 40px;
+  background: var(--text-muted);
+  transform-origin: top;
+  animation: hero-scroll-line 2.5s ease-in-out infinite;
+}
+
+/* Title text */
+.hero-title-gradient {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .hero-title-gradient {
+  color: #ffffff;
+}
+
+/* CTA button hover */
+.hero-cta-primary {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: 9999px;
+}
+
+.hero-cta-primary:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.hero-cta-secondary {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: 9999px;
+}
+
+.hero-cta-secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--text-primary);
+}
+
+/* Divider line at base of hero */
+.hero-bottom-fade {
+  background: linear-gradient(to right, transparent, var(--border-color), transparent);
+}

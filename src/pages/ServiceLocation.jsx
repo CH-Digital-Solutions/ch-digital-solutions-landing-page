@@ -205,9 +205,14 @@ const ServiceLocation = ({ service = 'website-development' }) => {
             <p className="text-[var(--text-muted)] mb-8 max-w-xl mx-auto">
               Contact us today for a free consultation. Let's discuss how we can help your {locationName} business grow online.
             </p>
-            <a href="/#contact" className="px-8 py-3 bg-[var(--cta-bg)] text-[var(--cta-text)] rounded-lg font-semibold hover:opacity-90 transition-opacity">
+            <button
+              type="button"
+              onClick={() => openContactModal()}
+              data-open-contact="true"
+              className="px-8 py-3.5 bg-[var(--cta-bg)] text-[var(--cta-text)] rounded-full font-semibold text-sm sm:text-base cursor-pointer hover:bg-[var(--cta-hover)] transition-all active:scale-[0.98] inline-flex items-center justify-center"
+            >
               Get a Free Quote
-            </a>
+            </button>
           </div>
         </div>
       </div>

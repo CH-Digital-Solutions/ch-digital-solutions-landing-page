@@ -56,6 +56,7 @@ try {
 export const siteRoutes = [
   // Homepage
   { path: '/', priority: 1.0, changefreq: 'weekly' },
+  { path: '/projects', priority: 0.9, changefreq: 'weekly' },
   
   // Blog Index (Content Hub)
   { path: '/blog', priority: 0.9, changefreq: 'weekly' },
@@ -86,6 +87,10 @@ export const siteRoutes = [
   { path: '/project/bloomtale', priority: 0.7, changefreq: 'yearly' },
   { path: '/project/stms', priority: 0.7, changefreq: 'yearly' },
   { path: '/project/mindseeds-tutorials', priority: 0.7, changefreq: 'yearly' },
+  { path: '/project/dreamers-classes', priority: 0.7, changefreq: 'yearly' },
+  { path: '/project/muntazar-classes', priority: 0.7, changefreq: 'yearly' },
+  { path: '/project/zevika', priority: 0.7, changefreq: 'yearly' },
+  { path: '/project/chhota-school', priority: 0.7, changefreq: 'yearly' },
 
   // Legal Pages
   { path: '/terms', priority: 0.3, changefreq: 'yearly' },
