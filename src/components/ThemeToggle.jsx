@@ -1,30 +1,44 @@
 import { useState, useEffect } from 'react'
+import { flushSync } from 'react-dom'
 import { Sun, Moon } from 'lucide-react'
 
+const THEME_STORAGE_KEY = 'chds-theme'
+
+const LOGO_ASSETS = [
+  '/ch_logo_d.webp',
+  '/CH black color logo with transparent background.svg',
+]
+
+let activeViewTransition = null
+let fallbackTimer = null
+
 function getInitialTheme() {
-  if (typeof window === 'undefined') return 'dark'
+  if (typeof window === 'undefined') return 'light'
   const attr = document.documentElement.getAttribute('data-theme')
-  if (attr) return attr
-  const stored = localStorage.getItem('theme')
-  if (stored) return stored
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  if (attr === 'dark' || attr === 'light') return attr
+  const stored = localStorage.getItem(THEME_STORAGE_KEY)
+  return stored === 'dark' ? 'dark' : 'light'
+}
+
+function applyThemeToDocument(next) {
+  document.documentElement.setAttribute('data-theme', next)
+  const metaTheme = document.querySelector('meta[name="theme-color"]')
+  if (metaTheme) {
+    metaTheme.setAttribute('content', next === 'dark' ? '#141312' : '#f7f6f3')
+  }
+  window.dispatchEvent(new CustomEvent('chds-theme-change', { detail: { theme: next } }))
 }
 
 export default function ThemeToggle({ inline = false }) {
   const [theme, setTheme] = useState(getInitialTheme)
 
+  // Preload alternate logo once so toggling themes never stalls on image decode
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem('theme', theme)
-
-    const metaTheme = document.querySelector('meta[name="theme-color"]')
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#050505' : '#fafaf8')
-    }
-
-    // Notify any components listening for theme updates
-    window.dispatchEvent(new CustomEvent('chds-theme-change', { detail: { theme } }))
-  }, [theme])
+    LOGO_ASSETS.forEach((src) => {
+      const img = new Image()
+      img.src = src
+    })
+  }, [])
 
   // Keep every toggle instance in sync (desktop and mobile headers each render one)
   useEffect(() => {
@@ -33,11 +47,11 @@ export default function ThemeToggle({ inline = false }) {
     return () => window.removeEventListener('chds-theme-change', handleChange)
   }, [])
 
-  // Listen for storage changes from other tabs or components
+  // Listen for storage changes from other tabs
   useEffect(() => {
     const handleStorage = (e) => {
-      if (e.key === 'theme' && e.newValue) {
-        setTheme(e.newValue)
+      if (e.key === THEME_STORAGE_KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
+        applyThemeToDocument(e.newValue)
       }
     }
     window.addEventListener('storage', handleStorage)
@@ -45,7 +59,48 @@ export default function ThemeToggle({ inline = false }) {
   }, [])
 
   const toggle = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark')
+    const next = theme === 'dark' ? 'light' : 'dark'
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next)
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    const root = document.documentElement
+
+    if (typeof document.startViewTransition === 'function' && !prefersReducedMotion) {
+      if (activeViewTransition) {
+        activeViewTransition.skipTransition()
+      }
+      root.classList.add('theme-vt')
+      const vt = document.startViewTransition(() => {
+        flushSync(() => {
+          applyThemeToDocument(next)
+        })
+      })
+      activeViewTransition = vt
+      vt.finished.finally(() => {
+        if (activeViewTransition === vt) {
+          activeViewTransition = null
+          root.classList.remove('theme-vt')
+        }
+      })
+      return
+    }
+
+    if (!prefersReducedMotion) {
+      clearTimeout(fallbackTimer)
+      root.classList.add('theme-transition')
+      fallbackTimer = setTimeout(() => {
+        root.classList.remove('theme-transition')
+      }, 360)
+    }
+
+    applyThemeToDocument(next)
   }
 
   const iconSize = inline ? 'w-[17px] h-[17px]' : 'w-[20px] h-[20px]'

@@ -57,12 +57,17 @@ export default function Footer() {
   const [theme, setTheme] = useState(getTheme)
 
   useEffect(() => {
+    const onThemeEvent = (e) => setTheme(e.detail.theme)
+    window.addEventListener('chds-theme-change', onThemeEvent)
     const observer = new MutationObserver(() => setTheme(getTheme()))
     observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme'],
     })
-    return () => observer.disconnect()
+    return () => {
+      window.removeEventListener('chds-theme-change', onThemeEvent)
+      observer.disconnect()
+    }
   }, [])
 
   const logoSrc = theme === 'dark' ? DARK_LOGO : LIGHT_LOGO

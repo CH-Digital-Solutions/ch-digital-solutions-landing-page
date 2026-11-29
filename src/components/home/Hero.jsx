@@ -35,43 +35,38 @@ function Hero() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 mx-auto grid w-full max-w-[1192px] items-center gap-12 px-5 pt-28 pb-16 md:pt-36 md:pb-24 lg:grid-cols-[1.05fr_1fr] lg:gap-14"
+        className="relative z-10 mx-auto grid w-full max-w-[1192px] items-center gap-8 px-5 pt-22 pb-14 md:pt-36 md:pb-24 lg:grid-cols-[1.05fr_1fr] lg:gap-14"
       >
         {/* Copy */}
-        <div>
-          <motion.p
-            variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--text-secondary)]"
-          >
-            <span className="size-1.5 rounded-full bg-[var(--brand)]" />
-            Custom software &amp; automation
-          </motion.p>
-
+        <div className="order-2 text-center lg:order-1 lg:text-left">
           <motion.h1
             variants={fadeUp}
-            className="mt-6 text-[2.35rem] leading-[1.1] sm:text-5xl md:text-[56px] md:leading-[1.08] tracking-[-0.03em] text-[var(--text-primary)]"
+            className="mx-auto max-w-md text-[2rem] leading-[1.15] tracking-[-0.025em] text-balance text-[var(--text-primary)] sm:max-w-xl sm:text-5xl md:text-[54px] md:leading-[1.08] lg:mx-0"
           >
             Software that <span className="text-[var(--brand)]">simplifies</span> your business.
           </motion.h1>
 
           <motion.p
             variants={fadeUp}
-            className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-[var(--text-secondary)]"
+            className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-pretty text-[var(--text-secondary)] sm:text-base md:mt-5 md:max-w-xl md:text-lg lg:mx-0"
           >
             Custom ERPs, websites, mobile apps and automation built to run smoothly every day.
           </motion.p>
 
-          <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <motion.div
+            variants={fadeUp}
+            className="mt-7 flex flex-wrap items-center justify-center gap-3 md:mt-8 lg:justify-start"
+          >
             <a
               href="/#contact"
-              className="hero-cta-primary group inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[var(--cta-bg)] px-7 text-[15px] font-medium text-[var(--cta-text)]"
+              className="hero-cta-primary group inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[var(--cta-bg)] px-5 text-[14.5px] font-medium text-[var(--cta-text)] sm:h-12 sm:px-7 sm:text-[15px]"
             >
               Start a project
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a
               href="/#work"
-              className="hero-cta-secondary inline-flex h-12 items-center justify-center rounded-lg border border-[var(--cta2-border)] bg-[var(--bg-card)] px-7 text-[15px] font-medium text-[var(--cta2-text)]"
+              className="hero-cta-secondary inline-flex h-11 items-center justify-center rounded-lg border border-[var(--cta2-border)] bg-[var(--bg-card)] px-5 text-[14.5px] font-medium text-[var(--cta2-text)] sm:h-12 sm:px-7 sm:text-[15px]"
             >
               View our work
             </a>
@@ -79,7 +74,7 @@ function Hero() {
         </div>
 
         {/* Product visual */}
-        <motion.div variants={fadeUp} className="relative">
+        <motion.div variants={fadeUp} className="relative order-1 lg:order-2">
           <div className="overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-2">
             <img
               src="/home/web-mobile.webp"

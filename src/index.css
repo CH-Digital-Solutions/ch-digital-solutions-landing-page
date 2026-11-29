@@ -351,7 +351,30 @@ body {
   -webkit-overflow-scrolling: touch;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
-  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Smooth GPU-composited light/dark theme transition */
+html.theme-vt *,
+html.theme-vt *::before,
+html.theme-vt *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fallback synchronized color transition for browsers without View Transitions */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition-property: background-color, border-color, color, fill, stroke !important;
+  transition-duration: 0.3s !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition-delay: 0s !important;
 }
 
 html {

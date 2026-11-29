@@ -21,14 +21,19 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [theme, setTheme] = useState(getTheme)
 
-  // React to theme changes made by ThemeToggle (watches data-theme attribute)
+  // React to theme changes made by ThemeToggle (sync event + attribute observer)
   useEffect(() => {
+    const onThemeEvent = (e) => setTheme(e.detail.theme)
+    window.addEventListener('chds-theme-change', onThemeEvent)
     const observer = new MutationObserver(() => setTheme(getTheme()))
     observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme'],
     })
-    return () => observer.disconnect()
+    return () => {
+      window.removeEventListener('chds-theme-change', onThemeEvent)
+      observer.disconnect()
+    }
   }, [])
 
   // Lock page scroll and allow Escape to close while the mobile menu is open

@@ -3,18 +3,17 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="theme-color" content="#050505">
+  <meta name="theme-color" content="#f7f6f3">
 
-  <!-- Instant Zero-FOUC Theme Initialization -->
+  <!-- Instant Zero-FOUC Theme Initialization (Light mode by default) -->
   <script>
     (function () {
       try {
-        var stored = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = stored ? stored : (prefersDark ? 'dark' : 'light');
+        var stored = localStorage.getItem('chds-theme');
+        var theme = stored === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', theme);
         var metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#050505' : '#fafaf8');
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#141312' : '#f7f6f3');
       } catch (e) {}
     })();
   </script>
@@ -168,12 +167,6 @@
 </head>
 
 <body>
-  <script>
-    (function() {
-      var saved = localStorage.getItem('theme') || 'light';
-      document.documentElement.setAttribute('data-theme', saved);
-    })();
-  </script>
   <div id="root"></div>
   <noscript>
     <div style="max-width:800px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif">
