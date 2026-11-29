@@ -54,6 +54,7 @@ function Hero() {
           </motion.p>
 
           <motion.div
+            id="hero-ctas"
             variants={fadeUp}
             className="mt-7 flex flex-wrap items-center justify-center gap-3 md:mt-8 lg:justify-start"
           >

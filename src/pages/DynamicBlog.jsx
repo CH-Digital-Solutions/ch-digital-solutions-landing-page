@@ -6,7 +6,6 @@ import Navbar from '../components/home/Navbar';
 import BackLink from '../components/BackLink';
 import Footer from '../components/home/Footer';
 import SEO from '../components/SEO';
-import { openContactModal } from '../components/home/ContactModal';
 import { Clock, User, ArrowRight } from 'lucide-react';
 
 // Load all markdown files as raw strings
@@ -183,15 +182,13 @@ const DynamicBlog = () => {
                 a: ({ href, children, ...props }) => {
                   if (href === '/#contact' || href === '#contact') {
                     return (
-                      <button
-                        type="button"
-                        onClick={() => openContactModal()}
-                        data-open-contact="true"
-                        className="text-indigo-400 hover:text-indigo-300 underline font-medium cursor-pointer inline p-0 m-0 bg-transparent border-none"
+                      <Link
+                        to="/#contact"
+                        className="text-indigo-400 hover:text-indigo-300 underline font-medium"
                         {...props}
                       >
                         {children}
-                      </button>
+                      </Link>
                     );
                   }
                   return <a href={href} {...props}>{children}</a>;
@@ -210,14 +207,12 @@ const DynamicBlog = () => {
             <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-light max-w-xl mx-auto leading-relaxed inter mb-6">
               Contact CH Digital Solutions for a free architectural consultation and discover how we can transform your business processes.
             </p>
-            <button
-              type="button"
-              onClick={() => openContactModal()}
-              data-open-contact="true"
+            <Link
+              to="/#contact"
               className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[var(--cta-bg)] text-[var(--cta-text)] font-semibold text-sm sm:text-base cursor-pointer hover:bg-[var(--cta-hover)] transition-all active:scale-[0.98]"
             >
               Get a Free Quote
-            </button>
+            </Link>
           </section>
 
           {/* Related Posts Section */}

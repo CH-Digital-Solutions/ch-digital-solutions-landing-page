@@ -1,8 +1,8 @@
+import { Link } from "react-router-dom";
 import Navbar from "../../components/home/Navbar";
 import Footer from "../../components/home/Footer";
 import SEO from "../../components/SEO";
 import BackLink from '../../components/BackLink'
-import { openContactModal } from '../../components/home/ContactModal'
 
 const blogSchema = {
   "@context": "https://schema.org",
@@ -131,15 +131,12 @@ const CostOfCustomSoftwareDevelopmentIndia = () => {
             <p className="text-[var(--text-muted)] mb-6">
               CH Digital Solutions is a premium software development company in Mumbai, India. We build scalable SaaS, ERPs, and web apps for global clients.
             </p>
-            <button
-              type="button"
-              onClick={() => openContactModal('Custom Software Development')}
-              data-open-contact="true"
-              data-service="Custom Software Development"
+            <Link
+              to="/#contact"
               className="bg-[var(--cta-bg)] text-[var(--cta-text)] px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base inline-flex items-center justify-center cursor-pointer hover:bg-[var(--cta-hover)] transition-all active:scale-[0.98]"
             >
               Get a Free Project Estimate
-            </button>
+            </Link>
           </div>
       </div>
       <Footer />

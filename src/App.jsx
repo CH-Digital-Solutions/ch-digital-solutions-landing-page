@@ -3,7 +3,6 @@ import { useEffect, lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import MobileActionBar from './components/MobileActionBar'
-import ContactModal from './components/home/ContactModal'
 
 // Lazy-loaded routes - each page loads only when visited
 const Projects = lazy(() => import('./pages/Projects'))
@@ -34,8 +33,53 @@ function ScrollToTop() {
   useEffect(() => {
     if (!hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+      return
     }
+
+    const id = hash.slice(1)
+    let attempts = 0
+    let rafId = 0
+
+    const scrollToHash = () => {
+      const el = document.getElementById(id)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        return
+      }
+      if (attempts < 20) {
+        attempts += 1
+        rafId = requestAnimationFrame(scrollToHash)
+      }
+    }
+
+    scrollToHash()
+    return () => cancelAnimationFrame(rafId)
   }, [pathname, hash])
+
+  // Smoothly scroll even if the user clicks a /#section link matching the current URL hash
+  useEffect(() => {
+    const handleSameHashClick = (e) => {
+      const link = e.target.closest('a[href]')
+      if (!link) return
+      const href = link.getAttribute('href')
+      if (!href || !href.includes('#')) return
+      const [linkPath, linkHash] = href.split('#')
+      const targetPath = linkPath || window.location.pathname
+      if (
+        targetPath === window.location.pathname &&
+        `#${linkHash}` === window.location.hash
+      ) {
+        const el = document.getElementById(linkHash)
+        if (el) {
+          e.preventDefault()
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      }
+    }
+
+    document.addEventListener('click', handleSameHashClick)
+    return () => document.removeEventListener('click', handleSameHashClick)
+  }, [])
 
   return null
 }
@@ -51,7 +95,6 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <ContactModal />
       <MobileActionBar />
 
       <Suspense fallback={<PageLoader />}>

@@ -179,44 +179,18 @@ export default function Projects() {
                     {/* Content Body */}
                     <div className="chds-projects-card-body">
                       <div>
-                        {project.clientName && (
-                          <div className="chds-projects-card-top">
-                            <span className="chds-projects-card-client">
-                              {project.clientName}
-                            </span>
-                          </div>
-                        )}
-
                         <h2 className="chds-projects-card-title">{project.name}</h2>
                         <p className="chds-projects-card-desc">{project.shortDesc}</p>
                       </div>
 
-                      <div>
-                        {/* Tech Stack Pills */}
-                        {Array.isArray(project.techStack) && project.techStack.length > 0 && (
-                          <div className="chds-projects-card-tech" aria-label="Tech Stack">
-                            {project.techStack.slice(0, 4).map((tech, i) => (
-                              <span key={i} className="chds-projects-card-tag">
-                                {tech}
-                              </span>
-                            ))}
-                            {project.techStack.length > 4 && (
-                              <span className="chds-projects-card-tag text-neutral-500">
-                                +{project.techStack.length - 4}
-                              </span>
-                            )}
-                          </div>
-                        )}
-
-                        {/* Action CTA */}
-                        <div className="chds-projects-card-action">
-                          <span className="chds-projects-card-cta">
-                            <span>View Case Study</span>
-                            <span className="chds-projects-card-arrow" aria-hidden="true">
-                              →
-                            </span>
+                      {/* Action CTA */}
+                      <div className="chds-projects-card-action">
+                        <span className="chds-projects-card-cta">
+                          <span>View Case Study</span>
+                          <span className="chds-projects-card-arrow" aria-hidden="true">
+                            →
                           </span>
-                        </div>
+                        </span>
                       </div>
                     </div>
                   </Link>

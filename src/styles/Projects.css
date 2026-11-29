@@ -185,7 +185,9 @@
 
   .chds-projects-card--featured .chds-projects-card-visual {
     height: 100%;
-    min-height: 380px;
+    aspect-ratio: 800 / 648;
+    border-bottom: none;
+    border-right: 1px solid var(--project-border);
   }
 
   .chds-projects-card--featured .chds-projects-card-body {
@@ -223,32 +225,19 @@
 
 /* Visual Frame */
 .chds-projects-card-visual {
-  background: var(--project-surface-raised);
+  background: #0b0b0c;
   position: relative;
   overflow: hidden;
-  height: 240px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
+  aspect-ratio: 800 / 648;
+  width: 100%;
   border-bottom: 1px solid var(--project-border);
 }
 
-.chds-projects-card-visual::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04) 0%, transparent 80%);
-  pointer-events: none;
-}
-
 .chds-projects-card-img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 10px;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -258,9 +247,10 @@
 
 /* Card Body */
 .chds-projects-card-body {
-  padding: 1.5rem;
+  padding: 1.35rem 1.4rem;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   flex: 1;
 }
 
@@ -301,14 +291,14 @@
 }
 
 .chds-projects-card-desc {
-  font-size: 0.88rem;
-  line-height: 1.6;
+  font-size: 0.9rem;
+  line-height: 1.55;
   color: #9e9e9e;
   font-weight: 350;
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.15rem;
   flex: 1;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -437,7 +427,7 @@
 
 [data-theme="light"] .chds-projects-card-visual,
 :root:not([data-theme="dark"]) .chds-projects-card-visual {
-  background: #f8f8f6 !important;
+  background: #0b0b0c !important;
   border-bottom-color: rgba(0, 0, 0, 0.08) !important;
 }
 
@@ -481,9 +471,6 @@
 
 
 @media (max-width: 480px) {
-  .chds-projects-card-visual {
-    height: clamp(175px, 48vw, 220px);
-  }
   .chds-projects-filter-btn {
     padding: 7px 14px;
     font-size: 0.78rem;

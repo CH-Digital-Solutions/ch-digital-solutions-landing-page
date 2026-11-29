@@ -1,8 +1,8 @@
+import { Link } from "react-router-dom";
 import Navbar from "../../components/home/Navbar";
 import Footer from "../../components/home/Footer";
 import SEO from "../../components/SEO";
 import BackLink from '../../components/BackLink'
-import { openContactModal } from '../../components/home/ContactModal'
 
 const blogSchema = {
   "@context": "https://schema.org",
@@ -132,15 +132,12 @@ const HowToBuildEcommerceWebsite = () => {
                         platforms for startups and businesses.
                     </p>
 
-                    <button
-                        type="button"
-                        onClick={() => openContactModal('Ecommerce Website Development')}
-                        data-open-contact="true"
-                        data-service="Ecommerce Website Development"
+                    <Link
+                        to="/#contact"
                         className="bg-[var(--cta-bg)] text-[var(--cta-text)] px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base inline-flex items-center justify-center cursor-pointer hover:bg-[var(--cta-hover)] transition-all active:scale-[0.98]"
                     >
                         Contact Us
-                    </button>
+                    </Link>
 
         </div>
         </div>

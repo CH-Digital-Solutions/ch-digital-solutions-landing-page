@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Navbar from "../components/home/Navbar";
 import Footer from "../components/home/Footer";
 import SEO from "../components/SEO";
@@ -247,15 +248,12 @@ const MobileAppDevelopmentMumbai = () => {
           <p className="text-[var(--text-muted)] mb-6 max-w-xl mx-auto">
             Contact CH Digital Solutions for a free consultation and project estimate. Let's turn your app idea into a reality.
           </p>
-          <button
-            type="button"
-            onClick={() => openContactModal('Mobile App Development')}
-            data-open-contact="true"
-            data-service="Mobile App Development"
+          <Link
+            to="/#contact"
             className="px-8 py-3.5 bg-[var(--cta-bg)] text-[var(--cta-text)] rounded-full font-semibold text-sm sm:text-base cursor-pointer hover:bg-[var(--cta-hover)] transition-all active:scale-[0.98] inline-flex items-center justify-center"
           >
             Get a Free Quote
-          </button>
+          </Link>
         </div>
       </div>
       <Footer />

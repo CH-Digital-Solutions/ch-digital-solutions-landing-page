@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowUpRight, ArrowRight } from 'lucide-react'
 import SectionHeader from './SectionHeader'
 import Carousel from './Carousel'
@@ -89,14 +90,13 @@ export default function Products() {
                         Visit website <ArrowUpRight size={16} />
                       </a>
                     ) : (
-                      <a
-                        href="/#contact"
-                        data-open-contact="true"
+                      <Link
+                        to="/#contact"
                         id={`product-btn-${p.id}`}
                         className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors"
                       >
                         Request a demo <ArrowRight size={16} />
-                      </a>
+                      </Link>
                     )}
                   </div>
                 </div>
