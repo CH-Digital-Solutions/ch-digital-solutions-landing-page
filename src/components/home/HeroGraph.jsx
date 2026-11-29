@@ -1,7 +1,7 @@
 import React from 'react'
 
 /**
- * HeroGraph — High-fidelity monochrome operations throughput graph panel.
+ * HeroGraph - High-fidelity monochrome operations throughput graph panel.
  * Contains strictly:
  * 1. The authentic CHDS symbol mark ONLY (no text/wordmark).
  * 2. Primary smooth white curve with glowing terminal dot & translucent gradient fill.

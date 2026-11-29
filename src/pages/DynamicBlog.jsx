@@ -3,10 +3,11 @@ import { useParams, Navigate, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import frontMatter from 'front-matter';
 import Navbar from '../components/home/Navbar';
+import BackLink from '../components/BackLink';
 import Footer from '../components/home/Footer';
 import SEO from '../components/SEO';
 import { openContactModal } from '../components/home/ContactModal';
-import { ArrowLeft, Clock, User, ArrowRight } from 'lucide-react';
+import { Clock, User, ArrowRight } from 'lucide-react';
 
 // Load all markdown files as raw strings
 const markdownFiles = import.meta.glob('../content/blogs/*.md', { query: '?raw', import: 'default' });
@@ -140,14 +141,7 @@ const DynamicBlog = () => {
       <div className="bg-[var(--bg-primary)] text-[var(--text-primary)] min-h-screen font-sans flex flex-col">
         <Navbar />
         <main className="flex-1 max-w-4xl mx-auto w-full px-6 pt-40 pb-24">
-          {/* Back to Blog */}
-          <Link 
-            to="/blog" 
-            className="inline-flex items-center gap-2 text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors mb-8"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            All Articles
-          </Link>
+          <BackLink />
 
           <header className="mb-12 border-b border-[var(--border-color)] pb-8">
             <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight tracking-tight">

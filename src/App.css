@@ -1,24 +1,24 @@
 /* ==========================================================================
-   CH DIGITAL SOLUTIONS — GLOBAL TYPOGRAPHY UTILITIES
+   CH DIGITAL SOLUTIONS - GLOBAL TYPOGRAPHY UTILITIES
    ========================================================================== */
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Primary Body & Interface Font: Inter */
+/* Primary Body & Interface Font: Google Sans */
 .inter {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-body);
 }
 
-/* Primary Display & Heading Font: Plus Jakarta Sans */
+/* Primary Display & Heading Font: Google Sans */
 .jakarta {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-heading);
 }
 
 /* Fallback Aliases to ensure consistency across any legacy font references */
 .poppins,
 .outfit,
 .gabarito {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-body);
 }

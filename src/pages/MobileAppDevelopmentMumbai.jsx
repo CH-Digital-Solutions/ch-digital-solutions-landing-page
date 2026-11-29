@@ -130,7 +130,7 @@ const MobileAppDevelopmentMumbai = () => {
             <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
               <h3 className="font-semibold mb-2">On-Demand Service Apps</h3>
               <p className="text-[var(--text-muted)] text-sm">
-                Apps for service-based businesses — booking, scheduling, real-time tracking, and payment processing. Ideal for salons, clinics, home services, food delivery, and logistics businesses.
+                Apps for service-based businesses - booking, scheduling, real-time tracking, and payment processing. Ideal for salons, clinics, home services, food delivery, and logistics businesses.
               </p>
             </div>
             <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
@@ -151,19 +151,19 @@ const MobileAppDevelopmentMumbai = () => {
             <div>
               <h3 className="font-semibold mb-3">Mobile Frameworks</h3>
               <ul className="text-[var(--text-muted)] space-y-2">
-                <li>• <strong className="text-[var(--text-primary)]">React Native</strong> — Cross-platform apps with a single JavaScript codebase</li>
-                <li>• <strong className="text-[var(--text-primary)]">Swift</strong> — Native iOS development for premium Apple experiences</li>
-                <li>• <strong className="text-[var(--text-primary)]">Kotlin</strong> — Modern Android development with type safety</li>
-                <li>• <strong className="text-[var(--text-primary)]">Flutter</strong> — Google's UI toolkit for natively compiled apps</li>
+                <li>• <strong className="text-[var(--text-primary)]">React Native</strong> - Cross-platform apps with a single JavaScript codebase</li>
+                <li>• <strong className="text-[var(--text-primary)]">Swift</strong> - Native iOS development for premium Apple experiences</li>
+                <li>• <strong className="text-[var(--text-primary)]">Kotlin</strong> - Modern Android development with type safety</li>
+                <li>• <strong className="text-[var(--text-primary)]">Flutter</strong> - Google's UI toolkit for natively compiled apps</li>
               </ul>
             </div>
             <div>
               <h3 className="font-semibold mb-3">Backend & Services</h3>
               <ul className="text-[var(--text-muted)] space-y-2">
-                <li>• <strong className="text-[var(--text-primary)]">Node.js & Express</strong> — RESTful APIs and real-time backends</li>
-                <li>• <strong className="text-[var(--text-primary)]">Firebase</strong> — Authentication, push notifications, and cloud storage</li>
-                <li>• <strong className="text-[var(--text-primary)]">MongoDB & PostgreSQL</strong> — Flexible data storage for mobile apps</li>
-                <li>• <strong className="text-[var(--text-primary)]">AWS & Google Cloud</strong> — Scalable hosting and CDN delivery</li>
+                <li>• <strong className="text-[var(--text-primary)]">Node.js & Express</strong> - RESTful APIs and real-time backends</li>
+                <li>• <strong className="text-[var(--text-primary)]">Firebase</strong> - Authentication, push notifications, and cloud storage</li>
+                <li>• <strong className="text-[var(--text-primary)]">MongoDB & PostgreSQL</strong> - Flexible data storage for mobile apps</li>
+                <li>• <strong className="text-[var(--text-primary)]">AWS & Google Cloud</strong> - Scalable hosting and CDN delivery</li>
               </ul>
             </div>
           </div>

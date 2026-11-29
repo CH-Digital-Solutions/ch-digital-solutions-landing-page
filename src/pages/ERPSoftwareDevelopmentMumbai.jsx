@@ -148,7 +148,7 @@ const ERPSoftwareDevelopmentMumbai = () => {
         <div className="mt-24">
           <h2 className="text-3xl font-semibold mb-6">ERP Modules We Build</h2>
           <p className="text-[var(--text-muted)] max-w-3xl mb-8">
-            Our ERP systems are modular — you can start with the modules you need most and add more as your business grows. Here are the core modules we specialize in:
+            Our ERP systems are modular - you can start with the modules you need most and add more as your business grows. Here are the core modules we specialize in:
           </p>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
@@ -238,7 +238,7 @@ const ERPSoftwareDevelopmentMumbai = () => {
             <div>
               <h3 className="font-semibold text-lg">What is ERP software?</h3>
               <p className="text-[var(--text-muted)] mt-2">
-                ERP (Enterprise Resource Planning) software is a unified platform that integrates all core business operations — inventory, finance, HR, sales, and operations — into a single system. Instead of using separate tools for each department, an ERP system provides a centralized dashboard where all data flows together, enabling better decision-making and operational efficiency.
+                ERP (Enterprise Resource Planning) software is a unified platform that integrates all core business operations - inventory, finance, HR, sales, and operations - into a single system. Instead of using separate tools for each department, an ERP system provides a centralized dashboard where all data flows together, enabling better decision-making and operational efficiency.
               </p>
             </div>
             <div>
@@ -272,7 +272,7 @@ const ERPSoftwareDevelopmentMumbai = () => {
         <div className="mt-24">
           <h2 className="text-3xl font-semibold mb-6">ERP Development Services Across Mumbai</h2>
           <p className="text-[var(--text-muted)] max-w-3xl">
-            CH Digital Solutions provides ERP software development services across Mumbai including Byculla, Dadar, Lower Parel, Andheri, Bandra, Borivali, Thane, and Navi Mumbai. We work with businesses of all sizes — from small retail shops needing basic inventory management to large enterprises requiring comprehensive multi-department ERP platforms.
+            CH Digital Solutions provides ERP software development services across Mumbai including Byculla, Dadar, Lower Parel, Andheri, Bandra, Borivali, Thane, and Navi Mumbai. We work with businesses of all sizes - from small retail shops needing basic inventory management to large enterprises requiring comprehensive multi-department ERP platforms.
           </p>
         </div>
 

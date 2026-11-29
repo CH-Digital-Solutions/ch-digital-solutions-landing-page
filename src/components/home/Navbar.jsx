@@ -1,10 +1,17 @@
 import { useState, useEffect } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, ArrowRight, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ThemeToggle from '../ThemeToggle'
 
 const DARK_LOGO  = '/ch_logo_d.webp'
 const LIGHT_LOGO = '/CH black color logo with transparent background.svg'
+
+const NAV_LINKS = [
+  { label: 'Our Work', href: '/#work' },
+  { label: 'Products', href: '/#products' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Blog', to: '/blog' },
+]
 
 function getTheme() {
   return document.documentElement.getAttribute('data-theme') || 'light'
@@ -24,108 +31,117 @@ export default function Navbar() {
     return () => observer.disconnect()
   }, [])
 
+  // Lock page scroll and allow Escape to close while the mobile menu is open
+  useEffect(() => {
+    if (!isMenuOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => e.key === 'Escape' && setIsMenuOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [isMenuOpen])
+
   const logoSrc = theme === 'dark' ? DARK_LOGO : LIGHT_LOGO
+  const closeMenu = () => setIsMenuOpen(false)
 
   return (
     <>
-      <div className="flex justify-center z-50">
-        <div className="bg-[var(--nav-bg)] z-50 fixed top-0 backdrop-blur-sm w-full px-2
-          md:top-6 md:w-[min(94%,920px)] md:px-6 md:h-16 md:rounded-full border-b md:border border-[var(--nav-border)] flex flex-row items-center justify-between h-16">
+      <header className="fixed top-0 inset-x-0 z-50 bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--nav-border)]">
+        <div className="mx-auto flex h-16 md:h-[72px] w-full max-w-[1192px] items-center justify-between px-5">
 
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3">
-            <img loading="lazy"
+          <Link to="/" className="flex items-center gap-2.5" onClick={closeMenu}>
+            <img
               src={logoSrc}
-              width="48"
-              height="48"
-              className="w-10 md:w-12 transition-opacity duration-200"
-              alt="CH Labs Logo"
+              width="40"
+              height="40"
+              className="w-9 md:w-10"
+              alt="CH Digital Solutions logo"
             />
-            <div className='flex flex-col leading-none'>
-              <div className="text-[18px] md:text-[20px] font-semibold jakarta text-[var(--text-primary)]">CH Digital</div>
-              <div className='text-xs md:text-sm font-light pl-0.5 text-[var(--text-primary)]'>Solutions</div>
+            <div className="flex flex-col leading-none">
+              <span className="jakarta text-[19px] md:text-[21px] text-[var(--text-primary)]">CH Digital</span>
+              <span className="text-[11px] md:text-xs tracking-[0.08em] text-[var(--text-muted)] mt-0.5">Solutions</span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex flex-row items-center gap-6 inter">
-            <div className="flex flex-row items-center text-[var(--nav-link)] font-light text-sm gap-6 lg:gap-8">
-              <a href="/#home" className="hover:text-[var(--nav-link-hover)] transition-colors">Home</a>
-              <a href="/#products" className="hover:text-[var(--nav-link-hover)] transition-colors">Products</a>
-              <a href="/#services" className="hover:text-[var(--nav-link-hover)] transition-colors">Services</a>
-              <a href="/#work" className="hover:text-[var(--nav-link-hover)] transition-colors">Our Work</a>
-              <Link to="/blog" className="hover:text-[var(--nav-link-hover)] transition-colors">Blogs</Link>
+          <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+            <div className="flex items-center gap-7 lg:gap-9 text-[15px] text-[var(--nav-link)]">
+              {NAV_LINKS.map((item) =>
+                item.to ? (
+                  <Link key={item.label} to={item.to} className="hover:text-[var(--nav-link-hover)] transition-colors">{item.label}</Link>
+                ) : (
+                  <a key={item.label} href={item.href} className="hover:text-[var(--nav-link-hover)] transition-colors">{item.label}</a>
+                )
+              )}
             </div>
             <div className="flex items-center gap-3">
-              <a href="/#contact" data-open-contact="true">
-                <div className="bg-[var(--cta-bg)] h-9.5 px-5 flex justify-center items-center rounded-full text-[var(--cta-text)] font-semibold inter hover:bg-[var(--cta-hover)] text-sm cursor-pointer transition-colors">
-                  Contact us
-                </div>
-              </a>
               <ThemeToggle inline />
+              <a
+                href="/#contact"
+                className="inline-flex h-10 items-center rounded-lg bg-[var(--cta-bg)] px-5 text-sm font-semibold text-[var(--cta-text)] hover:bg-[var(--cta-hover)] transition-colors"
+              >
+                Start a project
+              </a>
             </div>
-          </div>
+          </nav>
 
-
-          {/* Mobile: Theme Toggle + Hamburger */}
-          <div className="flex items-center gap-1 md:hidden">
+          {/* Mobile: theme switch + hamburger */}
+          <div className="flex items-center gap-1.5 md:hidden">
             <ThemeToggle inline />
             <button
-              aria-label="Toggle mobile menu"
-              className="text-[var(--text-primary)] p-2"
+              type="button"
+              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+              className="-mr-2 p-2 text-[var(--text-primary)]"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
-              {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Mobile Menu Dropdown */}
-        {isMenuOpen && (
-          <div className="fixed top-16 left-0 w-full bg-[var(--mobile-menu-bg)] backdrop-blur-md z-40 md:hidden border-b border-[var(--border-color)]">
-            <div className="flex flex-col items-center py-6 gap-6 inter">
-              <a
-                href="/#home"
-                className="text-[var(--nav-link)] hover:text-[var(--text-primary)] text-lg transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Home
-              </a>
-              <a
-                href="/#products"
-                className="text-[var(--nav-link)] hover:text-[var(--text-primary)] text-lg transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Products
-              </a>
-              <a
-                href="/#services"
-                className="text-[var(--nav-link)] hover:text-[var(--text-primary)] text-lg transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Services
-              </a>
-              <a
-                href="/#work"
-                className="text-[var(--nav-link)] hover:text-[var(--text-primary)] text-lg transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Our Work
-              </a>
-              <a
-                href="/#contact"
-                data-open-contact="true"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <div className="bg-[var(--cta-bg)] h-11 w-32 flex justify-center items-center rounded-full text-[var(--cta-text)] font-semibold inter hover:bg-[var(--cta-hover)] text-base cursor-pointer mt-2">
-                  Contact us
-                </div>
-              </a>
-            </div>
+      {/* Mobile Menu: full screen below the header */}
+      {isMenuOpen && (
+        <div
+          id="mobile-menu"
+          className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col bg-[var(--mobile-menu-bg)] backdrop-blur-md md:hidden"
+        >
+          <nav className="flex flex-col px-5 pt-4" aria-label="Mobile navigation">
+            {NAV_LINKS.map((item) => {
+              const className = 'jakarta flex items-center justify-between border-b border-[var(--border-color)] py-5 text-[28px] text-[var(--text-primary)]'
+              const arrow = <ArrowRight size={20} className="text-[var(--text-muted)]" />
+              return item.to ? (
+                <Link key={item.label} to={item.to} className={className} onClick={closeMenu}>{item.label}{arrow}</Link>
+              ) : (
+                <a key={item.label} href={item.href} className={className} onClick={closeMenu}>{item.label}{arrow}</a>
+              )
+            })}
+          </nav>
+
+          <div className="mt-auto flex flex-col gap-3 px-5 pb-8 pt-6">
+            <a
+              href="/#contact"
+              onClick={closeMenu}
+              className="inline-flex h-12 items-center justify-center rounded-lg bg-[var(--cta-bg)] text-base font-semibold text-[var(--cta-text)]"
+            >
+              Start a project
+            </a>
+            <a
+              href="tel:+919022863917"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[var(--cta2-border)] text-base font-medium text-[var(--text-primary)]"
+            >
+              <Phone size={17} />
+              Call +91 90228 63917
+            </a>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </>
   )
 }
-

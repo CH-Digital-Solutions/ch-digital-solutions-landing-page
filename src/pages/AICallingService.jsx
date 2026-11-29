@@ -94,7 +94,7 @@ function CallingAgentPreview() {
                 </div>
             )}
 
-            {/* ── RINGING STATE — iOS Incoming Call ── */}
+            {/* ── RINGING STATE - iOS Incoming Call ── */}
             {callState === 'ringing' && (
                 <div className="flex-1 flex flex-col items-center px-4" style={{ animation: 'aiFadeIn 0.3s ease both' }}>
                     <div className="flex flex-col items-center mt-12">
@@ -126,7 +126,7 @@ function CallingAgentPreview() {
                 </div>
             )}
 
-            {/* ── CONNECTED STATE — Active Call ── */}
+            {/* ── CONNECTED STATE - Active Call ── */}
             {callState === 'connected' && (
                 <div className="flex-1 flex flex-col items-center px-4" style={{ animation: 'aiFadeIn 0.3s ease both' }}>
                     <div className="flex flex-col items-center mt-10">
@@ -332,14 +332,14 @@ export default function AICallingService() {
                 <div ref={heroRef} className={`pt-8 md:pt-12 pb-16 md:pb-24 ai-reveal ${heroVisible ? 'visible' : ''}`}>
                     <div className="max-w-7xl mx-auto px-4 sm:px-8 md:px-12 lg:px-20 xl:px-28">
                         <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20">
-                             {/* Left — Phone Mockup (Hidden on mobile, visible on desktop) */}
+                             {/* Left - Phone Mockup (Hidden on mobile, visible on desktop) */}
                             <div className="hidden lg:flex flex-1 w-full lg:w-auto justify-center">
                                 <PhoneMockup>
                                     <CallingAgentPreview />
                                 </PhoneMockup>
                             </div>
 
-                            {/* Right — Text */}
+                            {/* Right - Text */}
                             <div className="flex-1 w-full lg:w-auto">
                                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-6" style={{ background: 'rgba(79,70,229,0.08)', border: '1px solid rgba(79,70,229,0.18)' }}>
                                     <Phone className="w-3.5 h-3.5" style={{ color: '#4F46E5' }} />
@@ -349,11 +349,11 @@ export default function AICallingService() {
                                     AI-Powered Calling<br />Agent That Never<br />Sleeps
                                 </h1>
                                 <p className="text-[var(--text-secondary)] text-sm sm:text-base font-light leading-relaxed mt-5 max-w-lg">
-                                    An intelligent voice agent that answers every call, understands customer intent, books appointments, and follows up — all without human intervention.
+                                    An intelligent voice agent that answers every call, understands customer intent, books appointments, and follows up - all without human intervention.
                                 </p>
                                 <div className="mt-7 space-y-3.5">
                                     {[
-                                        { icon: Clock, text: '24/7 availability — never miss a call' },
+                                        { icon: Clock, text: '24/7 availability - never miss a call' },
                                         { icon: Bot, text: 'Live transcription & smart responses' },
                                         { icon: Bell, text: 'Automatic appointment scheduling' },
                                         { icon: CheckCircle2, text: 'Instant follow-ups & confirmations' },

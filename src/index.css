@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   CH DIGITAL SOLUTIONS — SEMANTIC DESIGN SYSTEM & TOKENS
+   CH DIGITAL SOLUTIONS - SEMANTIC DESIGN SYSTEM & TOKENS
    Light & Dark Mode Architecture
    ========================================================================== */
 
@@ -11,53 +11,55 @@
   color-scheme: light;
 
   /* Surfaces & Backgrounds */
-  --bg-primary: #fafaf8;
-  --bg-secondary: #f2f2ee;
-  --bg-elevated: #ffffff;
-  --bg-card: #ffffff;
-  --bg-hover: rgba(0, 0, 0, 0.035);
-  --bg-glass: rgba(250, 250, 248, 0.88);
+  --bg-primary: #f7f6f3;
+  --bg-secondary: #efede8;
+  --bg-elevated: #fdfcfa;
+  --bg-card: #fdfcfa;
+  --bg-hover: rgba(28, 25, 23, 0.035);
+  --bg-glass: rgba(247, 246, 243, 0.88);
 
   /* Borders & Dividers */
-  --border-color: rgba(0, 0, 0, 0.08);
-  --border-hover: rgba(0, 0, 0, 0.18);
-  --border-subtle: rgba(0, 0, 0, 0.08);
-  --border-medium: rgba(0, 0, 0, 0.14);
-  --border-strong: rgba(0, 0, 0, 0.22);
-  --divider-color: rgba(0, 0, 0, 0.08);
+  --border-color: rgba(28, 25, 23, 0.08);
+  --border-hover: rgba(28, 25, 23, 0.18);
+  --border-subtle: rgba(28, 25, 23, 0.08);
+  --border-medium: rgba(28, 25, 23, 0.14);
+  --border-strong: rgba(28, 25, 23, 0.22);
+  --divider-color: rgba(28, 25, 23, 0.08);
 
   /* Typography */
-  --text-primary: #121214;
-  --text-secondary: #52525b;
-  --text-muted: #71717a;
+  --text-primary: #1a1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
   --text-inverse: #ffffff;
 
   /* Accents */
-  --accent-primary: #121214;
+  --brand: #1d4ed8;
+  --brand-soft: rgba(29, 78, 216, 0.08);
+  --accent-primary: #1a1917;
   --accent-hover: #27272a;
-  --accent-light: #f2f2ee;
+  --accent-light: #efede8;
 
   /* Shadows & Ambient Lighting (Zero Box-Shadow System-wide) */
   --shadow-soft: none;
   --shadow-card: none;
   --glow-ambient: none;
-  --backdrop-blur-overlay: rgba(250, 250, 248, 0.88);
+  --backdrop-blur-overlay: rgba(247, 246, 243, 0.88);
 
   /* Navbar */
-  --nav-bg: rgba(250, 250, 248, 0.88);
-  --nav-border: rgba(0, 0, 0, 0.08);
-  --nav-link: #52525b;
-  --nav-link-hover: #121214;
-  --mobile-menu-bg: rgba(250, 250, 248, 0.98);
+  --nav-bg: rgba(247, 246, 243, 0.9);
+  --nav-border: rgba(28, 25, 23, 0.08);
+  --nav-link: #57534e;
+  --nav-link-hover: #1a1917;
+  --mobile-menu-bg: rgba(247, 246, 243, 0.98);
 
   /* CTA Buttons */
-  --cta-bg: #121214;
+  --cta-bg: #1a1917;
   --cta-text: #ffffff;
-  --cta-hover: #27272a;
+  --cta-hover: #2e2c29;
   --cta2-bg: transparent;
-  --cta2-border: rgba(0, 0, 0, 0.18);
-  --cta2-text: #121214;
-  --cta2-hover-border: #121214;
+  --cta2-border: rgba(28, 25, 23, 0.18);
+  --cta2-text: #1a1917;
+  --cta2-hover-border: #1a1917;
 
   /* Cards */
   --card-icon-bg: #f2f2ee;
@@ -66,44 +68,44 @@
   /* Badges */
   --badge-bg: #f2f2ee;
   --badge-text: #121214;
-  --badge-border: rgba(0, 0, 0, 0.08);
+  --badge-border: rgba(28, 25, 23, 0.08);
 
   /* Contact */
-  --contact-section-bg: #f2f2ee;
-  --contact-icon-bg: rgba(0, 0, 0, 0.05);
-  --contact-icon-hover: rgba(0, 0, 0, 0.10);
+  --contact-section-bg: #efede8;
+  --contact-icon-bg: rgba(28, 25, 23, 0.05);
+  --contact-icon-hover: rgba(28, 25, 23, 0.10);
   --contact-icon-color: #121214;
 
   /* Form */
-  --form-bg: #ffffff;
-  --form-border: rgba(0, 0, 0, 0.10);
-  --input-bg: #ffffff;
-  --input-border: rgba(0, 0, 0, 0.12);
-  --input-focus-border: #121214;
+  --form-bg: #fdfcfa;
+  --form-border: rgba(28, 25, 23, 0.10);
+  --input-bg: #fdfcfa;
+  --input-border: rgba(28, 25, 23, 0.12);
+  --input-focus-border: #1d4ed8;
   --input-placeholder: #a1a1aa;
   --select-option-bg: #ffffff;
 
   /* Footer */
-  --footer-bg: #f2f2ee;
-  --footer-border: rgba(0, 0, 0, 0.08);
+  --footer-bg: #efede8;
+  --footer-border: rgba(28, 25, 23, 0.08);
 
   /* Tech Tags */
   --tag-bg: #f2f2ee;
   --tag-text: #121214;
-  --tag-border: rgba(0, 0, 0, 0.08);
+  --tag-border: rgba(28, 25, 23, 0.08);
 
   /* Testimonial */
-  --testi-glow: rgba(0, 0, 0, 0.02);
-  --testi-card-border: rgba(0, 0, 0, 0.08);
-  --testi-accent-line: rgba(0, 0, 0, 0.12);
-  --testi-quote-bg: rgba(0, 0, 0, 0.04);
+  --testi-glow: rgba(28, 25, 23, 0.02);
+  --testi-card-border: rgba(28, 25, 23, 0.08);
+  --testi-accent-line: rgba(28, 25, 23, 0.12);
+  --testi-quote-bg: rgba(28, 25, 23, 0.04);
   --testi-quote-icon: #71717a;
-  --testi-divider-from: rgba(0, 0, 0, 0.10);
-  --testi-author-border: rgba(0, 0, 0, 0.08);
+  --testi-divider-from: rgba(28, 25, 23, 0.10);
+  --testi-author-border: rgba(28, 25, 23, 0.08);
   --testi-author-bg: #ffffff;
 
   /* Misc */
-  --zoom-overlay: rgba(0, 0, 0, 0.90);
+  --zoom-overlay: rgba(28, 25, 23, 0.90);
 
   /* Scoped Project Tokens */
   --project-black: var(--bg-primary);
@@ -139,8 +141,8 @@
   --node-border: var(--border-color);
   --node-text: var(--text-primary);
   --node-muted: var(--text-secondary);
-  --node-line: rgba(0, 0, 0, 0.12);
-  --node-glow: rgba(0, 0, 0, 0.04);
+  --node-line: rgba(28, 25, 23, 0.12);
+  --node-glow: rgba(28, 25, 23, 0.04);
 }
 
 /* ── DARK THEME ── */
@@ -148,96 +150,98 @@
   color-scheme: dark;
 
   /* Surfaces & Backgrounds */
-  --bg-primary: #050505;
-  --bg-secondary: #0c0c0c;
-  --bg-elevated: #141416;
-  --bg-card: #0e0e10;
-  --bg-hover: rgba(255, 255, 255, 0.05);
-  --bg-glass: rgba(12, 12, 12, 0.85);
+  --bg-primary: #141312;
+  --bg-secondary: #1a1917;
+  --bg-elevated: #211f1d;
+  --bg-card: #1c1b19;
+  --bg-hover: rgba(255, 250, 240, 0.05);
+  --bg-glass: rgba(20, 19, 18, 0.88);
 
   /* Borders & Dividers */
-  --border-color: rgba(255, 255, 255, 0.12);
-  --border-hover: rgba(255, 255, 255, 0.28);
-  --border-subtle: rgba(255, 255, 255, 0.10);
-  --border-medium: rgba(255, 255, 255, 0.18);
-  --border-strong: rgba(255, 255, 255, 0.28);
-  --divider-color: rgba(255, 255, 255, 0.10);
+  --border-color: rgba(255, 250, 240, 0.12);
+  --border-hover: rgba(255, 250, 240, 0.28);
+  --border-subtle: rgba(255, 250, 240, 0.10);
+  --border-medium: rgba(255, 250, 240, 0.18);
+  --border-strong: rgba(255, 250, 240, 0.28);
+  --divider-color: rgba(255, 250, 240, 0.10);
 
   /* Typography */
-  --text-primary: #f5f5f5;
-  --text-secondary: #a3a3a3;
-  --text-muted: #737373;
-  --text-inverse: #050505;
+  --text-primary: #f2f0ec;
+  --text-secondary: #aba59e;
+  --text-muted: #8a847d;
+  --text-inverse: #141312;
 
   /* Accents */
+  --brand: #8fb0ff;
+  --brand-soft: rgba(143, 176, 255, 0.10);
   --accent-primary: #ffffff;
-  --accent-hover: rgba(255, 255, 255, 0.90);
-  --accent-light: rgba(255, 255, 255, 0.10);
+  --accent-hover: rgba(255, 250, 240, 0.90);
+  --accent-light: rgba(255, 250, 240, 0.10);
 
   /* Shadows & Ambient Lighting (Zero Box-Shadow System-wide) */
   --shadow-soft: none;
   --shadow-card: none;
   --glow-ambient: none;
-  --backdrop-blur-overlay: rgba(5, 5, 5, 0.88);
+  --backdrop-blur-overlay: rgba(20, 19, 18, 0.88);
 
   /* Navbar */
-  --nav-bg: rgba(12, 12, 12, 0.85);
-  --nav-border: rgba(255, 255, 255, 0.10);
-  --nav-link: rgba(255, 255, 255, 0.65);
+  --nav-bg: rgba(20, 19, 18, 0.9);
+  --nav-border: rgba(255, 250, 240, 0.10);
+  --nav-link: rgba(255, 250, 240, 0.65);
   --nav-link-hover: #ffffff;
-  --mobile-menu-bg: rgba(10, 10, 12, 0.97);
+  --mobile-menu-bg: rgba(20, 19, 18, 0.98);
 
   /* CTA Buttons */
-  --cta-bg: #ffffff;
-  --cta-text: #050505;
-  --cta-hover: #e5e5e5;
+  --cta-bg: #f2f0ec;
+  --cta-text: #141312;
+  --cta-hover: #dedad3;
   --cta2-bg: transparent;
-  --cta2-border: rgba(255, 255, 255, 0.25);
+  --cta2-border: rgba(255, 250, 240, 0.25);
   --cta2-text: #ffffff;
-  --cta2-hover-border: rgba(255, 255, 255, 0.60);
+  --cta2-hover-border: rgba(255, 250, 240, 0.60);
 
   /* Cards */
-  --card-icon-bg: rgba(255, 255, 255, 0.08);
-  --card-icon-color: rgba(255, 255, 255, 0.90);
+  --card-icon-bg: rgba(255, 250, 240, 0.08);
+  --card-icon-color: rgba(255, 250, 240, 0.90);
 
   /* Badges */
-  --badge-bg: rgba(255, 255, 255, 0.06);
+  --badge-bg: rgba(255, 250, 240, 0.06);
   --badge-text: #f5f5f5;
-  --badge-border: rgba(255, 255, 255, 0.15);
+  --badge-border: rgba(255, 250, 240, 0.15);
 
   /* Contact */
-  --contact-section-bg: #0c0c0e;
-  --contact-icon-bg: rgba(255, 255, 255, 0.06);
-  --contact-icon-hover: rgba(255, 255, 255, 0.12);
-  --contact-icon-color: rgba(255, 255, 255, 0.90);
+  --contact-section-bg: #1a1917;
+  --contact-icon-bg: rgba(255, 250, 240, 0.06);
+  --contact-icon-hover: rgba(255, 250, 240, 0.12);
+  --contact-icon-color: rgba(255, 250, 240, 0.90);
 
   /* Form */
-  --form-bg: #111114;
-  --form-border: rgba(255, 255, 255, 0.12);
-  --input-bg: rgba(255, 255, 255, 0.04);
-  --input-border: rgba(255, 255, 255, 0.12);
-  --input-focus-border: rgba(255, 255, 255, 0.40);
+  --form-bg: #1c1b19;
+  --form-border: rgba(255, 250, 240, 0.12);
+  --input-bg: rgba(255, 250, 240, 0.04);
+  --input-border: rgba(255, 250, 240, 0.12);
+  --input-focus-border: #8fb0ff;
   --input-placeholder: #52525b;
-  --select-option-bg: #141416;
+  --select-option-bg: #211f1d;
 
   /* Footer */
-  --footer-bg: #08080a;
-  --footer-border: rgba(255, 255, 255, 0.10);
+  --footer-bg: #1a1917;
+  --footer-border: rgba(255, 250, 240, 0.10);
 
   /* Tech Tags */
-  --tag-bg: rgba(255, 255, 255, 0.05);
-  --tag-text: rgba(255, 255, 255, 0.70);
-  --tag-border: rgba(255, 255, 255, 0.12);
+  --tag-bg: rgba(255, 250, 240, 0.05);
+  --tag-text: rgba(255, 250, 240, 0.70);
+  --tag-border: rgba(255, 250, 240, 0.12);
 
   /* Testimonial */
-  --testi-glow: rgba(255, 255, 255, 0.04);
-  --testi-card-border: rgba(255, 255, 255, 0.14);
-  --testi-accent-line: rgba(255, 255, 255, 0.25);
-  --testi-quote-bg: rgba(255, 255, 255, 0.06);
-  --testi-quote-icon: rgba(255, 255, 255, 0.35);
-  --testi-divider-from: rgba(255, 255, 255, 0.25);
-  --testi-author-border: rgba(255, 255, 255, 0.14);
-  --testi-author-bg: rgba(255, 255, 255, 0.06);
+  --testi-glow: rgba(255, 250, 240, 0.04);
+  --testi-card-border: rgba(255, 250, 240, 0.14);
+  --testi-accent-line: rgba(255, 250, 240, 0.25);
+  --testi-quote-bg: rgba(255, 250, 240, 0.06);
+  --testi-quote-icon: rgba(255, 250, 240, 0.35);
+  --testi-divider-from: rgba(255, 250, 240, 0.25);
+  --testi-author-border: rgba(255, 250, 240, 0.14);
+  --testi-author-bg: rgba(255, 250, 240, 0.06);
 
   /* Misc */
   --zoom-overlay: rgba(0, 0, 0, 0.92);
@@ -276,18 +280,18 @@
   --node-border: var(--border-color);
   --node-text: var(--text-primary);
   --node-muted: var(--text-secondary);
-  --node-line: rgba(255, 255, 255, 0.15);
-  --node-glow: rgba(255, 255, 255, 0.06);
+  --node-line: rgba(255, 250, 240, 0.15);
+  --node-glow: rgba(255, 250, 240, 0.06);
 }
 
 /* ==========================================================================
    UNIFIED TYPOGRAPHY SYSTEM
-   Headings: Plus Jakarta Sans
+   Headings & body: Google Sans
    Body, UI, Inputs, Buttons: Inter
    ========================================================================== */
 :root {
-  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 html {
@@ -315,6 +319,18 @@ h6,
 
 .inter {
   font-family: var(--font-body);
+}
+
+/* One weight and tracking for every heading keeps the type system consistent */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.jakarta {
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 /* ==========================================================================
@@ -381,7 +397,7 @@ img, svg, video, canvas {
   }
 }
 
-/* ===== Theme Toggle — Inline (Mobile Navbar) ===== */
+/* ===== Theme Toggle - Inline (Mobile Navbar) ===== */
 .theme-toggle-inline {
   width: 38px;
   height: 38px;
@@ -428,104 +444,97 @@ img, svg, video, canvas {
   background: linear-gradient(to right, var(--testi-divider-from), transparent);
 }
 
-/* ===== Contact CTA Banner Card (Adaptive Light/Dark & Zero Box Shadow) ===== */
-.chds-contact-banner {
-  background-color: #070709;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  color: #ffffff;
+/* ===== Carousel: hidden scrollbar, responsive slide widths ===== */
+.carousel-track {
+  scrollbar-width: none;
 }
 
-[data-theme="light"] .chds-contact-banner,
-:root:not([data-theme="dark"]) .chds-contact-banner {
-  background-color: #ffffff !important;
-  border: 1px solid rgba(0, 0, 0, 0.08) !important;
-  color: #121214 !important;
+.carousel-track::-webkit-scrollbar {
+  display: none;
 }
 
-.chds-contact-banner__notch {
-  width: 40px;
-  height: 4px;
-  background-color: rgba(255, 255, 255, 0.4);
+.carousel-slide {
+  width: 84%;
+}
+
+@media (min-width: 640px) {
+  .carousel-slide {
+    width: 60%;
+  }
+}
+
+@media (min-width: 768px) {
+  .carousel-slide {
+    width: calc((100% - 24px) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel-slide {
+    width: calc((100% - (var(--cols) - 1) * 24px) / var(--cols));
+  }
+}
+
+/* ===== Client logo marquee ===== */
+.logo-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  gap: 40px;
+  animation: logo-marquee 60s linear infinite;
+}
+
+.logo-marquee:hover .logo-track {
+  animation-play-state: paused;
+}
+
+.logo-item {
+  width: 64px;
+  height: 64px;
   border-radius: 9999px;
-  margin: 0 auto 16px;
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition: filter 0.25s ease, opacity 0.25s ease;
 }
 
-[data-theme="light"] .chds-contact-banner__notch,
-:root:not([data-theme="dark"]) .chds-contact-banner__notch {
-  background-color: rgba(0, 0, 0, 0.18) !important;
+.logo-item:hover {
+  filter: none;
+  opacity: 1;
 }
 
-.chds-contact-banner__overline {
-  color: #a1a1aa;
+@keyframes logo-marquee {
+  to {
+    transform: translateX(calc(-50% - 20px));
+  }
 }
 
-[data-theme="light"] .chds-contact-banner__overline,
-:root:not([data-theme="dark"]) .chds-contact-banner__overline {
-  color: #71717a !important;
+@media (prefers-reduced-motion: reduce) {
+  .logo-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+
+  .logo-track .logo-item[aria-hidden="true"] {
+    display: none;
+  }
 }
 
-.chds-contact-banner__title {
-  color: #ffffff;
+/* ===== Mobile action bar: keep page content clear of it ===== */
+.mobile-action-bar {
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
 }
 
-[data-theme="light"] .chds-contact-banner__title,
-:root:not([data-theme="dark"]) .chds-contact-banner__title {
-  color: #121214 !important;
-}
-
-.chds-contact-banner__title-accent {
-  background: linear-gradient(to right, #ffffff, #e4e4e7, #a1a1aa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-[data-theme="light"] .chds-contact-banner__title-accent,
-:root:not([data-theme="dark"]) .chds-contact-banner__title-accent {
-  background: linear-gradient(to right, #121214, #3f3f46, #71717a) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  background-clip: text !important;
-}
-
-.chds-contact-banner__desc {
-  color: #a1a1aa;
-}
-
-[data-theme="light"] .chds-contact-banner__desc,
-:root:not([data-theme="dark"]) .chds-contact-banner__desc {
-  color: #52525b !important;
-}
-
-.chds-contact-banner__btn {
-  background-color: #ffffff;
-  color: #050505;
-}
-
-.chds-contact-banner__btn:hover {
-  background-color: #f4f4f5;
-}
-
-[data-theme="light"] .chds-contact-banner__btn,
-:root:not([data-theme="dark"]) .chds-contact-banner__btn {
-  background-color: #121214 !important;
-  color: #ffffff !important;
-}
-
-[data-theme="light"] .chds-contact-banner__btn:hover,
-:root:not([data-theme="dark"]) .chds-contact-banner__btn:hover {
-  background-color: #27272a !important;
-}
-
-[data-theme="light"] .chds-contact-banner svg,
-:root:not([data-theme="dark"]) .chds-contact-banner svg {
-  opacity: 0.16;
-  filter: invert(1);
-}
-
-[data-theme="light"] .chds-contact-banner .blur-3xl,
-[data-theme="light"] .chds-contact-banner .blur-\[100px\] {
-  opacity: 0.04 !important;
+@media (max-width: 767px) {
+  body:not(:has(footer)) {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+  }
 }
 
 /* Respect reduced motion */

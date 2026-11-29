@@ -1,6 +1,8 @@
 import Navbar from "../../components/home/Navbar";
 import Footer from "../../components/home/Footer";
 import SEO from "../../components/SEO";
+import BackLink from '../../components/BackLink'
+import { openContactModal } from '../../components/home/ContactModal'
 
 const blogSchema = {
   "@context": "https://schema.org",
@@ -49,6 +51,8 @@ const HowToBuildEcommerceWebsite = () => {
 
             <div className="max-w-5xl mx-auto px-6 pt-40 pb-24">
 
+                <BackLink />
+
                 <h1 className="text-5xl font-semibold mb-8">
                     How to Build an Ecommerce Website (Step by Step)
                 </h1>
@@ -61,7 +65,7 @@ const HowToBuildEcommerceWebsite = () => {
                 </p>
 
                 <h2 className="text-3xl font-semibold mt-16 mb-6">
-                    Step 1 — Choose the Right Platform
+                    Step 1 - Choose the Right Platform
                 </h2>
 
                 <p className="text-[var(--text-muted)] mb-6">
@@ -71,7 +75,7 @@ const HowToBuildEcommerceWebsite = () => {
                 </p>
 
                 <h2 className="text-3xl font-semibold mt-16 mb-6">
-                    Step 2 — Design Your Online Store
+                    Step 2 - Design Your Online Store
                 </h2>
 
                 <p className="text-[var(--text-muted)] mb-6">
@@ -81,7 +85,7 @@ const HowToBuildEcommerceWebsite = () => {
                 </p>
 
                 <h2 className="text-3xl font-semibold mt-16 mb-6">
-                    Step 3 — Add Products
+                    Step 3 - Add Products
                 </h2>
 
                 <p className="text-[var(--text-muted)] mb-6">
@@ -90,7 +94,7 @@ const HowToBuildEcommerceWebsite = () => {
                 </p>
 
                 <h2 className="text-3xl font-semibold mt-16 mb-6">
-                    Step 4 — Integrate Payment Gateway
+                    Step 4 - Integrate Payment Gateway
                 </h2>
 
                 <p className="text-[var(--text-muted)] mb-6">
@@ -99,7 +103,7 @@ const HowToBuildEcommerceWebsite = () => {
                 </p>
 
                 <h2 className="text-3xl font-semibold mt-16 mb-6">
-                    Step 5 — Launch and Optimize
+                    Step 5 - Launch and Optimize
                 </h2>
 
                 <p className="text-[var(--text-muted)] mb-6">

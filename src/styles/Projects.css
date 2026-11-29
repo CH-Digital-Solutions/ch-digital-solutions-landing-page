@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CH DIGITAL SOLUTIONS — DEDICATED PROJECTS PAGE STYLES
+   CH DIGITAL SOLUTIONS - DEDICATED PROJECTS PAGE STYLES
    Monochrome Premium Design System
    ========================================================================== */
 
@@ -70,11 +70,11 @@
 }
 
 .chds-projects-title {
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(2.4rem, 5vw, 4.4rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.06;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   color: var(--project-white);
   margin: 0 0 1.25rem;
 }
@@ -291,9 +291,9 @@
 }
 
 .chds-projects-card-title {
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--project-white);
   letter-spacing: -0.02em;
   line-height: 1.25;

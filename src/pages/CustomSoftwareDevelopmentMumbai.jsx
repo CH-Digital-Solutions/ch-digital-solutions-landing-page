@@ -235,19 +235,19 @@ const CustomSoftwareDevelopmentMumbai = () => {
                         <div>
                             <h3 className="font-semibold mb-3">Application Development</h3>
                             <ul className="text-[var(--text-muted)] space-y-2">
-                                <li>• <strong className="text-[var(--text-primary)]">React.js & Next.js</strong> — Modern frontend for dashboards and web apps</li>
-                                <li>• <strong className="text-[var(--text-primary)]">Node.js & Express</strong> — Scalable backend APIs and microservices</li>
-                                <li>• <strong className="text-[var(--text-primary)]">Python (Django/Flask)</strong> — Data processing and automation backends</li>
-                                <li>• <strong className="text-[var(--text-primary)]">React Native</strong> — Cross-platform <a href="/mobile-app-development-mumbai" className="underline">mobile applications</a></li>
+                                <li>• <strong className="text-[var(--text-primary)]">React.js & Next.js</strong> - Modern frontend for dashboards and web apps</li>
+                                <li>• <strong className="text-[var(--text-primary)]">Node.js & Express</strong> - Scalable backend APIs and microservices</li>
+                                <li>• <strong className="text-[var(--text-primary)]">Python (Django/Flask)</strong> - Data processing and automation backends</li>
+                                <li>• <strong className="text-[var(--text-primary)]">React Native</strong> - Cross-platform <a href="/mobile-app-development-mumbai" className="underline">mobile applications</a></li>
                             </ul>
                         </div>
                         <div>
                             <h3 className="font-semibold mb-3">Data & Infrastructure</h3>
                             <ul className="text-[var(--text-muted)] space-y-2">
-                                <li>• <strong className="text-[var(--text-primary)]">MongoDB & PostgreSQL</strong> — NoSQL and relational databases</li>
-                                <li>• <strong className="text-[var(--text-primary)]">Redis</strong> — In-memory caching for high-performance apps</li>
-                                <li>• <strong className="text-[var(--text-primary)]">AWS & Vercel</strong> — Cloud hosting with auto-scaling</li>
-                                <li>• <strong className="text-[var(--text-primary)]">REST & GraphQL APIs</strong> — Third-party integrations</li>
+                                <li>• <strong className="text-[var(--text-primary)]">MongoDB & PostgreSQL</strong> - NoSQL and relational databases</li>
+                                <li>• <strong className="text-[var(--text-primary)]">Redis</strong> - In-memory caching for high-performance apps</li>
+                                <li>• <strong className="text-[var(--text-primary)]">AWS & Vercel</strong> - Cloud hosting with auto-scaling</li>
+                                <li>• <strong className="text-[var(--text-primary)]">REST & GraphQL APIs</strong> - Third-party integrations</li>
                             </ul>
                         </div>
                     </div>
@@ -262,7 +262,7 @@ const CustomSoftwareDevelopmentMumbai = () => {
                         <li>• <strong className="text-[var(--text-primary)]">Built for Your Business:</strong> We don't sell pre-made templates or generic tools. Every line of code is written specifically for your workflows, ensuring maximum efficiency and zero unnecessary features.</li>
                         <li>• <strong className="text-[var(--text-primary)]">Scalable Architecture:</strong> Our systems are designed to grow with your business. Whether you start with 5 users or 5,000, the software will perform reliably without needing a complete overhaul.</li>
                         <li>• <strong className="text-[var(--text-primary)]">Transparent Process:</strong> You get regular updates, live demos, and full access to project tracking. We believe in building trust through complete transparency at every stage of development.</li>
-                        <li>• <strong className="text-[var(--text-primary)]">Startup-Friendly Pricing:</strong> We offer competitive pricing designed for startups and growing businesses. No hidden costs, no surprises — just honest, value-driven development.</li>
+                        <li>• <strong className="text-[var(--text-primary)]">Startup-Friendly Pricing:</strong> We offer competitive pricing designed for startups and growing businesses. No hidden costs, no surprises - just honest, value-driven development.</li>
                     </ul>
                 </div>
 
@@ -296,7 +296,7 @@ const CustomSoftwareDevelopmentMumbai = () => {
                         <div>
                             <h3 className="font-semibold text-lg">What is custom software development?</h3>
                             <p className="text-[var(--text-muted)] mt-2">
-                                Custom software development is the process of designing, building, and deploying software applications that are specifically created for your business requirements. Unlike off-the-shelf solutions like Zoho, Salesforce, or Tally, custom software is tailored to match your exact workflows, terminology, and business rules — eliminating the need to adapt your processes to fit a generic tool.
+                                Custom software development is the process of designing, building, and deploying software applications that are specifically created for your business requirements. Unlike off-the-shelf solutions like Zoho, Salesforce, or Tally, custom software is tailored to match your exact workflows, terminology, and business rules - eliminating the need to adapt your processes to fit a generic tool.
                             </p>
                         </div>
                         <div>

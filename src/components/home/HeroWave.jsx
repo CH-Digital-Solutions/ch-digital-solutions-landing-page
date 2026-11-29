@@ -1,7 +1,7 @@
 import React, { useId } from 'react'
 
 /**
- * HeroWave — Code-generated sculptural white wireframe wave mesh.
+ * HeroWave - Code-generated sculptural white wireframe wave mesh.
  * Recreates the dense, flowing 3D ribbon / particle wireframe wave
  * from the approved reference image with mixed continuous and dotted curves.
  */

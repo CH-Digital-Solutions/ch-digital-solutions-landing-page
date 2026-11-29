@@ -1,6 +1,8 @@
 import Navbar from "../../components/home/Navbar";
 import Footer from "../../components/home/Footer";
 import SEO from "../../components/SEO";
+import BackLink from '../../components/BackLink'
+import { openContactModal } from '../../components/home/ContactModal'
 
 const blogSchema = {
   "@context": "https://schema.org",
@@ -47,6 +49,8 @@ const ReactVsWordpressForStartups = () => {
         <Navbar />
 
         <div className="max-w-4xl mx-auto px-6 pt-40 pb-24">
+          <BackLink />
+
           <h1 className="text-4xl md:text-5xl font-semibold mb-8 leading-tight">
             React vs WordPress: Which is Better for Startups in 2026?
           </h1>
@@ -72,7 +76,7 @@ const ReactVsWordpressForStartups = () => {
 
           <h2 className="text-3xl font-semibold mt-16 mb-6">2. Scalability & Customization</h2>
           <p className="text-[var(--text-muted)] mb-4">
-            <strong>WordPress:</strong> Excellent for content-heavy sites (blogs, news portals, simple portfolios). However, if you are building a complex SaaS product, a custom dashboard, or an app with complex logic, trying to force WordPress to do it via plugins will result in "plugin hell"—a bloated, unmaintainable codebase.
+            <strong>WordPress:</strong> Excellent for content-heavy sites (blogs, news portals, simple portfolios). However, if you are building a complex SaaS product, a custom dashboard, or an app with complex logic, trying to force WordPress to do it via plugins will result in "plugin hell" - a bloated, unmaintainable codebase.
           </p>
           <p className="text-[var(--text-muted)] mb-6">
             <strong>React:</strong> React is unopinionated and highly modular. It was built to scale (Facebook uses it). You can build entirely custom user flows, integrate with any third-party API, and structure your app exactly as your business logic dictates without being constrained by a CMS architecture.

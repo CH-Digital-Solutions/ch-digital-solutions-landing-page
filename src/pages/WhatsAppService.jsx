@@ -101,7 +101,7 @@ function WhatsAppChatPreview() {
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: '520px', fontFamily: 'inherit' }}>
-            {/* WhatsApp Header — padded for status bar overlay */}
+            {/* WhatsApp Header - padded for status bar overlay */}
             <div className="flex items-center gap-2.5 px-3 py-2" style={{ background: '#075E54', paddingTop: '30px' }}>
                 <div className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold" style={{ background: '#128C7E', color: '#fff' }}>S</div>
                 <div className="flex-1">
@@ -112,7 +112,7 @@ function WhatsAppChatPreview() {
                     <CheckCircle2 className="w-2.5 h-2.5" /> Verified
                 </div>
             </div>
-            {/* Chat body — fills remaining space */}
+            {/* Chat body - fills remaining space */}
             <div className="flex-1 px-2.5 py-2.5 space-y-1.5 overflow-hidden" style={{ background: '#ECE5DD', backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'200\' height=\'200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cdefs%3E%3Cpattern id=\'p\' width=\'40\' height=\'40\' patternUnits=\'userSpaceOnUse\'%3E%3Cpath d=\'M20 0L40 20L20 40L0 20Z\' fill=\'none\' stroke=\'rgba(0,0,0,0.03)\' stroke-width=\'0.5\'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width=\'200\' height=\'200\' fill=\'url(%23p)\'/%3E%3C/svg%3E")' }}>
                 {messages.slice(0, visibleMessages).map((msg, i) => (
                     <div
@@ -205,7 +205,7 @@ export default function WhatsAppService() {
         {
             icon: Zap,
             title: 'AI-Powered Auto-Replies',
-            desc: 'AI understands queries and responds in ~200ms — in Hindi, English, or Hinglish. If unsure, it hands off to a human agent automatically.',
+            desc: 'AI understands queries and responds in ~200ms - in Hindi, English, or Hinglish. If unsure, it hands off to a human agent automatically.',
         },
         {
             icon: MessageSquare,
@@ -220,12 +220,12 @@ export default function WhatsAppService() {
         {
             icon: Users,
             title: 'Team Inbox & Agent Routing',
-            desc: 'Multiple agents handle chats from one dashboard. Smart round-robin assignment, skill-based routing, and agent transfer — no customer falls through.',
+            desc: 'Multiple agents handle chats from one dashboard. Smart round-robin assignment, skill-based routing, and agent transfer - no customer falls through.',
         },
         {
             icon: BarChart3,
             title: 'Real-Time Analytics',
-            desc: 'Track delivery rates, read rates (blue ticks), contact growth, and campaign performance — all in real-time, not next-day.',
+            desc: 'Track delivery rates, read rates (blue ticks), contact growth, and campaign performance - all in real-time, not next-day.',
         },
         {
             icon: Building2,
@@ -292,7 +292,7 @@ export default function WhatsAppService() {
                 <div ref={heroRef} className={`pt-8 md:pt-12 pb-16 md:pb-24 wa-reveal ${heroVisible ? 'visible' : ''}`}>
                     <div className="max-w-7xl mx-auto px-4 sm:px-8 md:px-12 lg:px-20 xl:px-28">
                         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-                            {/* Left — Text */}
+                            {/* Left - Text */}
                             <div className="flex-1 w-full lg:w-auto">
                                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-6" style={{ background: 'rgba(37,211,102,0.08)', border: '1px solid rgba(37,211,102,0.18)' }}>
                                     <MessageCircle className="w-3.5 h-3.5" style={{ color: '#25D366' }} />
@@ -302,14 +302,14 @@ export default function WhatsAppService() {
                                     Automate Customer<br />Conversations on<br /><span style={{ color: '#25D366' }}>WhatsApp</span>
                                 </h1>
                                 <p className="text-[var(--text-secondary)] text-sm sm:text-base font-light leading-relaxed mt-5 max-w-lg">
-                                    The all-in-one WhatsApp Business platform — AI auto-replies, chatbot flows, bulk campaigns, and a team inbox. Set up in minutes, runs 24/7.
+                                    The all-in-one WhatsApp Business platform - AI auto-replies, chatbot flows, bulk campaigns, and a team inbox. Set up in minutes, runs 24/7.
                                 </p>
                                 <div className="mt-7 space-y-3.5">
                                     {[
-                                        { icon: Zap, text: 'AI replies in under 200ms — instant, natural responses' },
+                                        { icon: Zap, text: 'AI replies in under 200ms - instant, natural responses' },
                                         { icon: MessageSquare, text: 'No-code chatbot flows with interactive buttons & menus' },
                                         { icon: Send, text: 'Broadcast personalized campaigns to thousands at once' },
-                                        { icon: Users, text: 'Team inbox — multiple agents, smart assignment, one dashboard' },
+                                        { icon: Users, text: 'Team inbox - multiple agents, smart assignment, one dashboard' },
                                     ].map((item, i) => (
                                         <div key={i} className="flex items-center gap-3">
                                             <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(37,211,102,0.08)' }}>
@@ -329,7 +329,7 @@ export default function WhatsAppService() {
                                 </div>
                             </div>
 
-                             {/* Right — Phone Mockup (Hidden on mobile, visible on desktop) */}
+                             {/* Right - Phone Mockup (Hidden on mobile, visible on desktop) */}
                             <div className="hidden lg:flex flex-1 w-full lg:w-auto justify-center">
                                 <PhoneMockup accentColor="#25D366">
                                     <WhatsAppChatPreview />
@@ -344,7 +344,7 @@ export default function WhatsAppService() {
                     <div ref={featuresRef} className={`max-w-7xl mx-auto px-4 sm:px-8 md:px-12 lg:px-20 xl:px-28 wa-reveal ${featuresVisible ? 'visible' : ''}`}>
                         <div className="text-center mb-12">
                             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">What We Build for You</h2>
-                            <p className="text-[var(--text-secondary)] text-sm sm:text-base font-light mt-3 max-w-xl mx-auto">A complete WhatsApp automation system tailored to your business — from AI conversations to campaign management.</p>
+                            <p className="text-[var(--text-secondary)] text-sm sm:text-base font-light mt-3 max-w-xl mx-auto">A complete WhatsApp automation system tailored to your business - from AI conversations to campaign management.</p>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                             {features.map((feature, i) => {

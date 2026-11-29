@@ -14,6 +14,17 @@ export const openContactModal = (serviceOrEvent) => {
   }
 };
 
+const SERVICE_ID = 'service_86kewxi';
+const TEMPLATE_ID = 'template_m95s72k';
+const PUBLIC_KEY = '890ar0HyIcIrep8te';
+
+/**
+ * Sends a contact form element (fields: name, phone, email, service, message) through EmailJS.
+ * Shared by this modal and the inline form on the homepage.
+ */
+export const sendContactForm = (formElement) =>
+  emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formElement, PUBLIC_KEY);
+
 /**
  * Programmatic helper to close the global contact modal/drawer.
  */
@@ -29,10 +40,6 @@ export default function ContactModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [selectedService, setSelectedService] = useState('');
-
-  const SERVICE_ID = 'service_86kewxi';
-  const TEMPLATE_ID = 'template_m95s72k';
-  const PUBLIC_KEY = '890ar0HyIcIrep8te';
 
   // Responsive breakpoint check
   useEffect(() => {
@@ -109,7 +116,7 @@ export default function ContactModal() {
     if (!formRef.current) return;
     setStatus('sending');
 
-    emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, PUBLIC_KEY)
+    sendContactForm(formRef.current)
       .then(() => {
         setStatus('success');
         if (formRef.current) formRef.current.reset();

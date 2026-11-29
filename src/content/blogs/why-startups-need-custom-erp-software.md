@@ -20,13 +20,13 @@ In a typical growing business, the sales team uses a CRM (like Zoho or HubSpot),
 
 **The Result:** Data is disconnected. Management cannot get a real-time snapshot of the company's health without asking three different departments to compile reports.
 
-A Custom ERP centralizes everything. When a salesperson closes a deal, the inventory is automatically updated, an invoice is generated, and a shipping label is queued for the warehouse—all in one unified system.
+A Custom ERP centralizes everything. When a salesperson closes a deal, the inventory is automatically updated, an invoice is generated, and a shipping label is queued for the warehouse - all in one unified system.
 
 ## 2. You Can't Customize Off-the-Shelf Software
 
 Standard ERP systems like SAP or Microsoft Dynamics are incredibly powerful, but they are rigid. They force your business to adapt to *their* workflows. Furthermore, their licensing fees are astronomical for mid-sized companies.
 
-A **Custom ERP** built specifically for your operations does exactly what you need it to do—no more, no less. You don't pay for features you don't use, and the software adapts to your unique business logic, giving you a massive operational advantage over competitors who are stuck using rigid templates.
+A **Custom ERP** built specifically for your operations does exactly what you need it to do - no more, no less. You don't pay for features you don't use, and the software adapts to your unique business logic, giving you a massive operational advantage over competitors who are stuck using rigid templates.
 
 ## 3. Real-Time Automation & Analytics
 
@@ -38,7 +38,7 @@ Imagine knowing exactly which product is running low on stock across 5 different
 
 ## 4. Total Data Ownership
 
-When you subscribe to a SaaS ERP, your most valuable asset—your data—lives on their servers. If they raise their prices by 300% next year, you are trapped. 
+When you subscribe to a SaaS ERP, your most valuable asset - your data - lives on their servers. If they raise their prices by 300% next year, you are trapped. 
 
 When you hire a software development company to build a custom ERP, **you own the code and the database.** You pay a one-time development fee (plus minor hosting costs) and secure your company's intellectual property forever.
 

@@ -2,10 +2,10 @@ import './App.css'
 import { useEffect, lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
-import ThemeToggle from './components/ThemeToggle'
+import MobileActionBar from './components/MobileActionBar'
 import ContactModal from './components/home/ContactModal'
 
-// Lazy-loaded routes — each page loads only when visited
+// Lazy-loaded routes - each page loads only when visited
 const Projects = lazy(() => import('./pages/Projects'))
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
 const WebsiteDevelopmentMumbai = lazy(() => import('./pages/WebsiteDevelopmentMumbai'))
@@ -40,7 +40,7 @@ function ScrollToTop() {
   return null
 }
 
-// Minimal loading state — invisible to avoid layout shift
+// Minimal loading state - invisible to avoid layout shift
 function PageLoader() {
   return (
     <div className="min-h-screen bg-[var(--bg-primary)]" />
@@ -52,6 +52,7 @@ function App() {
     <BrowserRouter>
       <ScrollToTop />
       <ContactModal />
+      <MobileActionBar />
 
       <Suspense fallback={<PageLoader />}>
         <Routes>

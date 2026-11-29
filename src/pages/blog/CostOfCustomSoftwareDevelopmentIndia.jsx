@@ -1,6 +1,8 @@
 import Navbar from "../../components/home/Navbar";
 import Footer from "../../components/home/Footer";
 import SEO from "../../components/SEO";
+import BackLink from '../../components/BackLink'
+import { openContactModal } from '../../components/home/ContactModal'
 
 const blogSchema = {
   "@context": "https://schema.org",
@@ -47,6 +49,8 @@ const CostOfCustomSoftwareDevelopmentIndia = () => {
         <Navbar />
 
         <div className="max-w-4xl mx-auto px-6 pt-40 pb-24">
+          <BackLink />
+
           <h1 className="text-4xl md:text-5xl font-semibold mb-8 leading-tight">
             Cost of Custom Software Development in India (2026 Guide)
           </h1>

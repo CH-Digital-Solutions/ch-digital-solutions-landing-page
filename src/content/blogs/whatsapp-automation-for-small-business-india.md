@@ -10,7 +10,7 @@ category: "Automation"
 
 # The Power of WhatsApp Automation for Small Businesses in India (2026 Guide)
 
-With over 500 million active users in India, WhatsApp is no longer just a personal messaging app—it is the ultimate business communication and sales channel. In an era where emails get ignored and SMS messages are filtered into spam, **WhatsApp boasts a staggering 98% open rate**.
+With over 500 million active users in India, WhatsApp is no longer just a personal messaging app - it is the ultimate business communication and sales channel. In an era where emails get ignored and SMS messages are filtered into spam, **WhatsApp boasts a staggering 98% open rate**.
 
 If your business is still replying to customer inquiries manually, you are leaving money on the table. Here is how integrating custom **WhatsApp Automation** can revolutionize your small business, streamline operations, and 10x your sales conversion rates.
 

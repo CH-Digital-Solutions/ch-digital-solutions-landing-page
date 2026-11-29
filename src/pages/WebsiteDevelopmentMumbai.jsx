@@ -58,7 +58,7 @@ const websiteDevSchema = {
           "name": "Will my website be mobile responsive?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every website we build is fully responsive and optimized for all screen sizes — mobile phones, tablets, laptops, and desktop monitors. With over 70% of web traffic in India coming from mobile devices, mobile-first design is a fundamental requirement in our development process."
+            "text": "Every website we build is fully responsive and optimized for all screen sizes - mobile phones, tablets, laptops, and desktop monitors. With over 70% of web traffic in India coming from mobile devices, mobile-first design is a fundamental requirement in our development process."
           }
         },
         {
@@ -203,19 +203,19 @@ const WebsiteDevelopmentMumbai = () => {
             <div>
               <h3 className="font-semibold mb-3">Frontend Development</h3>
               <ul className="text-[var(--text-muted)] space-y-2">
-                <li>• <strong className="text-[var(--text-primary)]">React.js</strong> — Component-based UI development for interactive, single-page applications</li>
-                <li>• <strong className="text-[var(--text-primary)]">Next.js</strong> — Server-side rendering and static site generation for SEO-optimized websites</li>
-                <li>• <strong className="text-[var(--text-primary)]">Tailwind CSS</strong> — Utility-first CSS framework for rapid, responsive design</li>
-                <li>• <strong className="text-[var(--text-primary)]">Framer Motion</strong> — Smooth animations and micro-interactions</li>
+                <li>• <strong className="text-[var(--text-primary)]">React.js</strong> - Component-based UI development for interactive, single-page applications</li>
+                <li>• <strong className="text-[var(--text-primary)]">Next.js</strong> - Server-side rendering and static site generation for SEO-optimized websites</li>
+                <li>• <strong className="text-[var(--text-primary)]">Tailwind CSS</strong> - Utility-first CSS framework for rapid, responsive design</li>
+                <li>• <strong className="text-[var(--text-primary)]">Framer Motion</strong> - Smooth animations and micro-interactions</li>
               </ul>
             </div>
             <div>
               <h3 className="font-semibold mb-3">Backend & Infrastructure</h3>
               <ul className="text-[var(--text-muted)] space-y-2">
-                <li>• <strong className="text-[var(--text-primary)]">Node.js & Express</strong> — Fast, event-driven backend for APIs and real-time applications</li>
-                <li>• <strong className="text-[var(--text-primary)]">MongoDB & PostgreSQL</strong> — Flexible NoSQL and relational databases</li>
-                <li>• <strong className="text-[var(--text-primary)]">Python (Django/Flask)</strong> — Robust backend systems for data-heavy applications</li>
-                <li>• <strong className="text-[var(--text-primary)]">Vercel & AWS</strong> — Cloud deployment with global CDN and auto-scaling</li>
+                <li>• <strong className="text-[var(--text-primary)]">Node.js & Express</strong> - Fast, event-driven backend for APIs and real-time applications</li>
+                <li>• <strong className="text-[var(--text-primary)]">MongoDB & PostgreSQL</strong> - Flexible NoSQL and relational databases</li>
+                <li>• <strong className="text-[var(--text-primary)]">Python (Django/Flask)</strong> - Robust backend systems for data-heavy applications</li>
+                <li>• <strong className="text-[var(--text-primary)]">Vercel & AWS</strong> - Cloud deployment with global CDN and auto-scaling</li>
               </ul>
             </div>
           </div>
@@ -227,12 +227,12 @@ const WebsiteDevelopmentMumbai = () => {
             Why Every Mumbai Business Needs a Professional Website
           </h2>
           <p className="text-[var(--text-muted)] max-w-3xl mb-4">
-            In today's digital-first economy, your website is often the first interaction a potential customer has with your brand. A professionally built website does more than just look good — it builds trust, generates leads, and drives revenue. Here's why investing in professional website development is essential for businesses in Mumbai:
+            In today's digital-first economy, your website is often the first interaction a potential customer has with your brand. A professionally built website does more than just look good - it builds trust, generates leads, and drives revenue. Here's why investing in professional website development is essential for businesses in Mumbai:
           </p>
           <ul className="text-[var(--text-muted)] space-y-3 max-w-3xl">
             <li>• <strong className="text-[var(--text-primary)]">24/7 Online Presence:</strong> Your website works around the clock, even when your office is closed. Customers can learn about your services, view your portfolio, and contact you at any time.</li>
             <li>• <strong className="text-[var(--text-primary)]">Credibility & Trust:</strong> 75% of users judge a company's credibility based on its website design. A modern, fast-loading website signals professionalism and reliability.</li>
-            <li>• <strong className="text-[var(--text-primary)]">Lead Generation:</strong> With proper SEO optimization and conversion-focused design, your website becomes your most powerful lead generation tool — working silently to bring in new customers every day.</li>
+            <li>• <strong className="text-[var(--text-primary)]">Lead Generation:</strong> With proper SEO optimization and conversion-focused design, your website becomes your most powerful lead generation tool - working silently to bring in new customers every day.</li>
             <li>• <strong className="text-[var(--text-primary)]">Competitive Advantage:</strong> Most of your competitors already have websites. Without one, you are invisible to the majority of customers who search online before making purchasing decisions.</li>
             <li>• <strong className="text-[var(--text-primary)]">Cost-Effective Marketing:</strong> Compared to traditional advertising, a well-optimized website delivers significantly higher ROI through organic search traffic and content marketing.</li>
           </ul>
@@ -247,7 +247,7 @@ const WebsiteDevelopmentMumbai = () => {
             <GlassCard>
               <h3 className="text-xl font-semibold mb-2">Startup Focused</h3>
               <p className="text-[var(--text-muted)]">
-                We understand the unique challenges startups face — tight budgets, fast timelines, and the need for scalable systems. Our development process is optimized to deliver maximum value within your budget, without compromising on quality or performance.
+                We understand the unique challenges startups face - tight budgets, fast timelines, and the need for scalable systems. Our development process is optimized to deliver maximum value within your budget, without compromising on quality or performance.
               </p>
             </GlassCard>
             <GlassCard>
@@ -259,13 +259,13 @@ const WebsiteDevelopmentMumbai = () => {
             <GlassCard>
               <h3 className="text-xl font-semibold mb-2">SEO-First Development</h3>
               <p className="text-[var(--text-muted)]">
-                We build websites with search engine optimization baked in from the start — proper heading structure, meta tags, schema markup, fast loading speeds, and mobile responsiveness are standard on every project.
+                We build websites with search engine optimization baked in from the start - proper heading structure, meta tags, schema markup, fast loading speeds, and mobile responsiveness are standard on every project.
               </p>
             </GlassCard>
             <GlassCard>
               <h3 className="text-xl font-semibold mb-2">End-to-End Delivery</h3>
               <p className="text-[var(--text-muted)]">
-                From initial concept and UI/UX design to development, testing, deployment, and post-launch support — we handle the complete lifecycle of your website project so you can focus on running your business.
+                From initial concept and UI/UX design to development, testing, deployment, and post-launch support - we handle the complete lifecycle of your website project so you can focus on running your business.
               </p>
             </GlassCard>
           </div>
@@ -325,7 +325,7 @@ const WebsiteDevelopmentMumbai = () => {
             <div>
               <h3 className="font-semibold text-lg">Will my website be mobile responsive?</h3>
               <p className="text-[var(--text-muted)] mt-2">
-                Absolutely. Every website we build is fully responsive and optimized for all screen sizes — mobile phones, tablets, laptops, and desktop monitors. With over 70% of web traffic in India coming from mobile devices, mobile-first design is not optional — it is a fundamental requirement in our development process.
+                Absolutely. Every website we build is fully responsive and optimized for all screen sizes - mobile phones, tablets, laptops, and desktop monitors. With over 70% of web traffic in India coming from mobile devices, mobile-first design is not optional - it is a fundamental requirement in our development process.
               </p>
             </div>
             <div>

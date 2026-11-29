@@ -164,7 +164,7 @@ export default function PrivacyPolicy() {
               Privacy<br />Policy
             </h1>
             <p className="text-[var(--text-secondary)] font-light text-sm sm:text-base max-w-xl leading-relaxed inter">
-              Your privacy matters to us. This policy explains what data we collect, how we use it, and your rights — in plain language.
+              Your privacy matters to us. This policy explains what data we collect, how we use it, and your rights - in plain language.
             </p>
             <div className="flex flex-wrap items-center gap-4 mt-6 inter text-xs text-[var(--text-muted)]">
               <span>Last Updated: April 10, 2026</span>
@@ -267,7 +267,7 @@ export default function PrivacyPolicy() {
                   <Bullet>To deliver contracted services and communicate project milestones, updates, and invoices.</Bullet>
                   <Bullet>To improve our website's user experience based on usage analytics.</Bullet>
                   <Bullet>To send service-related communications necessary for the execution of your project.</Bullet>
-                  <Bullet>To send marketing or promotional content — <strong className="text-[var(--text-primary)]">only with your explicit consent</strong> (opt-in basis).</Bullet>
+                  <Bullet>To send marketing or promotional content - <strong className="text-[var(--text-primary)]">only with your explicit consent</strong> (opt-in basis).</Bullet>
                   <Bullet>To comply with applicable legal obligations.</Bullet>
                 </ul>
                 <p className="mt-3">
@@ -277,7 +277,7 @@ export default function PrivacyPolicy() {
 
               <Section id="cookies" number="4" title="Cookies & Tracking">
                 <p>
-                  Our website may use cookies — small text files stored in your browser — to improve your experience.
+                  Our website may use cookies - small text files stored in your browser - to improve your experience.
                 </p>
                 <div className="mt-4 space-y-3">
                   <InfoCard label="Essential Cookies">
@@ -293,13 +293,13 @@ export default function PrivacyPolicy() {
               </Section>
 
               <Section id="third-party" number="5" title="Third-Party Services">
-                <p>Our website and services use the following third-party tools — each with their own Privacy Policy:</p>
+                <p>Our website and services use the following third-party tools - each with their own Privacy Policy:</p>
                 <ul className="space-y-2 mt-2">
-                  <Bullet><span><strong className="text-[var(--text-primary)]">EmailJS</strong> — Powers our contact form (email delivery). Your form data is processed through EmailJS servers.</span></Bullet>
-                  <Bullet><span><strong className="text-[var(--text-primary)]">Google Analytics</strong> — Tracks anonymised website traffic and visitor behaviour.</span></Bullet>
-                  <Bullet><span><strong className="text-[var(--text-primary)]">WhatsApp Business API (Meta)</strong> — Used when delivering WhatsApp Automation services to clients.</span></Bullet>
-                  <Bullet><span><strong className="text-[var(--text-primary)]">AI Voice/Calling Platforms</strong> — Used when delivering AI Calling Agent services to clients.</span></Bullet>
-                  <Bullet><span><strong className="text-[var(--text-primary)]">Vercel / Cloud Hosting Providers</strong> — Our website is hosted on Vercel. Server logs may be collected by the hosting provider.</span></Bullet>
+                  <Bullet><span><strong className="text-[var(--text-primary)]">EmailJS</strong> - Powers our contact form (email delivery). Your form data is processed through EmailJS servers.</span></Bullet>
+                  <Bullet><span><strong className="text-[var(--text-primary)]">Google Analytics</strong> - Tracks anonymised website traffic and visitor behaviour.</span></Bullet>
+                  <Bullet><span><strong className="text-[var(--text-primary)]">WhatsApp Business API (Meta)</strong> - Used when delivering WhatsApp Automation services to clients.</span></Bullet>
+                  <Bullet><span><strong className="text-[var(--text-primary)]">AI Voice/Calling Platforms</strong> - Used when delivering AI Calling Agent services to clients.</span></Bullet>
+                  <Bullet><span><strong className="text-[var(--text-primary)]">Vercel / Cloud Hosting Providers</strong> - Our website is hosted on Vercel. Server logs may be collected by the hosting provider.</span></Bullet>
                 </ul>
                 <p className="mt-3">
                   CH Digital Solutions is not responsible for the data practices of these third-party services. We encourage you to review their respective privacy policies.
@@ -312,9 +312,9 @@ export default function PrivacyPolicy() {
                 </p>
                 <p>Your data may be shared only in the following limited circumstances:</p>
                 <ul className="space-y-2 mt-2">
-                  <Bullet>With third-party service providers (as listed in Section 5) that are strictly necessary to deliver our services — bound by data processing agreements.</Bullet>
+                  <Bullet>With third-party service providers (as listed in Section 5) that are strictly necessary to deliver our services - bound by data processing agreements.</Bullet>
                   <Bullet>With legal authorities or regulatory bodies if required by applicable law, court order, or government regulation.</Bullet>
-                  <Bullet>In the event of a business acquisition or merger — in which case you will be notified and your rights will be preserved.</Bullet>
+                  <Bullet>In the event of a business acquisition or merger - in which case you will be notified and your rights will be preserved.</Bullet>
                 </ul>
               </Section>
 
@@ -384,7 +384,7 @@ export default function PrivacyPolicy() {
 
               <Section id="links" number="11" title="Links to Other Websites">
                 <p>
-                  Our website may contain links to third-party websites — for example, portfolio projects we have built for clients,
+                  Our website may contain links to third-party websites - for example, portfolio projects we have built for clients,
                   or tool documentation. These external sites have their own privacy policies and are not under our control.
                 </p>
                 <p>

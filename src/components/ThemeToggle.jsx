@@ -26,6 +26,13 @@ export default function ThemeToggle({ inline = false }) {
     window.dispatchEvent(new CustomEvent('chds-theme-change', { detail: { theme } }))
   }, [theme])
 
+  // Keep every toggle instance in sync (desktop and mobile headers each render one)
+  useEffect(() => {
+    const handleChange = (e) => setTheme(e.detail.theme)
+    window.addEventListener('chds-theme-change', handleChange)
+    return () => window.removeEventListener('chds-theme-change', handleChange)
+  }, [])
+
   // Listen for storage changes from other tabs or components
   useEffect(() => {
     const handleStorage = (e) => {
