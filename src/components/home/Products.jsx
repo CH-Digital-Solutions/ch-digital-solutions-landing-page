@@ -1,6 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowUpRight, ArrowRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import SectionHeader from './SectionHeader'
 import Carousel from './Carousel'
 
@@ -42,7 +41,7 @@ const PRODUCTS = [
   },
   {
     id: 'qp-checker',
-    name: 'Question Paper Checker',
+    name: 'AI Paper Checker',
     tag: 'For schools & coaching institutes',
     description: 'Check answer sheets faster and more consistently, with question-wise marks and a clear result per student.',
     image: '/home/qp-checker.webp',
@@ -66,7 +65,7 @@ export default function Products() {
                 key={p.id}
                 className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)]"
               >
-                <div className="aspect-[3/2] overflow-hidden border-b border-[var(--border-color)] bg-[#eef2f9]">
+                <div className="aspect-[3/2] overflow-hidden border-b border-[var(--border-color)] bg-[var(--bg-secondary)]">
                   <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover" />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
@@ -90,13 +89,12 @@ export default function Products() {
                         Visit website <ArrowUpRight size={16} />
                       </a>
                     ) : (
-                      <Link
-                        to="/#contact"
+                      <span
                         id={`product-btn-${p.id}`}
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors"
+                        className="inline-flex items-center text-sm font-medium text-[var(--text-muted)]"
                       >
-                        Request a demo <ArrowRight size={16} />
-                      </Link>
+                        Coming Soon
+                      </span>
                     )}
                   </div>
                 </div>

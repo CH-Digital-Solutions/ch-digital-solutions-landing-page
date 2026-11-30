@@ -42,7 +42,7 @@ export default function Capabilities() {
                 key={c.title}
                 className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)]"
               >
-                <div className="aspect-[3/2] overflow-hidden border-b border-[var(--border-color)] bg-[#eef2f9]">
+                <div className="aspect-[3/2] overflow-hidden border-b border-[var(--border-color)] bg-[var(--bg-secondary)]">
                   <img src={c.image} alt="" loading="lazy" className="h-full w-full object-cover" />
                 </div>
                 <div className="flex flex-1 flex-col p-6">

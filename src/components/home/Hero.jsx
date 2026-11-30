@@ -78,10 +78,10 @@ function Hero() {
         <motion.div variants={fadeUp} className="relative order-1 lg:order-2">
           <div className="overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-2">
             <img
-              src="/home/web-mobile.webp"
+              src="/home/hero-classcontrol.jpg"
               alt="ClassControl dashboard on laptop and phone, built by CH Digital Solutions"
-              width="960"
-              height="633"
+              width="1024"
+              height="683"
               className="block h-auto w-full rounded-xl"
               fetchpriority="high"
             />

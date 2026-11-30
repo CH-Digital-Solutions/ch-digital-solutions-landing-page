@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Menu, X, ArrowRight, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ThemeToggle from '../ThemeToggle'
@@ -19,7 +19,68 @@ function getTheme() {
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isHidden, setIsHidden] = useState(false)
   const [theme, setTheme] = useState(getTheme)
+  const lastScrollY = useRef(0)
+  const anchorY = useRef(0)
+  const direction = useRef('up')
+
+  // Hide mobile header smoothly on scroll down, reveal on scroll up
+  useEffect(() => {
+    const startY = Math.max(0, window.scrollY)
+    lastScrollY.current = startY
+    anchorY.current = startY
+    let ticking = false
+
+    const updateOnScroll = () => {
+      ticking = false
+      if (isMenuOpen) {
+        setIsHidden(false)
+        return
+      }
+
+      const currentY = Math.max(0, window.scrollY)
+      const dy = currentY - lastScrollY.current
+
+      if (currentY <= 72) {
+        setIsHidden(false)
+        lastScrollY.current = currentY
+        anchorY.current = currentY
+        direction.current = 'up'
+        return
+      }
+
+      if (dy > 0) {
+        if (direction.current !== 'down') {
+          direction.current = 'down'
+          anchorY.current = lastScrollY.current
+        }
+        if (currentY - anchorY.current > 12) {
+          setIsHidden(true)
+        }
+      } else if (dy < 0) {
+        if (direction.current !== 'up') {
+          direction.current = 'up'
+          anchorY.current = lastScrollY.current
+        }
+        if (anchorY.current - currentY > 8) {
+          setIsHidden(false)
+        }
+      }
+
+      lastScrollY.current = currentY
+    }
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        window.requestAnimationFrame(updateOnScroll)
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [isMenuOpen])
 
   // React to theme changes made by ThemeToggle (sync event + attribute observer)
   useEffect(() => {
@@ -51,10 +112,15 @@ export default function Navbar() {
 
   const logoSrc = theme === 'dark' ? DARK_LOGO : LIGHT_LOGO
   const closeMenu = () => setIsMenuOpen(false)
+  const hideHeaderMobile = isHidden && !isMenuOpen
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--nav-border)]">
+      <header
+        className={`fixed top-0 inset-x-0 z-50 bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--nav-border)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          hideHeaderMobile ? '-translate-y-full md:translate-y-0' : 'translate-y-0'
+        }`}
+      >
         <div className="mx-auto flex h-16 md:h-[72px] w-full max-w-[1192px] items-center justify-between px-5">
 
           {/* Logo */}
