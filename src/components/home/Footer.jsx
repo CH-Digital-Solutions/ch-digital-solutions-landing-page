@@ -116,7 +116,7 @@ export default function Footer() {
             <Link to="/privacy-policy" className="hover:text-[var(--text-primary)] transition-colors">Privacy</Link>
             <Link to="/terms" className="hover:text-[var(--text-primary)] transition-colors">Terms</Link>
             <a
-              href="https://www.linkedin.com/company/ch-digital-solutions"
+              href="https://www.linkedin.com/in/ch-digital-solutions/"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[var(--text-primary)] transition-colors"
