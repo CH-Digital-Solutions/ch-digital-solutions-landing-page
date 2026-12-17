@@ -32,3 +32,22 @@ optimize-images.mjs
 lighthouse-report*.html
 lighthouse-report*.json
 scratch_*
+
+# Puppeteer Chrome download (prerender)
+.cache/
+
+# SEO audit workspace (private strategy + raw crawl data; repo is public)
+seo/
+
+# Local AI-agent tooling (not part of the website build)
+.agent/
+.agents/
+.gemini/
+.gsd/
+adapters/
+_clone_temp/
+scripts/
+GSD-STYLE.md
+PROJECT_RULES.md
+model_capabilities.yaml
+VERSION

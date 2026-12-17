@@ -31,54 +31,19 @@
     gtag('config', 'G-HF7Q902B0F');
   </script>
 
-  <!-- Robots Directive -->
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-
   <!-- Favicons -->
   <link rel="icon" type="image/png" href="/favicon.png" />
-  
-  <!-- Preload LCP Image -->
-  <link rel="preload" as="image" href="/ch_logo_d.webp" />
   <link rel="shortcut icon" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
 
-  <!-- SEO Title -->
-  <title>CH Digital Solutions | Website & Software Development Company in Mumbai</title>
-
-  <!-- SEO Description -->
-  <meta name="description"
-    content="CH Digital Solutions is a startup building custom websites, business software systems, ERP platforms and digital automation tools for startups and businesses in Mumbai." />
-
-  <!-- Keywords -->
-  <meta name="keywords"
-    content="website development company mumbai, software development mumbai, ERP development, startup web development, MERN stack development company" />
+  <!-- Per-page title, description, canonical, robots, OG and Twitter tags are set by
+       src/components/SEO.jsx (react-helmet-async) and baked into static HTML by prerender.js.
+       Do not add them here, or every page gets a duplicate set. -->
 
   <meta name="author" content="CH Digital Solutions" />
 
   <!-- Mobile Optimization -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-
-  <!-- Geographic Meta Tags for Local SEO -->
-  <meta name="geo.region" content="IN-MH" />
-  <meta name="geo.placename" content="Mumbai" />
-  <meta name="geo.position" content="18.9750;72.8333" />
-  <meta name="ICBM" content="18.9750, 72.8333" />
-
-  <!-- OpenGraph (for LinkedIn / WhatsApp preview) -->
-  <meta property="og:title" content="CH Digital Solutions | Website & Software Development Company in Mumbai" />
-  <meta property="og:description"
-    content="Custom websites, ERP systems and business software solutions for startups and modern businesses in Mumbai." />
-  <meta property="og:url" content="https://chdigitalsolutions.in" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://chdigitalsolutions.in/og-image.png" />
-  <meta property="og:site_name" content="CH Digital Solutions" />
-  <meta property="og:locale" content="en_IN" />
-
-  <!-- Twitter Preview -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CH Digital Solutions | Website & Software Development Company in Mumbai" />
-  <meta name="twitter:description" content="Custom websites, ERP systems and business automation tools for startups in Mumbai." />
-  <meta name="twitter:image" content="https://chdigitalsolutions.in/og-image.png" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,79 +53,106 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
-  <!-- Organization Schema -->
+  <!-- Organization / WebSite entity graph (single source; pages reference #organization by @id) -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
-  "name": "CH Digital Solutions",
-  "alternateName": "CH Digital Solutions",
-  "url": "https://chdigitalsolutions.in",
-  "logo": "https://chdigitalsolutions.in/ch_logo_d.png",
-  "image": "https://chdigitalsolutions.in/ch_logo_d.png",
-  "description": "CH Digital Solutions is a Mumbai-based software company specializing in custom website development, ERP systems, mobile app development, and business automation tools.",
-  "foundingDate": "2025",
-  "foundingLocation": "Mumbai, India",
-  "sameAs": [
-    "https://www.linkedin.com/company/ch-digital-solutions",
-    "https://github.com/Faraaz1806"
-  ],
-  "contactPoint": [
+  "@graph": [
     {
-      "@type": "ContactPoint",
-      "telephone": "+919022863917",
-      "contactType": "customer service",
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://chdigitalsolutions.in/#organization",
+      "name": "CH Digital Solutions",
+      "legalName": "CH Digital Solutions",
+      "url": "https://chdigitalsolutions.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://chdigitalsolutions.in/#logo",
+        "url": "https://chdigitalsolutions.in/ch_logo_d.png",
+        "caption": "CH Digital Solutions"
+      },
+      "image": { "@id": "https://chdigitalsolutions.in/#logo" },
+      "description": "CH Digital Solutions is a Mumbai-based software company building custom websites, business software, ERP systems, mobile apps and WhatsApp and AI automation for startups and small businesses.",
+      "foundingDate": "2025-10-15",
       "email": "chdigitalsolutions2025@gmail.com",
-      "areaServed": "IN",
-      "availableLanguage": ["English", "Hindi"]
+      "telephone": "+919022863917",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Modern Enclave, Shree Sai Co-operative Housing Society, 25, Gell Street, New Police Line, Agripada",
+        "addressLocality": "Mumbai",
+        "addressRegion": "Maharashtra",
+        "postalCode": "400011",
+        "addressCountry": "IN"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "00:00",
+        "closes": "23:59"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+919022863917",
+          "email": "chdigitalsolutions2025@gmail.com",
+          "contactType": "customer service",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Hindi"]
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+919313108560",
+          "email": "chdigitalsolutions2025@gmail.com",
+          "contactType": "sales",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Hindi"]
+        }
+      ],
+      "areaServed": [
+        { "@type": "City", "name": "Mumbai" },
+        { "@type": "Country", "name": "India" }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/ch-digital-solutions/",
+        "https://github.com/CH-Digital-Solutions",
+        "https://clutch.co/profile/ch-digital-solutions"
+      ],
+      "knowsAbout": [
+        "Website Development",
+        "Custom Software Development",
+        "ERP Software Development",
+        "Mobile App Development",
+        "Ecommerce Website Development",
+        "WhatsApp Business Automation",
+        "AI Calling Agents"
+      ],
+      "brand": [
+        { "@id": "https://chdigitalsolutions.in/#brand-outvia" },
+        { "@id": "https://chdigitalsolutions.in/#brand-classcontrol" }
+      ]
     },
     {
-      "@type": "ContactPoint",
-      "telephone": "+919313108560",
-      "contactType": "sales",
-      "email": "chdigitalsolutions2025@gmail.com",
-      "areaServed": "IN",
-      "availableLanguage": ["English", "Hindi"]
+      "@type": "WebSite",
+      "@id": "https://chdigitalsolutions.in/#website",
+      "name": "CH Digital Solutions",
+      "url": "https://chdigitalsolutions.in/",
+      "inLanguage": "en-IN",
+      "publisher": { "@id": "https://chdigitalsolutions.in/#organization" }
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://chdigitalsolutions.in/#brand-outvia",
+      "name": "Outvia",
+      "url": "https://outvia.tech/",
+      "description": "WhatsApp automation and messaging API for businesses and developers."
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://chdigitalsolutions.in/#brand-classcontrol",
+      "name": "ClassControl",
+      "url": "https://classcontrol.online/",
+      "description": "Coaching institute management software: students, batches, attendance, fees and enquiries."
     }
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Byculla",
-    "addressLocality": "Mumbai",
-    "addressRegion": "Maharashtra",
-    "postalCode": "400008",
-    "addressCountry": "IN"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "48"
-  },
-  "areaServed": {
-    "@type": "Country",
-    "name": "India"
-  },
-  "knowsAbout": [
-    "Website Development",
-    "Custom Software Development",
-    "Mobile App Development",
-    "ERP Software Development",
-    "Ecommerce Website Development",
-    "WhatsApp Business Automation",
-    "AI Calling Agents",
-    "MERN Stack Development"
   ]
-}
-</script>
-
-  <!-- WebSite Schema (enables sitelinks search box in Google) -->
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "CH Digital Solutions",
-  "alternateName": "CHDS",
-  "url": "https://chdigitalsolutions.in"
 }
 </script>
 
@@ -170,7 +162,7 @@
   <div id="root"></div>
   <noscript>
     <div style="max-width:800px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif">
-      <h1>CH Digital Solutions - Website & Software Development Company in Mumbai</h1>
+      <p><strong>CH Digital Solutions - Website & Software Development Company in Mumbai</strong></p>
       <p>We build custom websites, business software systems, ERP platforms, mobile apps, and digital automation tools for startups and businesses in Mumbai, India.</p>
       <h2>Our Services</h2>
       <ul>

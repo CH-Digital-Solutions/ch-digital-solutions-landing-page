@@ -8,7 +8,6 @@ import MobileActionBar from './components/MobileActionBar'
 const Projects = lazy(() => import('./pages/Projects'))
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
 const WebsiteDevelopmentMumbai = lazy(() => import('./pages/WebsiteDevelopmentMumbai'))
-const ServiceLocation = lazy(() => import('./pages/ServiceLocation'))
 const CustomSoftwareDevelopmentMumbai = lazy(() => import('./pages/CustomSoftwareDevelopmentMumbai'))
 const MobileAppDevelopmentMumbai = lazy(() => import('./pages/MobileAppDevelopmentMumbai'))
 const EcommerceWebsiteDevelopmentMumbai = lazy(() => import('./pages/EcommerceWebsiteDevelopmentMumbai'))
@@ -109,13 +108,6 @@ function App() {
             element={<WebsiteDevelopmentMumbai />
             }
           />
-          {['website-development', 'custom-software-development', 'mobile-app-development', 'ecommerce-website-development', 'erp-software-development'].map(service => (
-            <Route
-              key={service}
-              path={`/${service}-in-:location`}
-              element={<ServiceLocation service={service} />}
-            />
-          ))}
           <Route
             path="/custom-software-development-mumbai"
             element={<CustomSoftwareDevelopmentMumbai />}

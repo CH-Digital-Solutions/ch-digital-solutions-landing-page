@@ -1,9 +1,6 @@
 User-agent: *
 Allow: /
 
-# Block non-content static assets from being crawled
-Disallow: /assets/
-
 # Sitemap location
 Sitemap: https://chdigitalsolutions.in/sitemap.xml
 

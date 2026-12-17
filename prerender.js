@@ -1,3 +1,4 @@
+/* global process */
 /**
  * Prerender Script for CH Digital Solutions
  * 
@@ -11,7 +12,7 @@
 
 import puppeteer from 'puppeteer';
 import { createServer } from 'http';
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -29,13 +30,21 @@ const ROUTES = siteRoutes.map(route => route.path);
  * Falls back to index.html for SPA routes (mimics Vercel behavior).
  */
 function startServer() {
+  // Keep the original SPA shell in memory: dist/index.html is overwritten by
+  // the homepage snapshot, and later routes must start from the clean shell.
+  const shell = readFileSync(join(DIST_DIR, 'index.html'));
+
   return new Promise((resolve) => {
     const server = createServer((req, res) => {
-      let filePath = join(DIST_DIR, req.url === '/' ? 'index.html' : req.url);
+      const urlPath = decodeURIComponent(req.url.split('?')[0]);
+      const filePath = join(DIST_DIR, urlPath);
 
-      // If file doesn't exist, serve index.html (SPA fallback)
-      if (!existsSync(filePath)) {
-        filePath = join(DIST_DIR, 'index.html');
+      // Real static files (JS, CSS, images) are served from dist; every other
+      // path gets the SPA shell, like the production rewrite.
+      if (urlPath === '/' || !existsSync(filePath) || statSync(filePath).isDirectory()) {
+        res.writeHead(200, { 'Content-Type': 'text/html' });
+        res.end(shell);
+        return;
       }
 
       // Determine content type
@@ -81,50 +90,79 @@ async function prerender() {
   let successCount = 0;
   let errorCount = 0;
 
+  // Render one URL to static HTML. Third-party requests (analytics, consent
+  // banner, fonts) are blocked so their injected DOM is never baked into the
+  // snapshot; their <script> tags stay in the HTML and run for real visitors.
+  async function renderRoute(route) {
+    const page = await browser.newPage();
+    await page.setRequestInterception(true);
+    page.on('request', (req) => {
+      if (req.url().startsWith(`http://localhost:${PORT}`)) req.continue();
+      else req.abort();
+    });
+
+    await page.goto(`http://localhost:${PORT}${route}`, {
+      waitUntil: 'networkidle0',
+      timeout: 30000,
+    });
+    // Every page renders exactly one <h1>; its presence means React finished.
+    await page.waitForSelector('h1', { timeout: 15000 });
+    await new Promise((r) => setTimeout(r, 300));
+
+    // Mark the per-page head tags React rendered, so src/main.jsx can remove
+    // them before React renders its own copy (otherwise the DOM ends up with
+    // two titles, descriptions and canonicals).
+    await page.evaluate(() => {
+      document.head
+        .querySelectorAll(
+          'title, meta[name="description"], meta[name="keywords"], meta[name="robots"], ' +
+          'meta[property^="og:"], meta[name^="twitter:"], meta[name^="geo."], link[rel="canonical"]'
+        )
+        .forEach((el) => el.setAttribute('data-prerender', ''));
+    });
+
+    const html = await page.content();
+    await page.close();
+    return html;
+  }
+
   for (const route of ROUTES) {
     try {
-      const page = await browser.newPage();
+      const html = await renderRoute(route);
 
-      // Navigate to the route and wait for the React app to render
-      await page.goto(`http://localhost:${PORT}${route}`, {
-        waitUntil: 'networkidle0',
-        timeout: 15000,
-      });
-
-      // Wait a bit extra for any lazy-loaded content or animations
-      await new Promise((r) => setTimeout(r, 500));
-
-      // Get the fully rendered HTML
-      const html = await page.content();
-
-      // Determine output path
       const outputDir = route === '/'
         ? DIST_DIR
         : join(DIST_DIR, ...route.split('/').filter(Boolean));
-
-      // Create directory if needed
       if (!existsSync(outputDir)) {
         mkdirSync(outputDir, { recursive: true });
       }
-
-      // Write the pre-rendered HTML
-      const outputFile = join(outputDir, 'index.html');
-      writeFileSync(outputFile, html, 'utf-8');
+      writeFileSync(join(outputDir, 'index.html'), html, 'utf-8');
 
       console.log(`  ✅ ${route}`);
       successCount++;
-
-      await page.close();
     } catch (err) {
       console.log(`  ❌ ${route} — ${err.message}`);
       errorCount++;
     }
   }
 
+  // Static 404 page, served by the host for unknown URLs (real 404 status).
+  try {
+    const html = await renderRoute('/__prerender-404__');
+    writeFileSync(join(DIST_DIR, '404.html'), html, 'utf-8');
+    console.log('  ✅ 404.html');
+  } catch (err) {
+    console.log(`  ❌ 404.html — ${err.message}`);
+    errorCount++;
+  }
+
   await browser.close();
   server.close();
 
   console.log(`\n🏁 Pre-rendering complete: ${successCount} succeeded, ${errorCount} failed\n`);
+
+  // Fail the build so a half-rendered site is never deployed.
+  if (errorCount > 0) process.exit(1);
 }
 
 prerender().catch((err) => {

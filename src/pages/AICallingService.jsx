@@ -11,16 +11,7 @@ const aiCallingSchema = {
       "@type": "Service",
       "name": "AI Calling Agent & Voice Bot Integration Services",
       "serviceType": "AI Voice Automation",
-      "provider": {
-        "@type": "LocalBusiness",
-        "name": "CH Digital Solutions",
-        "url": "https://chdigitalsolutions.in",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "48"
-        }
-      },
+      "provider": { "@id": "https://chdigitalsolutions.in/#organization" },
       "areaServed": {
         "@type": "AdministrativeArea",
         "name": "Mumbai"
