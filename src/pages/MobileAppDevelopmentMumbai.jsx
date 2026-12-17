@@ -10,16 +10,7 @@ const mobileAppSchema = {
       "@type": "Service",
       "name": "Mobile App Development Services in Mumbai",
       "serviceType": "Mobile App Development",
-      "provider": {
-        "@type": "LocalBusiness",
-        "name": "CH Digital Solutions",
-        "url": "https://chdigitalsolutions.in",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "48"
-        }
-      },
+      "provider": { "@id": "https://chdigitalsolutions.in/#organization" },
       "areaServed": {
         "@type": "AdministrativeArea",
         "name": "Mumbai"

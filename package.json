@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "build:prerender": "vite build && node generate-sitemap.js && node prerender.js",
+    "build": "node generate-sitemap.js && vite build && node prerender.js",
+    "build:prerender": "npm run build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:spa": "vite build"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

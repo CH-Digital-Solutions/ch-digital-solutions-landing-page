@@ -4,36 +4,6 @@ import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const services = [
-  'website-development',
-  'custom-software-development',
-  'mobile-app-development',
-  'ecommerce-website-development',
-  'erp-software-development'
-];
-
-const locations = [
-  'andheri',
-  'bandra',
-  'thane',
-  'navi-mumbai',
-  'borivali',
-  'malad',
-  'powai',
-  'south-mumbai'
-];
-
-const programmaticRoutes = [];
-for (const service of services) {
-  for (const location of locations) {
-    programmaticRoutes.push({
-      path: `/${service}-in-${location}`,
-      priority: 0.9,
-      changefreq: 'monthly'
-    });
-  }
-}
-
 // Automatically discover markdown blogs
 const blogRoutes = [];
 try {
@@ -70,9 +40,6 @@ export const siteRoutes = [
   { path: '/whatsapp-automation', priority: 0.9, changefreq: 'monthly' },
   { path: '/ai-calling-agent', priority: 0.9, changefreq: 'monthly' },
   
-  // 40+ Local SEO Landing Pages (Service x Location Matrix)
-  ...programmaticRoutes,
-
   // Legacy JSX Blog Posts
   { path: '/website-development-cost-mumbai', priority: 0.8, changefreq: 'monthly' },
   { path: '/how-to-build-ecommerce-website', priority: 0.8, changefreq: 'monthly' },

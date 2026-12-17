@@ -59,7 +59,7 @@ Pricing is highly dependent on complexity. As a baseline for the Indian market i
 *   **Mid-Level SaaS Products & Portals:** ₹5,00,000 - ₹12,00,000
 *   **Complex Enterprise ERP / CRM Systems:** ₹15,00,000+
 
-*Note: You can read our detailed breakdown on the [Cost of Custom Software Development in India](/blog/cost-of-custom-software-development-india) for more specific pricing metrics.*
+*Note: You can read our detailed breakdown on the [Cost of Custom Software Development in India](/cost-of-custom-software-development-india) for more specific pricing metrics.*
 
 ## 4. When is the Right Time to Build?
 

@@ -20,7 +20,7 @@ const PRODUCTS = [
     tag: 'Online examination platform',
     description: 'CBT-style practice tests for NEET, JEE and competitive exams, with detailed performance reports.',
     image: '/home/nexamify.webp',
-    logo: '/products/Nexamify.svg',
+    logo: '/products/nexamify-logo.webp',
     href: 'https://nexamify.onrender.com/',
   },
   {
@@ -70,7 +70,7 @@ export default function Products() {
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-center gap-3">
-                    {p.logo && <img src={p.logo} alt="" className="size-9 rounded-lg object-contain" />}
+                    {p.logo && <img src={p.logo} alt="" width="36" height="36" loading="lazy" decoding="async" className="size-9 rounded-lg object-contain" />}
                     <div>
                       <h3 className="text-xl leading-tight text-[var(--text-primary)]">{p.name}</h3>
                       <p className="mt-0.5 text-[13px] text-[var(--text-muted)]">{p.tag}</p>
