@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node generate-sitemap.js && vite build && node prerender.js",
+    "build": "node generate-sitemap.js && vite build && npm run prerender",
     "build:prerender": "npm run build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "build:spa": "vite build"
+    "build:spa": "vite build",
+    "prerender": "puppeteer browsers install chrome && node prerender.js"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
