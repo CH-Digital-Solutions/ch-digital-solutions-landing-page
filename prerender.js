@@ -128,7 +128,17 @@ async function prerender() {
 
   for (const route of ROUTES) {
     try {
-      const html = await renderRoute(route);
+      let html = await renderRoute(route);
+
+      // dist/index.html is also what a host's SPA catch-all rewrite serves for
+      // any path it can't match to a file, so it must not claim a canonical
+      // URL: otherwise every such page would point Google at the homepage.
+      // React still sets the correct canonical on every page after load.
+      if (route === '/') {
+        html = html
+          .replace(/<link[^>]*rel="canonical"[^>]*>/g, '')
+          .replace(/<meta[^>]*property="og:url"[^>]*>/g, '');
+      }
 
       const outputDir = route === '/'
         ? DIST_DIR
