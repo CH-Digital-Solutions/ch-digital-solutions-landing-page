@@ -38,3 +38,16 @@ scratch_*
 
 # SEO audit workspace (private strategy + raw crawl data; repo is public)
 seo/
+
+# Local AI-agent tooling (not part of the website build)
+.agent/
+.agents/
+.gemini/
+.gsd/
+adapters/
+_clone_temp/
+scripts/
+GSD-STYLE.md
+PROJECT_RULES.md
+model_capabilities.yaml
+VERSION
