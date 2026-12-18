@@ -55,50 +55,43 @@
 
 /* ── Header Area ── */
 .chds-projects-header {
-  padding-top: clamp(6.5rem, 11vw, 9.5rem);
-  padding-bottom: clamp(2rem, 3.5vw, 3.5rem);
-  max-width: 840px;
-}
-
-.chds-projects-eyebrow {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--project-subtle);
-  margin-bottom: 0.85rem;
+  padding-top: clamp(5.25rem, 7vw, 6.25rem);
+  padding-bottom: 1.15rem;
+  max-width: 820px;
 }
 
 .chds-projects-title {
   font-family: var(--font-heading);
-  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-size: clamp(1.75rem, 3.1vw, 2.55rem);
   font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   color: var(--project-white);
-  margin: 0 0 1.25rem;
+  margin: 0 0 0.45rem;
 }
 
 .chds-projects-desc {
-  font-size: clamp(1rem, 1.3vw, 1.18rem);
-  line-height: 1.65;
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+  line-height: 1.5;
   color: var(--project-muted);
-  font-weight: 350;
-  margin: 0 0 1.5rem;
-  max-width: 620px;
+  font-weight: 400;
+  margin: 0;
+  max-width: 720px;
 }
 
 .chds-projects-count-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
+  gap: 7px;
+  padding: 6px 13px;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid var(--project-border);
   font-size: 0.76rem;
   color: var(--project-subtle);
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .chds-projects-count-dot {
@@ -108,14 +101,26 @@
   background: #10b981;
 }
 
+/* ── Split Toolbar (Filters + Inline Count) ── */
+.chds-projects-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-top: 1rem;
+  border-top: 1px solid var(--project-border);
+  margin-bottom: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
 /* ── Filters Bar ── */
 .chds-projects-filters-wrap {
-  margin-bottom: clamp(2.5rem, 4vw, 4rem);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   overflow-x: auto;
-  padding-bottom: 8px;
+  max-width: 100%;
+  padding: 2px 0;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -125,9 +130,9 @@
 }
 
 .chds-projects-filter-btn {
-  padding: 9px 20px;
+  padding: 7px 16px;
   border-radius: 9999px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 500;
   border: 1px solid var(--project-border);
   background: rgba(255, 255, 255, 0.035);
@@ -465,8 +470,16 @@
   color: #121214 !important;
 }
 
-[data-theme="light"] .chds-projects-count-badge {
+[data-theme="light"] .chds-projects-toolbar,
+:root:not([data-theme="dark"]) .chds-projects-toolbar {
+  border-top-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .chds-projects-count-badge,
+:root:not([data-theme="dark"]) .chds-projects-count-badge {
   background: rgba(0, 0, 0, 0.035);
+  border-color: rgba(0, 0, 0, 0.09);
+  color: #52525b;
 }
 
 

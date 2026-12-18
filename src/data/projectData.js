@@ -226,5 +226,71 @@ export const projects = [
             role: 'Director, Chhota School',
             logo: '/workCover/Logos/chhota-school-logo.svg'
         }
+    },
+    {
+        id: 8,
+        slug: 'zevika-ecommerce',
+        name: 'Zevika E-Commerce',
+        category: 'E-Commerce',
+        shortDesc: 'A luxury fragrance e-commerce platform built for Zevika Fragrances featuring passwordless WhatsApp OTP login, smart cart & coupon flows, Razorpay checkout, and a refined shopping experience.',
+        coverImage: '/workCover/Logos/zevika-logo.svg',
+        projectDetailImage: '/Coverpage/Zevika Ecommerce Mockup.webp',
+        link: 'https://zevika.in/',
+        techStack: ['React.js', 'Tailwind CSS', 'Node.js', 'MongoDB', 'Express.js', 'Razorpay'],
+        clientName: 'Zevika Fragrances',
+        duration: '5 weeks',
+        teamSize: '4 developers',
+        screenshots: [
+            '/workCover/ZevikaEcommerce/hero.webp',
+            '/workCover/ZevikaEcommerce/collection.webp',
+            '/workCover/ZevikaEcommerce/product-cart.webp',
+            '/workCover/ZevikaEcommerce/my-account.webp',
+            '/workCover/ZevikaEcommerce/whatsapp-login.webp',
+            '/workCover/ZevikaEcommerce/checkout.webp',
+            '/workCover/ZevikaEcommerce/payment.webp',
+            '/workCover/ZevikaEcommerce/founder-message.webp',
+            '/workCover/ZevikaEcommerce/about-zevika.webp'
+        ],
+        intro: 'Zevika E-Commerce is the official direct-to-consumer online storefront for Zevika Fragrances, crafted to showcase their collection of non-alcoholic attars, luxury fragrances, and room fresheners. Built around a refined editorial aesthetic, the platform delivers effortless product discovery, passwordless WhatsApp authentication, and a conversion-focused mobile and desktop shopping experience.',
+        problem: 'Following the success of their internal inventory and billing ERP, Zevika Fragrances wanted to launch a dedicated direct-to-consumer digital storefront that matched the luxury positioning of their fine fragrances. Customers previously ordered manually via messages without a self-serve catalog, instant checkout, loyalty rewards, or automated order tracking.',
+        solution: 'We designed and engineered a full-featured e-commerce platform featuring filtered fragrance collections across Men, Women, Attar, and Room Fresheners, rich product detail pages with reviews and size options, a slide-over shopping cart with promo coupons, gift vouchers, and cross-sell recommendations, passwordless WhatsApp OTP login, customer account management with reward coins, and seamless Razorpay UPI, card, and Cash on Delivery checkout.',
+        testimonial: {
+            quote: 'Absolutely loved the work! The website turned out even better than expected. The design is clean, modern, and professional, with smooth navigation and a great user experience. The team understood my requirements perfectly and paid attention to every little detail. Their professionalism, creativity, and dedication really made a difference. It was a pleasure working with them, and I\'m genuinely happy with the final result. Highly recommended to anyone looking for quality website development!',
+            author: 'Hammad Warsi',
+            role: 'Founder, Zevika Fragrances',
+            logo: '/workCover/Logos/zevika-logo.svg'
+        }
+    },
+    {
+        id: 9,
+        slug: 'glamique-by-st',
+        name: 'Glamique by ST',
+        category: 'Service Booking Website',
+        shortDesc: 'An elegant service-booking website for Mumbai’s at-home beauty and aesthetic care brand, featuring treatment directories, add-on service options, instant search, and in-home appointment booking.',
+        coverImage: '/workCover/Logos/glamique-logo.svg',
+        projectDetailImage: '/Coverpage/Glamique Mockup.webp',
+        link: 'https://glamiquebyst.com/',
+        techStack: ['React.js', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Express.js'],
+        clientName: 'Glamique by ST',
+        duration: '4 weeks',
+        teamSize: '3 developers',
+        screenshots: [
+            '/workCover/Glamique/hero.webp',
+            '/workCover/Glamique/discover.webp',
+            '/workCover/Glamique/about.webp',
+            '/workCover/Glamique/services-directory.webp',
+            '/workCover/Glamique/service-detail.webp',
+            '/workCover/Glamique/booking-form.webp',
+            '/workCover/Glamique/brand-splash.webp'
+        ],
+        intro: 'Glamique by ST is a refined digital platform built for a premier at-home beauty and aesthetic care provider serving clients across Mumbai. Designed to reflect clinical trust and luxury comfort, the website lets visitors browse certified skin, laser, hair, and bridal treatments, select add-on services, and reserve in-home appointments directly online.',
+        problem: 'Clients looking for certified aesthetic treatments at home—such as Laser Hair Reduction, Hydra Facials, Anti-Ageing RF, Chemical Peels, and Bridal Makeup—had no centralized web destination to explore treatment durations, compare add-on options, check Mumbai service areas, or submit structured appointment bookings without back-and-forth messaging.',
+        solution: 'We crafted a responsive, editorial-grade service booking website featuring a searchable treatment and area directory (with Ctrl+K quick search), categorized service pages across Skin & Facial, Laser & Hair, and Bridal care, customizable add-on service selections, a streamlined Reserve In-Home Treatment booking form with preferred date, time window, and PIN code validation, and one-tap WhatsApp and call support.',
+        testimonial: {
+            quote: 'Excellent work, Team. I sincerely appreciate your dedication, professionalism, and collaborative efforts. Your commitment to delivering quality results is truly valued. Keep up the great work.',
+            author: 'Glamique by ST Team',
+            role: 'Founder, Glamique by ST',
+            logo: '/workCover/Logos/glamique-logo.svg'
+        }
     }
 ]

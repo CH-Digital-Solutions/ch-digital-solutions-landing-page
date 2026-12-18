@@ -21,7 +21,7 @@ const PRODUCTS = [
     description: 'CBT-style practice tests for NEET, JEE and competitive exams, with detailed performance reports.',
     image: '/home/nexamify.webp',
     logo: '/products/nexamify-logo.webp',
-    href: 'https://nexamify.onrender.com/',
+    href: 'https://nexamify.in/',
   },
   {
     id: 'outvia',

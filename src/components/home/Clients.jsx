@@ -7,6 +7,7 @@ const CLIENTS = [
   { name: 'Dreamers Classes', file: 'dreamers-classes' },
   { name: 'Chhota School', file: 'chhota-school-logo' },
   { name: 'Zevika', file: 'zevika' },
+  { name: 'Glamique by ST', file: 'glamique-by-st' },
   { name: 'Frozen FoodWala', file: 'frozen-foodwala' },
   { name: 'Muaz Bin Jabal Academy', file: 'muaz-bin-jabal' },
   { name: 'Al Falah Classes', file: 'al-falah' },

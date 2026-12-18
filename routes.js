@@ -57,6 +57,8 @@ export const siteRoutes = [
   { path: '/project/dreamers-classes', priority: 0.7, changefreq: 'yearly' },
   { path: '/project/muntazar-classes', priority: 0.7, changefreq: 'yearly' },
   { path: '/project/zevika', priority: 0.7, changefreq: 'yearly' },
+  { path: '/project/zevika-ecommerce', priority: 0.7, changefreq: 'yearly' },
+  { path: '/project/glamique-by-st', priority: 0.7, changefreq: 'yearly' },
   { path: '/project/chhota-school', priority: 0.7, changefreq: 'yearly' },
 
   // Legal Pages

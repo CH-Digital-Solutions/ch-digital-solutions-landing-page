@@ -26,7 +26,6 @@ export default function Projects() {
 
     return projects.filter((project) => {
       const category = (project.category || '').toLowerCase()
-      const name = (project.name || '').toLowerCase()
       const desc = (project.shortDesc || '').toLowerCase()
 
       if (filter === 'education') {
@@ -108,44 +107,47 @@ export default function Projects() {
       <main className="chds-projects-container">
         {/* ── Page Header ── */}
         <header className="chds-projects-header">
-          <div className="chds-projects-eyebrow">SELECTED WORK</div>
           <h1 className="chds-projects-title">Projects built around real work.</h1>
           <p className="chds-projects-desc">
-            A closer look at the platforms, systems and digital experiences we've built.
+            Platforms, custom systems, e-commerce stores, and websites delivered for real businesses.
           </p>
-
-          <div className="chds-projects-count-badge">
-            <span className="chds-projects-count-dot" aria-hidden="true" />
-            <span>
-              Showing {filteredProjects.length} of {projects.length} Projects
-            </span>
-          </div>
         </header>
 
-        {/* ── Filter Pills Bar ── */}
-        <section
-          className="chds-projects-filters-wrap"
-          role="tablist"
-          aria-label="Filter portfolio projects"
-        >
-          {FILTER_CATEGORIES.map((tab) => {
-            const isActive = activeFilter === tab
-            return (
-              <button
-                key={tab}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`chds-projects-filter-btn ${
-                  isActive ? 'chds-projects-filter-btn--active' : ''
-                }`}
-                onClick={() => setActiveFilter(tab)}
-              >
-                {tab}
-              </button>
-            )
-          })}
-        </section>
+        {/* ── Split Filter Toolbar ── */}
+        <div className="chds-projects-toolbar">
+          <section
+            className="chds-projects-filters-wrap"
+            role="tablist"
+            aria-label="Filter portfolio projects"
+          >
+            {FILTER_CATEGORIES.map((tab) => {
+              const isActive = activeFilter === tab
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`chds-projects-filter-btn ${
+                    isActive ? 'chds-projects-filter-btn--active' : ''
+                  }`}
+                  onClick={() => setActiveFilter(tab)}
+                >
+                  {tab}
+                </button>
+              )
+            })}
+          </section>
+
+          <div className="chds-projects-count-badge" aria-live="polite">
+            <span className="chds-projects-count-dot" aria-hidden="true" />
+            <span>
+              {filteredProjects.length === projects.length
+                ? `${projects.length} Projects`
+                : `${filteredProjects.length} of ${projects.length} Projects`}
+            </span>
+          </div>
+        </div>
 
         {/* ── Projects Grid ── */}
         {filteredProjects.length > 0 ? (
