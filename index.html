@@ -21,14 +21,22 @@
   <!-- Secure Privacy Consent Banner -->
   <script defer src="https://app.secureprivacy.ai/script/6a2d0bdcda66626834c9f972.js"></script>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HF7Q902B0F"></script>
+  <!-- Google tag (gtag.js): the queue is set up now, the 170 KB library loads after
+       the page has rendered so it doesn't delay the first paint. Events fired before it
+       loads (page_view, generate_lead) wait in dataLayer and are sent once it arrives. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-HF7Q902B0F');
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-HF7Q902B0F';
+        document.head.appendChild(s);
+      }, 1200);
+    });
   </script>
 
   <!-- Favicons -->
@@ -49,9 +57,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link
+  <!-- Non-blocking font CSS: text renders in the fallback font first, then swaps -->
+  <link rel="preload" as="style"
     href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
+    onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" />
+  </noscript>
 
   <!-- Organization / WebSite entity graph (single source; pages reference #organization by @id) -->
   <script type="application/ld+json">

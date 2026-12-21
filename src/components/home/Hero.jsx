@@ -74,19 +74,20 @@ function Hero() {
           </motion.div>
         </div>
 
-        {/* Product visual */}
-        <motion.div variants={fadeUp} className="relative order-1 lg:order-2">
+        {/* Product visual: not animated, so the LCP image paints as soon as it loads */}
+        <div className="relative order-1 lg:order-2">
           <div className="overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-2">
             <img
-              src="/home/hero-classcontrol.jpg"
+              src="/home/hero-classcontrol.webp"
               alt="ClassControl dashboard on laptop and phone, built by CH Digital Solutions"
               width="1024"
               height="683"
               className="block h-auto w-full rounded-xl"
               fetchpriority="high"
+              decoding="async"
             />
           </div>
-        </motion.div>
+        </div>
       </motion.div>
     </section>
   )

@@ -119,6 +119,9 @@ async function prerender() {
           'meta[property^="og:"], meta[name^="twitter:"], meta[name^="geo."], link[rel="canonical"]'
         )
         .forEach((el) => el.setAttribute('data-prerender', ''));
+      // index.html injects gtag.js after load; never bake that tag into the
+      // snapshot, or visitors would download it before first paint.
+      document.querySelectorAll('script[src*="googletagmanager.com"]').forEach((el) => el.remove());
     });
 
     const html = await page.content();
