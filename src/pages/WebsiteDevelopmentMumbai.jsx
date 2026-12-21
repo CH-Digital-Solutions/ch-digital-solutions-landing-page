@@ -297,7 +297,7 @@ const WebsiteDevelopmentMumbai = () => {
           intro="Each of these was delivered in about 4 weeks."
         />
         <p className="mt-6 text-[var(--text-muted)]">
-          Websites by industry: <Link to="/website-for-coaching-classes" className="text-[var(--text-primary)] underline">coaching classes and tuition centres</Link> · <Link to="/school-website-development" className="text-[var(--text-primary)] underline">schools and preschools</Link>.
+          Websites by industry: <Link to="/website-for-coaching-classes" className="text-[var(--text-primary)] underline">coaching classes and tuition centres</Link> · <Link to="/school-website-development" className="text-[var(--text-primary)] underline">schools and preschools</Link> · <Link to="/salon-booking-website-development" className="text-[var(--text-primary)] underline">salons and beauty services</Link>.
         </p>
 
         {/* Expanded FAQ */}

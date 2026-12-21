@@ -43,6 +43,9 @@ export const siteRoutes = [
   { path: '/ai-calling-agent', priority: 0.9, changefreq: 'monthly' },
   { path: '/website-for-coaching-classes', priority: 0.8, changefreq: 'monthly' },
   { path: '/school-website-development', priority: 0.8, changefreq: 'monthly' },
+  { path: '/inventory-billing-software-development', priority: 0.8, changefreq: 'monthly' },
+  { path: '/job-work-management-software', priority: 0.8, changefreq: 'monthly' },
+  { path: '/salon-booking-website-development', priority: 0.8, changefreq: 'monthly' },
   
   // Legacy JSX Blog Posts
   { path: '/website-development-cost-mumbai', priority: 0.8, changefreq: 'monthly' },

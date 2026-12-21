@@ -21,8 +21,8 @@ const FACTS = [
 ];
 
 const SERVICES = [
-  ["ERP and inventory systems", "Stock, billing, purchases and reports in one place.", "Zevika (retail ERP), STMS (stock & trading)", "/erp-software-development-mumbai"],
-  ["Booking and service systems", "Online booking, schedules and customer follow-up for service businesses.", "Glamique by ST", "/project/glamique-by-st"],
+  ["ERP and inventory systems", "Stock, billing, purchases and reports in one place.", "Zevika (retail ERP), STMS (stock & job work)", "/erp-software-development-mumbai"],
+  ["Booking and service systems", "Online booking, schedules and customer follow-up for service businesses.", "Glamique by ST", "/salon-booking-website-development"],
   ["Institute management systems", "Admissions, batches, attendance and fee instalments for coaching institutes.", "MindSeeds Tutorials, Dreamers Classes", "/website-for-coaching-classes"],
   ["Dashboards and reports", "Live numbers for owners: sales, dues, stock and staff in one screen.", "STMS", "/project/stms"],
   ["E-commerce and online payments", "Online stores with catalogue, cart and Razorpay payments.", "BloomTale, Zevika E-Commerce", "/ecommerce-website-development-mumbai"],
@@ -30,12 +30,12 @@ const SERVICES = [
 ];
 
 const INDUSTRIES = [
-  ["Coaching institutes", "Multi-branch attendance, fees and admissions systems, and institute websites.", "mindseeds-tutorials", "MindSeeds Tutorials"],
-  ["Schools and preschools", "Websites with programme guides and school-visit booking for parents.", "chhota-school", "Chhota School"],
-  ["Retail and inventory", "Inventory and retail ERP to track stock, sales and purchases.", "zevika", "Zevika"],
-  ["Trading and stock", "Stock and trade management with payment tracking and dashboards.", "stms", "STMS"],
-  ["E-commerce and D2C brands", "Online stores for gifting and fashion brands with online payments.", "bloomtale", "BloomTale"],
-  ["Beauty and home services", "Service booking website for at-home treatments.", "glamique-by-st", "Glamique by ST"],
+  ["Coaching institutes", "Multi-branch attendance, fees and admissions systems, and institute websites.", "mindseeds-tutorials", "MindSeeds Tutorials", "/website-for-coaching-classes", "Coaching class websites"],
+  ["Schools and preschools", "Websites with programme guides and school-visit booking for parents.", "chhota-school", "Chhota School", "/school-website-development", "School website development"],
+  ["Retail and wholesale", "Inventory and billing software for stock, GST invoices, purchases and customer udhaar.", "zevika", "Zevika", "/inventory-billing-software-development", "Inventory & billing software"],
+  ["Traders and processors", "Job work tracking: raw stock given to workers, returns, pending balances and payments.", "stms", "STMS", "/job-work-management-software", "Job work & stock software"],
+  ["E-commerce and D2C brands", "Online stores for gifting and fashion brands with online payments.", "bloomtale", "BloomTale", "/ecommerce-website-development-mumbai", "E-commerce website development"],
+  ["Beauty and home services", "Service booking website for at-home treatments.", "glamique-by-st", "Glamique by ST", "/salon-booking-website-development", "Salon booking websites"],
 ];
 
 const STEPS = [
@@ -157,13 +157,14 @@ const CustomSoftwareDevelopmentMumbai = () => {
                         We list only industries where we have a delivered project you can look at.
                     </p>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {INDUSTRIES.map(([name, text, slug, client]) => (
+                        {INDUSTRIES.map(([name, text, slug, client, page, pageLabel]) => (
                             <div key={name} className={`${card} p-6`}>
                                 <h3 className="font-semibold mb-2">{name}</h3>
                                 <p className="text-[var(--text-muted)] text-sm">{text}</p>
-                                <Link to={`/project/${slug}`} className="mt-3 inline-block text-sm font-semibold underline underline-offset-4">
-                                    {client} case study
-                                </Link>
+                                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+                                    <Link to={page} className="inline-block py-1.5 underline underline-offset-4">{pageLabel}</Link>
+                                    <Link to={`/project/${slug}`} className="inline-block py-1.5 text-[var(--text-muted)] underline underline-offset-4">{client} case study</Link>
+                                </div>
                             </div>
                         ))}
                     </div>

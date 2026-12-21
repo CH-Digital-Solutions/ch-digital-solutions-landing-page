@@ -106,6 +106,9 @@ function App() {
           <Route path="/software-company-agripada-byculla" element={<LocalOffice />} />
           <Route path="/website-for-coaching-classes" element={<IndustryWebsite slug="website-for-coaching-classes" />} />
           <Route path="/school-website-development" element={<IndustryWebsite slug="school-website-development" />} />
+          <Route path="/inventory-billing-software-development" element={<IndustryWebsite slug="inventory-billing-software-development" />} />
+          <Route path="/job-work-management-software" element={<IndustryWebsite slug="job-work-management-software" />} />
+          <Route path="/salon-booking-website-development" element={<IndustryWebsite slug="salon-booking-website-development" />} />
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/project/:slug" element={<ProjectDetail />} />
           <Route path="/blog/:slug" element={<DynamicBlog />} />

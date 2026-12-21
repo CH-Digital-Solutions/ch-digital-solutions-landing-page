@@ -228,6 +228,9 @@ const ERPSoftwareDevelopmentMumbai = () => {
           heading="ERP systems we have delivered"
           intro="Inventory, trading and institute management systems built for real businesses in 6 weeks each."
         />
+        <p className="text-[var(--text-muted)] mt-6 text-sm">
+          By business type: <a href="/inventory-billing-software-development" className="text-[var(--text-primary)] underline">inventory and billing software for retail and wholesale</a> · <a href="/job-work-management-software" className="text-[var(--text-primary)] underline">job work and stock tracking software</a>.
+        </p>
 
         {/* FAQ - Expanded */}
         <div className="mt-24">
