@@ -72,7 +72,7 @@ export default function Footer() {
   }, [])
 
   const logoSrc = theme === 'dark' ? DARK_LOGO : LIGHT_LOGO
-  const linkClass = 'text-sm md:text-[15px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors'
+  const linkClass = 'inline-block py-1.5 text-sm md:text-[15px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors'
 
   return (
     <footer className="w-full border-t border-[var(--footer-border)] bg-[var(--footer-bg)] transition-colors">
@@ -96,6 +96,9 @@ export default function Footer() {
               <br />
               Mon – Sat, 24 hours · Closed Sunday
             </address>
+            <Link to="/software-company-agripada-byculla" className="mt-1 inline-block py-1.5 text-sm text-[var(--text-secondary)] underline underline-offset-4 hover:text-[var(--text-primary)]">
+              Visit our Agripada office
+            </Link>
           </div>
 
           {/* Link columns */}
@@ -103,7 +106,7 @@ export default function Footer() {
             {COLUMNS.map((col) => (
               <nav key={col.title} aria-label={col.title} className={col.className}>
                 <h3 className="text-sm font-semibold text-[var(--text-primary)]">{col.title}</h3>
-                <ul className="mt-3 flex flex-col gap-2.5 md:mt-4 md:gap-3">
+                <ul className="mt-2 flex flex-col md:mt-3 md:gap-0.5">
                   {col.links.map((link) => (
                     <li key={link.label}><FooterLink link={link} className={linkClass} /></li>
                   ))}
@@ -116,17 +119,17 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col gap-3 border-t border-[var(--footer-border)] pt-6 text-[13px] text-[var(--text-muted)] md:mt-14 md:flex-row md:items-center md:justify-between md:text-sm">
           <p>© {new Date().getFullYear()} CH Digital Solutions</p>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <Link to="/about" className="hover:text-[var(--text-primary)] transition-colors sm:hidden">About</Link>
-            <Link to="/projects" className="hover:text-[var(--text-primary)] transition-colors sm:hidden">Our Work</Link>
-            <Link to="/blog" className="hover:text-[var(--text-primary)] transition-colors sm:hidden">Blog</Link>
-            <Link to="/privacy-policy" className="hover:text-[var(--text-primary)] transition-colors">Privacy</Link>
-            <Link to="/terms" className="hover:text-[var(--text-primary)] transition-colors">Terms</Link>
+          <div className="flex flex-wrap gap-x-5">
+            <Link to="/about" className="inline-block py-2 hover:text-[var(--text-primary)] transition-colors sm:hidden">About</Link>
+            <Link to="/projects" className="inline-block py-2 hover:text-[var(--text-primary)] transition-colors sm:hidden">Our Work</Link>
+            <Link to="/blog" className="inline-block py-2 hover:text-[var(--text-primary)] transition-colors sm:hidden">Blog</Link>
+            <Link to="/privacy-policy" className="inline-block py-2 hover:text-[var(--text-primary)] transition-colors">Privacy</Link>
+            <Link to="/terms" className="inline-block py-2 hover:text-[var(--text-primary)] transition-colors">Terms</Link>
             <a
               href="https://www.linkedin.com/in/ch-digital-solutions/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[var(--text-primary)] transition-colors"
+              className="inline-block py-2 hover:text-[var(--text-primary)] transition-colors"
             >
               LinkedIn
             </a>

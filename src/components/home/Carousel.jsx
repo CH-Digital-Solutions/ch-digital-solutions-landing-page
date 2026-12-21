@@ -57,15 +57,18 @@ export default function Carousel({ children, cols = 3, label }) {
       </div>
 
       {/* Dots (phones) */}
-      <div className="mt-6 flex justify-center gap-2 md:hidden">
+      <div className="mt-4 flex justify-center md:hidden">
         {slides.map((_, i) => (
           <button
             key={i}
             type="button"
             aria-label={`Go to slide ${i + 1}`}
             onClick={() => scrollToIndex(i)}
-            className={`h-1.5 rounded-full transition-all ${i === active ? 'w-6 bg-[var(--brand)]' : 'w-1.5 bg-[var(--border-hover)]'}`}
-          />
+            className="flex h-9 min-w-9 items-center justify-center px-1"
+          >
+            {/* Small visible dot inside a 36px tap target */}
+            <span className={`h-1.5 rounded-full transition-all ${i === active ? 'w-6 bg-[var(--brand)]' : 'w-1.5 bg-[var(--border-hover)]'}`} />
+          </button>
         ))}
       </div>
 

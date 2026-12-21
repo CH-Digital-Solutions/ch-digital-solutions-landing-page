@@ -28,6 +28,7 @@ export const siteRoutes = [
   { path: '/', priority: 1.0, changefreq: 'weekly' },
   { path: '/projects', priority: 0.9, changefreq: 'weekly' },
   { path: '/about', priority: 0.6, changefreq: 'monthly' },
+  { path: '/software-company-agripada-byculla', priority: 0.8, changefreq: 'monthly' },
   
   // Blog Index (Content Hub)
   { path: '/blog', priority: 0.9, changefreq: 'weekly' },

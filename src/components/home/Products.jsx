@@ -84,7 +84,7 @@ export default function Products() {
                         target="_blank"
                         rel="noopener noreferrer"
                         id={`product-btn-${p.id}`}
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors"
                       >
                         Visit website <ArrowUpRight size={16} />
                       </a>
