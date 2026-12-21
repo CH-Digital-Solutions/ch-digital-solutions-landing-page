@@ -241,7 +241,7 @@ const ERPSoftwareDevelopmentMumbai = () => {
             <div>
               <h3 className="font-semibold text-lg">How much does custom ERP software cost in Mumbai?</h3>
               <p className="text-[var(--text-muted)] mt-2">
-                Custom ERP costs vary based on scope and complexity. Basic ERP systems start from ₹2,00,000 while comprehensive enterprise solutions can range from ₹5,00,000 to ₹15,00,000 or more. The cost depends on the number of modules, user roles, integrations, and deployment requirements. We provide detailed, milestone-based pricing after the discovery phase.
+                Custom ERP costs vary based on scope and complexity. We quote ERP projects after a requirement call, because the price depends on the number of modules, user roles, integrations and deployment needs. You get a fixed, milestone-based quote before work starts. See our <a href="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">pricing guide</a> for our other prices.
               </p>
             </div>
             <div>

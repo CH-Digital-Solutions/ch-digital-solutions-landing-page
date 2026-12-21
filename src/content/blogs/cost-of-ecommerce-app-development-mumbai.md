@@ -14,6 +14,8 @@ Mumbai is the financial capital of India, and the e-commerce sector here is boom
 
 In this guide, we break down the real costs of e-commerce development in Mumbai and what factors influence the final price.
 
+> **Our prices:** with CH Digital Solutions you can start an online store on a monthly plan from **₹3,000/month**, or get a **custom e-commerce website from ₹30,000**. Native e-commerce *apps* are quoted on requirements. The ranges below describe the wider Mumbai market. See our [pricing guide](/website-development-cost-mumbai).
+
 ## 1. Standard Template vs. Custom Build
 
 The biggest factor in pricing is whether you use a pre-built template (like Shopify or WooCommerce) or build a custom solution from scratch (using React Native, Next.js, and Node.js).

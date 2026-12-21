@@ -191,7 +191,7 @@ const MobileAppDevelopmentMumbai = () => {
             <div>
               <h3 className="font-semibold text-lg">How much does mobile app development cost in Mumbai?</h3>
               <p className="text-[var(--text-muted)] mt-2">
-                Mobile app costs depend on the complexity, platform (Android, iOS, or both), features, and integrations. A simple app typically ranges from ₹1,00,000 to ₹3,00,000. Complex apps with payment gateways, real-time features, and admin panels can range from ₹3,00,000 to ₹10,00,000 or more. Cross-platform development with React Native can reduce costs by up to 40% compared to building separate native apps.
+                Mobile app costs depend on the complexity, platform (Android, iOS, or both), features, and integrations. We quote mobile apps after a requirement call, once the screens, features and integrations are agreed, so you get a fixed price before work starts. See our <a href="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">pricing guide</a> for our other prices.
               </p>
             </div>
             <div>

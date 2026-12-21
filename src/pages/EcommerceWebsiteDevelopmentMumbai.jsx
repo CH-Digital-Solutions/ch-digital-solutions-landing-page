@@ -150,7 +150,7 @@ const EcommerceWebsiteDevelopmentMumbai = () => {
             <div>
               <h3 className="font-semibold text-lg">How much does an ecommerce website cost in Mumbai?</h3>
               <p className="text-[var(--text-muted)] mt-2">
-                Ecommerce website costs depend on the platform, number of products, features, and integrations. A Shopify or WooCommerce store typically costs ₹25,000 to ₹75,000. Custom-built ecommerce platforms range from ₹1,00,000 to ₹5,00,000 or more depending on complexity. Check our detailed <a href="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">website development cost guide</a> for comprehensive pricing.
+                Ecommerce website costs depend on the platform, number of products, features, and integrations. With us you can start with an online store on a monthly plan from ₹3,000 per month, or get a custom e-commerce website from ₹30,000. The final price depends on your catalogue size, design and integrations. Check our detailed <a href="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">website development cost guide</a> for comprehensive pricing.
               </p>
             </div>
             <div>

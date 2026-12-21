@@ -54,12 +54,12 @@ Once the software is live, it requires ongoing maintenance. This includes server
 
 ## 3. How Much Does Custom Software Cost?
 
-Pricing is highly dependent on complexity. As a baseline for the Indian market in 2026:
-*   **Simple Internal Tools & Dashboards:** ₹2,00,000 - ₹5,00,000
-*   **Mid-Level SaaS Products & Portals:** ₹5,00,000 - ₹12,00,000
-*   **Complex Enterprise ERP / CRM Systems:** ₹15,00,000+
+Pricing depends on complexity. At CH Digital Solutions:
+*   **Custom software / web applications:** typically ₹40,000 - ₹60,000
+*   **ERP systems and mobile apps:** quoted after a requirement call, based on the modules and screens you need
+*   **Maintenance:** quoted separately
 
-*Note: You can read our detailed breakdown on the [Cost of Custom Software Development in India](/cost-of-custom-software-development-india) for more specific pricing metrics.*
+See our [pricing guide](/website-development-cost-mumbai) for all our prices, or the [Cost of Custom Software Development in India](/cost-of-custom-software-development-india) for wider market ranges.
 
 ## 4. When is the Right Time to Build?
 

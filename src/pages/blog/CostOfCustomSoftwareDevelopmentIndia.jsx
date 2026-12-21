@@ -63,6 +63,12 @@ const CostOfCustomSoftwareDevelopmentIndia = () => {
             The short answer is that costs can range anywhere from <strong>₹3,00,000 for a simple MVP</strong> to <strong>₹50,00,000+ for an enterprise-grade ERP system</strong>. Let's break down the actual costs, hourly rates, and factors that influence software pricing.
           </p>
 
+          <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl p-6 mb-8">
+            <p className="text-[var(--text-secondary)]">
+              <strong>Note:</strong> the ranges in this article describe the wider Indian market. Our own prices are lower for small businesses: custom software with CH Digital Solutions typically costs ₹40,000 – ₹60,000, and ERP systems are quoted on requirements. See our <a href="/website-development-cost-mumbai" className="underline">pricing guide</a>.
+            </p>
+          </div>
+
           <h2 className="text-3xl font-semibold mt-16 mb-6">Average Hourly Rates in 2026</h2>
           <p className="text-[var(--text-muted)] mb-6">
             In India, software development rates vary largely based on the experience level of the developers and the specific technology stack.

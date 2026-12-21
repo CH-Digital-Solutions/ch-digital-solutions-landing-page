@@ -29,6 +29,7 @@ const COLUMNS = [
     title: 'Company',
     className: 'hidden sm:block',
     links: [
+      { label: 'About', to: '/about' },
       { label: 'Our Work', to: '/projects' },
       { label: 'Blog', to: '/blog' },
       { label: 'Contact', href: '/#contact' },
@@ -90,6 +91,11 @@ export default function Footer() {
             <p className="mt-4 text-sm md:text-[15px] leading-relaxed text-[var(--text-secondary)]">
               Software development and UI/UX design company in Mumbai.
             </p>
+            <address className="mt-4 not-italic text-sm leading-relaxed text-[var(--text-muted)]">
+              Modern Enclave, Shree Sai CHS, 25 Gell Street, New Police Line, Agripada, Mumbai 400011
+              <br />
+              Mon – Sat, 24 hours · Closed Sunday
+            </address>
           </div>
 
           {/* Link columns */}
@@ -111,6 +117,7 @@ export default function Footer() {
         <div className="mt-10 flex flex-col gap-3 border-t border-[var(--footer-border)] pt-6 text-[13px] text-[var(--text-muted)] md:mt-14 md:flex-row md:items-center md:justify-between md:text-sm">
           <p>© {new Date().getFullYear()} CH Digital Solutions</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link to="/about" className="hover:text-[var(--text-primary)] transition-colors sm:hidden">About</Link>
             <Link to="/projects" className="hover:text-[var(--text-primary)] transition-colors sm:hidden">Our Work</Link>
             <Link to="/blog" className="hover:text-[var(--text-primary)] transition-colors sm:hidden">Blog</Link>
             <Link to="/privacy-policy" className="hover:text-[var(--text-primary)] transition-colors">Privacy</Link>

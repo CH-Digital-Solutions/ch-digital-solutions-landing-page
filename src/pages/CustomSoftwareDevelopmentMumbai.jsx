@@ -41,7 +41,7 @@ const customSoftwareSchema = {
           "name": "How much does custom software cost in Mumbai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Custom software costs vary based on features, integrations, and complexity. Basic tools start from ₹50,000 while comprehensive business systems can range from ₹2,00,000 to ₹10,00,000 or more."
+            "text": "Custom software costs vary based on features, integrations, and complexity. Most custom software projects with us cost ₹40,000 – ₹60,000. Larger systems such as ERPs are quoted after a requirement call."
           }
         },
         {
@@ -300,7 +300,7 @@ const CustomSoftwareDevelopmentMumbai = () => {
                         <div>
                             <h3 className="font-semibold text-lg">How much does custom software cost in Mumbai?</h3>
                             <p className="text-[var(--text-muted)] mt-2">
-                                Custom software costs vary widely based on features, integrations, and complexity. Basic tools start from ₹50,000 while comprehensive business systems can range from ₹2,00,000 to ₹10,00,000 or more. At CH Digital Solutions, we provide transparent, milestone-based pricing so you always know what you are paying for. Contact us for a detailed quote based on your requirements.
+                                Custom software costs vary widely based on features, integrations, and complexity. Most custom software projects with us cost ₹40,000 – ₹60,000. Larger systems such as ERPs are quoted after a requirement call. At CH Digital Solutions, we provide transparent, milestone-based pricing so you always know what you are paying for. See our <a href="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">pricing guide</a> or contact us for an exact quote.
                             </p>
                         </div>
                         <div>

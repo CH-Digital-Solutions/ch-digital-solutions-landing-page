@@ -9,26 +9,15 @@ const whatsappSchema = {
   "@graph": [
     {
       "@type": "Service",
-      "name": "WhatsApp Automation & Chatbot Development Services",
+      "name": "WhatsApp Automation Setup & Chatbot Development",
       "serviceType": "WhatsApp Business Automation",
       "provider": { "@id": "https://chdigitalsolutions.in/#organization" },
       "areaServed": {
         "@type": "AdministrativeArea",
         "name": "Mumbai"
       },
-      "description": "Smart WhatsApp marketing campaigns, automated drip sequences, AI-powered customer support chatbots, and multi-agent shared inboxes."
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Outvia",
-      "operatingSystem": "Web-based",
-      "applicationCategory": "CommunicationApplication",
-      "offers": {
-        "@type": "Offer",
-        "price": "0.00",
-        "priceCurrency": "INR"
-      },
-      "description": "WhatsApp automation tool for businesses to send bulk broadcasts, manage support teams via a shared inbox, and build interactive chat trees."
+      "description": "Done-for-you WhatsApp automation for businesses in Mumbai: AI auto-replies, chatbot flows, broadcast campaigns and a shared team inbox, set up and customised by CH Digital Solutions.",
+      "isRelatedTo": { "@id": "https://chdigitalsolutions.in/#brand-outvia" }
     }
   ]
 };
@@ -196,7 +185,7 @@ export default function WhatsAppService() {
         {
             icon: Zap,
             title: 'AI-Powered Auto-Replies',
-            desc: 'AI understands queries and responds in ~200ms - in Hindi, English, or Hinglish. If unsure, it hands off to a human agent automatically.',
+            desc: 'AI understands queries and responds instantly - in Hindi, English, or Hinglish. If unsure, it hands off to a human agent automatically.',
         },
         {
             icon: MessageSquare,
@@ -228,9 +217,8 @@ export default function WhatsAppService() {
     return (
         <>
             <SEO
-                title="WhatsApp Business Automation Services | Outvia Chatbots"
-                description="Automate customer support, send bulk broadcasts, and set up smart chatbot replies with our professional WhatsApp automation solutions. Powered by Outvia."
-                keywords="whatsapp automation mumbai, whatsapp business API, whatsapp marketing automation, whatsapp chatbot, whatsapp broadcasting tool, Outvia"
+                title="WhatsApp Automation Services in Mumbai | Chatbot Setup"
+                description="We set up WhatsApp automation for your business: AI auto-replies, chatbot flows, broadcast campaigns and a team inbox, customised and managed by CH Digital Solutions."
                 canonicalPath="/whatsapp-automation"
                 schema={whatsappSchema}
                 breadcrumbs={[
@@ -293,11 +281,11 @@ export default function WhatsAppService() {
                                     Automate Customer<br />Conversations on<br /><span style={{ color: '#25D366' }}>WhatsApp</span>
                                 </h1>
                                 <p className="text-[var(--text-secondary)] text-sm sm:text-base font-light leading-relaxed mt-5 max-w-lg">
-                                    The all-in-one WhatsApp Business platform - AI auto-replies, chatbot flows, bulk campaigns, and a team inbox. Set up in minutes, runs 24/7.
+                                    We set up and customise WhatsApp automation for your business - AI auto-replies, chatbot flows, broadcast campaigns and a shared team inbox - so customers get answers 24/7.
                                 </p>
                                 <div className="mt-7 space-y-3.5">
                                     {[
-                                        { icon: Zap, text: 'AI replies in under 200ms - instant, natural responses' },
+                                        { icon: Zap, text: 'Instant AI replies in Hindi, English or Hinglish' },
                                         { icon: MessageSquare, text: 'No-code chatbot flows with interactive buttons & menus' },
                                         { icon: Send, text: 'Broadcast personalized campaigns to thousands at once' },
                                         { icon: Users, text: 'Team inbox - multiple agents, smart assignment, one dashboard' },
@@ -363,11 +351,24 @@ export default function WhatsAppService() {
                     </div>
                 </div>
 
+                {/* Product link: the self-serve platform lives on outvia.tech */}
+                <div className="pt-16 md:pt-20 px-4">
+                    <div className="max-w-3xl mx-auto p-6 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] text-center">
+                        <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">Want to run it yourself?</h2>
+                        <p className="text-[var(--text-secondary)] text-sm sm:text-base font-light mt-3">
+                            Our setups are built on <strong>Outvia</strong>, our own WhatsApp platform for teams, automation, billing and APIs. If you prefer to manage it yourself or integrate through the API, start directly on Outvia.
+                        </p>
+                        <a href="https://outvia.tech/" target="_blank" rel="noopener" className="inline-flex items-center gap-2 mt-5 text-sm font-semibold underline underline-offset-4 text-[var(--text-primary)]">
+                            Visit outvia.tech <ArrowRight className="w-4 h-4" />
+                        </a>
+                    </div>
+                </div>
+
                 {/* CTA */}
                 <div className="py-16 md:py-20">
                     <div className="max-w-2xl mx-auto text-center px-4">
                         <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">Ready to Automate Your WhatsApp?</h2>
-                        <p className="text-[var(--text-secondary)] text-sm sm:text-base font-light mt-3 max-w-md mx-auto">Get started in minutes. Our team will help you set up and customise the AI agent for your business.</p>
+                        <p className="text-[var(--text-secondary)] text-sm sm:text-base font-light mt-3 max-w-md mx-auto">Tell us how your customers reach you today. We will set up and customise the WhatsApp agent for your business.</p>
                         <a href="#contact" className="wa-shimmer inline-flex items-center gap-2 px-8 py-3.5 rounded-lg text-sm font-semibold mt-7 transition-all duration-300 hover:gap-3" style={{ background: '#25D366', color: '#fff' }}>
                             Contact Us <ArrowRight className="w-4 h-4" />
                         </a>

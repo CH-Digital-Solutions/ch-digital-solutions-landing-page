@@ -26,7 +26,7 @@ const websiteDevSchema = {
           "name": "How much does website development cost in Mumbai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Website development cost in Mumbai varies based on the type of website, number of pages, features, and integrations required. A simple business website typically costs between ₹15,000 to ₹50,000, while complex web applications and ecommerce stores can range from ₹50,000 to ₹3,00,000 or more."
+            "text": "Website development cost in Mumbai varies based on the type of website, number of pages, features, and integrations required. At CH Digital Solutions a basic business website costs ₹10,000 – ₹15,000. An online store starts at ₹3,000 per month, or ₹30,000 for a custom e-commerce website, and custom web applications typically cost ₹40,000 – ₹60,000. Maintenance is quoted separately."
           }
         },
         {
@@ -299,7 +299,7 @@ const WebsiteDevelopmentMumbai = () => {
             <div>
               <h3 className="font-semibold text-lg">How much does website development cost in Mumbai?</h3>
               <p className="text-[var(--text-muted)] mt-2">
-                Website development cost in Mumbai varies based on the type of website, number of pages, features, and integrations required. A simple business website typically costs between ₹15,000 to ₹50,000, while complex web applications and ecommerce stores can range from ₹50,000 to ₹3,00,000 or more. At CH Digital Solutions, we provide transparent quotes after understanding your specific requirements. Read our complete <a href="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">website development cost guide</a> for detailed pricing information.
+                Website development cost in Mumbai varies based on the type of website, number of pages, features, and integrations required. At CH Digital Solutions a basic business website costs ₹10,000 – ₹15,000. An online store starts at ₹3,000 per month, or ₹30,000 for a custom e-commerce website, and custom web applications typically cost ₹40,000 – ₹60,000. Maintenance is quoted separately. At CH Digital Solutions, we provide transparent quotes after understanding your specific requirements. Read our complete <a href="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">website development cost guide</a> for detailed pricing information.
               </p>
             </div>
             <div>

@@ -27,6 +27,7 @@ export const siteRoutes = [
   // Homepage
   { path: '/', priority: 1.0, changefreq: 'weekly' },
   { path: '/projects', priority: 0.9, changefreq: 'weekly' },
+  { path: '/about', priority: 0.6, changefreq: 'monthly' },
   
   // Blog Index (Content Hub)
   { path: '/blog', priority: 0.9, changefreq: 'weekly' },
