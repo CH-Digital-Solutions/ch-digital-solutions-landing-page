@@ -4,75 +4,97 @@ import Footer from "../components/home/Footer";
 import SEO from "../components/SEO";
 import ServiceProof from "../components/ServiceProof";
 
+// Pillar page for "software development company in mumbai" (brief:
+// seo/briefs/software-development-company-mumbai.md). Every claim here must be
+// backed by a delivered project, the Terms page or an owner-confirmed fact.
+
+const UPDATED = "2026-12-22";
+
+const FACTS = [
+  ["Office", "Agripada, Mumbai (near Byculla and Mumbai Central)"],
+  ["Founded", "October 2025 · Udyam-registered MSME"],
+  ["Delivered", "9 client projects, plus our own products"],
+  ["Typical price", "₹40,000 – ₹60,000 for custom software"],
+  ["Typical timeline", "4 weeks (websites) to 6 – 8 weeks (systems, ERPs)"],
+  ["Ownership", "You own the source code and data after final payment"],
+];
+
+const SERVICES = [
+  ["ERP and inventory systems", "Stock, billing, purchases and reports in one place.", "Zevika (retail ERP), STMS (stock & trading)", "/erp-software-development-mumbai"],
+  ["Booking and service systems", "Online booking, schedules and customer follow-up for service businesses.", "Glamique by ST", "/project/glamique-by-st"],
+  ["Institute management systems", "Admissions, batches, attendance and fee instalments for coaching institutes.", "MindSeeds Tutorials, Dreamers Classes", "/website-for-coaching-classes"],
+  ["Dashboards and reports", "Live numbers for owners: sales, dues, stock and staff in one screen.", "STMS", "/project/stms"],
+  ["E-commerce and online payments", "Online stores with catalogue, cart and Razorpay payments.", "BloomTale, Zevika E-Commerce", "/ecommerce-website-development-mumbai"],
+  ["WhatsApp and AI automation", "Auto-replies, reminders and broadcasts connected to your system.", "Built on our own platform, Outvia", "/whatsapp-automation"],
+];
+
+const INDUSTRIES = [
+  ["Coaching institutes", "Multi-branch attendance, fees and admissions systems, and institute websites.", "mindseeds-tutorials", "MindSeeds Tutorials"],
+  ["Schools and preschools", "Websites with programme guides and school-visit booking for parents.", "chhota-school", "Chhota School"],
+  ["Retail and inventory", "Inventory and retail ERP to track stock, sales and purchases.", "zevika", "Zevika"],
+  ["Trading and stock", "Stock and trade management with payment tracking and dashboards.", "stms", "STMS"],
+  ["E-commerce and D2C brands", "Online stores for gifting and fashion brands with online payments.", "bloomtale", "BloomTale"],
+  ["Beauty and home services", "Service booking website for at-home treatments.", "glamique-by-st", "Glamique by ST"],
+];
+
+const STEPS = [
+  ["1. Requirement call", "We learn how your business works today: who does what, where the data lives, what slows you down. We then cut the first version down to what you need now."],
+  ["2. Fixed quote and timeline", "You get a written scope, price and delivery date before any work starts. No hourly billing surprises."],
+  ["3. Build with weekly demos", "You see working screens every week and give feedback while changes are still cheap."],
+  ["4. Launch, training and support", "We deploy, train your staff and fix any bugs from our work free for 30 days after launch, as stated in our terms. Ongoing maintenance is quoted separately."],
+];
+
+const CHOOSE = [
+  ["Can they show a live system a client uses today?", "Ask for a working demo or a link, not just screenshots. Our case studies link to the real projects."],
+  ["Who owns the code and the data?", "You should. With us, the source code, database and deliverables are yours after final payment."],
+  ["Is the price fixed before work starts?", "A written scope and fixed quote protects you from open-ended bills. We quote before we build."],
+  ["How long will it really take?", "Ask for timelines of past projects. Ours: 4 weeks for websites and stores, 6 – 8 weeks for systems and ERPs."],
+  ["Who fixes problems after launch?", "Check the warranty and maintenance terms in writing. Ours include a 30-day bug-fix warranty."],
+  ["Will they tell you to buy something ready-made?", "If an off-the-shelf tool fits, a good vendor says so. For coaching institutes, for example, our ready-made ClassControl is often a better fit than a custom build."],
+];
+
+const FAQS = [
+  ["What does a software development company in Mumbai build?", "Business software made for one company's workflow: ERP and inventory systems, booking systems, institute management systems, dashboards, web applications and online stores. We have built each of these for Mumbai businesses; see the case studies above."],
+  ["How much does custom software cost in Mumbai?", "Most custom software projects with us cost ₹40,000 – ₹60,000. Larger systems such as multi-module ERPs and mobile apps are quoted after a requirement call. A basic business website costs ₹10,000 – ₹15,000. See the full pricing guide for details."],
+  ["How long does a software project take?", "Our delivered projects took 4 weeks for websites and online stores, and 6 – 8 weeks for management systems and ERPs. The exact timeline is written into the quote before work starts."],
+  ["Who owns the source code?", "You do. After final payment you receive full ownership of the source code, database and project deliverables, and you are free to host and modify them. Details are in our terms and conditions."],
+  ["We use Excel or Tally today. Do we have to replace them?", "Not necessarily. Many projects start by importing your existing Excel data and replacing only the manual steps that slow you down. Whether a direct Tally integration makes sense is decided in the requirement call."],
+  ["Do you work with startups and small businesses?", "Yes. Most of our clients are small businesses and institutes, and our pricing is set for them: custom software typically costs ₹40,000 – ₹60,000."],
+  ["What happens after launch?", "We train your team and fix bugs from our work free for 30 days. After that, maintenance, updates and new features are quoted separately based on what you need."],
+  ["Is CH Digital Solutions actually based in Mumbai?", "Yes. Our office is at Modern Enclave, Shree Sai CHS, 25 Gell Street, New Police Line, Agripada, Mumbai 400011, open Monday to Saturday. You can visit us to plan your project."],
+  ["Should I build custom software or buy a ready-made tool?", "Buy ready-made if a tool already fits how you work. Build custom when your process is specific, when you are paying for many tools that don't talk to each other, or when spreadsheets have become the bottleneck."],
+];
+
 const customSoftwareSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Service",
-      "name": "Custom Software Development Services in Mumbai",
+      "name": "Custom Software Development in Mumbai",
       "serviceType": "Custom Software Development",
       "provider": { "@id": "https://chdigitalsolutions.in/#organization" },
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Mumbai"
-      },
-      "description": "CH Digital Solutions offers bespoke custom software development, custom database creation, ERP solutions, and business process automation in Mumbai."
+      "areaServed": { "@type": "City", "name": "Mumbai" },
+      "description": "Custom software, ERP and web application development for Mumbai businesses, typically ₹40,000 – ₹60,000 per project, delivered in 4 – 8 weeks."
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is custom software development?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Custom software development is the process of designing, building, and deploying software applications specifically created for your business requirements. Unlike off-the-shelf solutions, custom software is tailored to match your exact workflows and business rules."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does custom software development take?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Simple automation tools and dashboards can be delivered in 4 to 6 weeks. Mid-complexity systems like CRM platforms typically take 8 to 12 weeks. Enterprise-grade ERP systems may take 3 to 6 months."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How much does custom software cost in Mumbai?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Custom software costs vary based on features, integrations, and complexity. Most custom software projects with us cost ₹40,000 – ₹60,000. Larger systems such as ERPs are quoted after a requirement call."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you integrate custom software with existing tools?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. We regularly build integrations with payment gateways (Razorpay, Stripe), communication tools (WhatsApp API, email), accounting software (Tally, QuickBooks), and CRM platforms."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you provide source code and ownership?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Upon full payment, you receive complete ownership of the source code, database, and all project deliverables. We also provide documentation and knowledge transfer to ensure your team can maintain the system."
-          }
-        }
-      ]
+      "mainEntity": FAQS.map(([q, a]) => ({
+        "@type": "Question",
+        "name": q,
+        "acceptedAnswer": { "@type": "Answer", "text": a }
+      }))
     }
   ]
 };
+
+const card = "bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl";
 
 const CustomSoftwareDevelopmentMumbai = () => {
     return (
         <>
             <SEO
                 title="Custom Software Development Company in Mumbai | CH Digital"
-                description="Custom software for Mumbai businesses: dashboards, booking systems and internal tools, typically ₹40,000 – ₹60,000. See our STMS, Zevika and Glamique case studies."
-                keywords="custom software development mumbai, software development company mumbai, custom software solutions, business software mumbai, bespoke software"
+                description="Software development company in Mumbai building custom software, ERPs and web apps, typically ₹40,000 – ₹60,000. See 9 delivered projects. Get a quote."
                 canonicalPath="/custom-software-development-mumbai"
                 schema={customSoftwareSchema}
                 breadcrumbs={[
@@ -83,201 +105,141 @@ const CustomSoftwareDevelopmentMumbai = () => {
             <div className="bg-[var(--bg-primary)] text-[var(--text-primary)] min-h-screen">
                 <Navbar />
 
-
             <div className="max-w-6xl mx-auto px-6 pt-40 pb-24">
 
-                <h1 className="text-5xl font-semibold mb-6 leading-tight">
+                <h1 className="text-4xl sm:text-5xl font-semibold mb-6 leading-tight">
                     Custom Software Development Company in Mumbai
                 </h1>
 
-                <p className="text-[var(--text-muted)] text-lg max-w-3xl mt-6">
-                    CH Digital Solutions provides custom software development services in
-                    Mumbai for startups and growing businesses. We build scalable digital
-                    systems, automation platforms and business software that improve
-                    efficiency and productivity.
+                <p className="text-[var(--text-secondary)] text-lg max-w-3xl mt-6">
+                    CH Digital Solutions is a software development company in Mumbai, based in Agripada. We build
+                    custom software, ERP systems and web applications for small businesses, institutes and growing
+                    brands. We have delivered 9 client projects, from retail ERPs to coaching institute systems, and
+                    most custom software projects with us cost ₹40,000 – ₹60,000.
+                </p>
+                <p className="text-sm text-[var(--text-muted)] mt-3">
+                    Updated <time dateTime={UPDATED}>22 December 2026</time>
                 </p>
 
+                {/* Quick facts */}
+                <dl className={`${card} mt-10 grid sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 divide-[var(--border-color)]`}>
+                    {FACTS.map(([k, v]) => (
+                        <div key={k} className="p-5">
+                            <dt className="text-[12px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">{k}</dt>
+                            <dd className="mt-1 font-medium">{v}</dd>
+                        </div>
+                    ))}
+                </dl>
+
                 {/* Services */}
-
                 <div className="mt-24">
-
-                    <h2 className="text-3xl font-semibold mb-6">
-                        Custom Software Development Services
-                    </h2>
-
-                    <div className="grid md:grid-cols-3 gap-6">
-
-                        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-                            <h3 className="font-semibold mb-2">ERP Systems</h3>
-                            <p className="text-[var(--text-muted)] text-sm">
-                                Custom ERP solutions to manage operations, inventory and workflows.
-                            </p>
-                        </div>
-
-                        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-                            <h3 className="font-semibold mb-2">Automation Systems</h3>
-                            <p className="text-[var(--text-muted)] text-sm">
-                                Software that automates repetitive business tasks and processes.
-                            </p>
-                        </div>
-
-                        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-                            <h3 className="font-semibold mb-2">Business Platforms</h3>
-                            <p className="text-[var(--text-muted)] text-sm">
-                                Scalable platforms designed for startups and digital products.
-                            </p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                {/* Use Cases */}
-                <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-6">
-                        Industries We Build Custom Software For
-                    </h2>
+                    <h2 className="text-3xl font-semibold mb-4">Software we build for Mumbai businesses</h2>
                     <p className="text-[var(--text-muted)] max-w-3xl mb-8">
-                        Custom software is not limited to one type of business. We have built solutions for companies across multiple industries in Mumbai and across India. Here are some of the industries we serve:
+                        Every type of software below is something we have already delivered, so you can see a working
+                        example before you commission yours.
                     </p>
-                    <div className="grid md:grid-cols-3 gap-6">
-                        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-                            <h3 className="font-semibold mb-2">Education & EdTech</h3>
-                            <p className="text-[var(--text-muted)] text-sm">
-                                Student management systems, online learning platforms, attendance tracking, fee management portals, and automated report generation tools for schools, coaching institutes, and universities.
-                            </p>
-                        </div>
-                        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-                            <h3 className="font-semibold mb-2">Retail & E-Commerce</h3>
-                            <p className="text-[var(--text-muted)] text-sm">
-                                Inventory management systems, POS integrations, order tracking dashboards, and multi-channel selling platforms. See our <a href="/ecommerce-website-development-mumbai" className="text-[var(--text-primary)] underline">ecommerce development services</a> for online stores.
-                            </p>
-                        </div>
-                        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-                            <h3 className="font-semibold mb-2">Healthcare & Clinics</h3>
-                            <p className="text-[var(--text-muted)] text-sm">
-                                Patient management systems, appointment scheduling, digital health records, billing automation, and telemedicine platforms for clinics and healthcare providers.
-                            </p>
-                        </div>
-                        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-                            <h3 className="font-semibold mb-2">Real Estate</h3>
-                            <p className="text-[var(--text-muted)] text-sm">
-                                Property listing platforms, CRM systems for brokers, lead management tools, automated follow-up systems, and commission tracking dashboards for real estate agencies.
-                            </p>
-                        </div>
-                        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-                            <h3 className="font-semibold mb-2">Manufacturing & Logistics</h3>
-                            <p className="text-[var(--text-muted)] text-sm">
-                                Production tracking systems, supply chain management tools, warehouse management software, and delivery route optimization platforms. Explore our <a href="/erp-software-development-mumbai" className="text-[var(--text-primary)] underline">ERP development services</a> for comprehensive solutions.
-                            </p>
-                        </div>
-                        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-                            <h3 className="font-semibold mb-2">Professional Services</h3>
-                            <p className="text-[var(--text-muted)] text-sm">
-                                Client portals, project management dashboards, time tracking tools, invoicing systems, and document management platforms for consultancies and agencies.
-                            </p>
-                        </div>
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {SERVICES.map(([name, text, proof, to]) => (
+                            <Link key={name} to={to} className={`${card} p-6 hover:border-[var(--border-hover)] transition-colors`}>
+                                <h3 className="font-semibold mb-2">{name}</h3>
+                                <p className="text-[var(--text-muted)] text-sm">{text}</p>
+                                <p className="mt-3 text-[12px] font-semibold text-[var(--text-secondary)]">Built for: {proof}</p>
+                            </Link>
+                        ))}
                     </div>
                 </div>
 
-                {/* Development Process - Expanded */}
+                {/* Industries: proven only */}
                 <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-6">
-                        Our Custom Software Development Process
-                    </h2>
-                    <p className="text-[var(--text-muted)] max-w-3xl mb-6">
-                        We follow a structured, agile development process that ensures transparency, quality, and on-time delivery. Every project goes through these phases:
+                    <h2 className="text-3xl font-semibold mb-4">Industries we have built software for</h2>
+                    <p className="text-[var(--text-muted)] max-w-3xl mb-8">
+                        We list only industries where we have a delivered project you can look at.
                     </p>
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {INDUSTRIES.map(([name, text, slug, client]) => (
+                            <div key={name} className={`${card} p-6`}>
+                                <h3 className="font-semibold mb-2">{name}</h3>
+                                <p className="text-[var(--text-muted)] text-sm">{text}</p>
+                                <Link to={`/project/${slug}`} className="mt-3 inline-block text-sm font-semibold underline underline-offset-4">
+                                    {client} case study
+                                </Link>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Process */}
+                <div className="mt-24">
+                    <h2 className="text-3xl font-semibold mb-8">How we work</h2>
                     <div className="grid md:grid-cols-2 gap-6">
-                        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-                            <h3 className="font-semibold mb-2">1. Discovery & Requirements</h3>
-                            <p className="text-[var(--text-muted)] text-sm">
-                                We begin by understanding your business workflows, pain points, and goals. This phase involves detailed discussions, process mapping, and documenting functional requirements to ensure we build exactly what your business needs.
-                            </p>
-                        </div>
-                        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-                            <h3 className="font-semibold mb-2">2. System Design & Architecture</h3>
-                            <p className="text-[var(--text-muted)] text-sm">
-                                Our engineers design the database schema, API structure, user interface layouts, and system architecture. We choose the right technology stack based on your project's scalability, security, and performance requirements.
-                            </p>
-                        </div>
-                        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-                            <h3 className="font-semibold mb-2">3. Development & Testing</h3>
-                            <p className="text-[var(--text-muted)] text-sm">
-                                We build the software in iterative sprints with regular demos so you can see progress and provide feedback. Each feature is thoroughly tested for functionality, security, and performance before moving forward.
-                            </p>
-                        </div>
-                        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-                            <h3 className="font-semibold mb-2">4. Deployment & Support</h3>
-                            <p className="text-[var(--text-muted)] text-sm">
-                                We deploy to production, provide training to your team, and offer a 30-day post-launch warranty. Long-term maintenance packages are available for ongoing updates, feature additions, and technical support.
-                            </p>
-                        </div>
+                        {STEPS.map(([name, text]) => (
+                            <div key={name} className={`${card} p-6`}>
+                                <h3 className="font-semibold mb-2">{name}</h3>
+                                <p className="text-[var(--text-muted)] text-sm">{text}</p>
+                            </div>
+                        ))}
                     </div>
                 </div>
 
-                {/* Technologies Section - Expanded */}
+                {/* Cost */}
                 <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-6">
-                        Technologies We Use
-                    </h2>
+                    <h2 className="text-3xl font-semibold mb-4">What software development costs in Mumbai</h2>
                     <p className="text-[var(--text-muted)] max-w-3xl mb-6">
-                        We select the right technology for each project based on its specific requirements. Our team is proficient in the most in-demand technologies used by leading software companies worldwide.
+                        These are our own prices as a software development company in Mumbai. Every project is quoted
+                        on its requirements; most land in these ranges.
                     </p>
-                    <div className="grid md:grid-cols-2 gap-6">
-                        <div>
-                            <h3 className="font-semibold mb-3">Application Development</h3>
-                            <ul className="text-[var(--text-muted)] space-y-2">
-                                <li>• <strong className="text-[var(--text-primary)]">React.js & Next.js</strong> - Modern frontend for dashboards and web apps</li>
-                                <li>• <strong className="text-[var(--text-primary)]">Node.js & Express</strong> - Scalable backend APIs and microservices</li>
-                                <li>• <strong className="text-[var(--text-primary)]">Python (Django/Flask)</strong> - Data processing and automation backends</li>
-                                <li>• <strong className="text-[var(--text-primary)]">React Native</strong> - Cross-platform <a href="/mobile-app-development-mumbai" className="underline">mobile applications</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h3 className="font-semibold mb-3">Data & Infrastructure</h3>
-                            <ul className="text-[var(--text-muted)] space-y-2">
-                                <li>• <strong className="text-[var(--text-primary)]">MongoDB & PostgreSQL</strong> - NoSQL and relational databases</li>
-                                <li>• <strong className="text-[var(--text-primary)]">Redis</strong> - In-memory caching for high-performance apps</li>
-                                <li>• <strong className="text-[var(--text-primary)]">AWS & Vercel</strong> - Cloud hosting with auto-scaling</li>
-                                <li>• <strong className="text-[var(--text-primary)]">REST & GraphQL APIs</strong> - Third-party integrations</li>
-                            </ul>
-                        </div>
+                    <div className={`${card} overflow-x-auto`}>
+                        <table className="w-full text-left text-sm sm:text-base">
+                            <thead>
+                                <tr className="border-b border-[var(--border-color)]">
+                                    <th className="p-4 font-semibold">Project</th>
+                                    <th className="p-4 font-semibold whitespace-nowrap">Price</th>
+                                    <th className="p-4 font-semibold whitespace-nowrap">Typical timeline</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {[
+                                    ["Custom software / web application", "₹40,000 – ₹60,000", "6 – 8 weeks"],
+                                    ["ERP system", "Quoted on requirements", "6 – 8 weeks"],
+                                    ["Mobile app", "Quoted on requirements", "Agreed in the quote"],
+                                    ["Business website", "₹10,000 – ₹15,000", "About 4 weeks"],
+                                    ["Custom e-commerce store", "From ₹30,000", "4 – 5 weeks"],
+                                ].map(([a, b, c]) => (
+                                    <tr key={a} className="border-b border-[var(--border-color)] last:border-0">
+                                        <td className="p-4">{a}</td>
+                                        <td className="p-4 whitespace-nowrap">{b}</td>
+                                        <td className="p-4 whitespace-nowrap">{c}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
                     </div>
-                </div>
-
-                {/* Why Choose */}
-                <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-6">
-                        Why Choose CH Digital Solutions
-                    </h2>
-                    <ul className="space-y-4 text-[var(--text-muted)] max-w-3xl">
-                        <li>• <strong className="text-[var(--text-primary)]">Built for Your Business:</strong> We don't sell pre-made templates or generic tools. Every line of code is written specifically for your workflows, ensuring maximum efficiency and zero unnecessary features.</li>
-                        <li>• <strong className="text-[var(--text-primary)]">Scalable Architecture:</strong> Our systems are designed to grow with your business. Whether you start with 5 users or 5,000, the software will perform reliably without needing a complete overhaul.</li>
-                        <li>• <strong className="text-[var(--text-primary)]">Transparent Process:</strong> You get regular updates, live demos, and full access to project tracking. We believe in building trust through complete transparency at every stage of development.</li>
-                        <li>• <strong className="text-[var(--text-primary)]">Startup-Friendly Pricing:</strong> We offer competitive pricing designed for startups and growing businesses. No hidden costs, no surprises - just honest, value-driven development.</li>
+                    <h3 className="font-semibold mt-8 mb-3">What changes the price</h3>
+                    <ul className="space-y-2 text-[var(--text-muted)] max-w-3xl">
+                        <li>• <strong className="text-[var(--text-primary)]">Number of modules:</strong> billing only, or billing plus stock, staff and reports.</li>
+                        <li>• <strong className="text-[var(--text-primary)]">User roles:</strong> owner, staff and customer logins each need their own screens and permissions.</li>
+                        <li>• <strong className="text-[var(--text-primary)]">Integrations:</strong> payments, WhatsApp or existing tools add setup and testing.</li>
+                        <li>• <strong className="text-[var(--text-primary)]">Existing data:</strong> moving years of Excel records takes cleaning and checking.</li>
                     </ul>
+                    <p className="text-[var(--text-muted)] mt-4">
+                        All our prices are on the <Link to="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">pricing guide</Link>. Maintenance is quoted separately.
+                    </p>
                 </div>
 
-                {/* Related Services */}
+                {/* How to choose */}
                 <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-6">
-                        Explore Our Other Services
-                    </h2>
-                    <div className="grid md:grid-cols-3 gap-6">
-                        <a href="/website-development-company-mumbai" className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 hover:border-[var(--border-hover)] transition-colors">
-                            <h3 className="font-semibold mb-2">Website Development</h3>
-                            <p className="text-[var(--text-muted)] text-sm">Professional websites for businesses, startups, and ecommerce brands in Mumbai.</p>
-                        </a>
-                        <a href="/whatsapp-automation" className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 hover:border-[var(--border-hover)] transition-colors">
-                            <h3 className="font-semibold mb-2">WhatsApp Automation</h3>
-                            <p className="text-[var(--text-muted)] text-sm">AI chatbots, bulk broadcasts, and team inbox for WhatsApp Business.</p>
-                        </a>
-                        <a href="/ai-calling-agent" className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 hover:border-[var(--border-hover)] transition-colors">
-                            <h3 className="font-semibold mb-2">AI Calling Agent</h3>
-                            <p className="text-[var(--text-muted)] text-sm">Intelligent voice bots for customer support, lead qualification, and appointment booking.</p>
-                        </a>
-                    </div>
+                    <h2 className="text-3xl font-semibold mb-4">How to choose a software development company in Mumbai</h2>
+                    <p className="text-[var(--text-muted)] max-w-3xl mb-8">
+                        Ask any company you are considering these six questions. Here are our answers.
+                    </p>
+                    <ol className="grid md:grid-cols-2 gap-6">
+                        {CHOOSE.map(([q, a], i) => (
+                            <li key={q} className={`${card} p-6`}>
+                                <h3 className="font-semibold mb-2">{i + 1}. {q}</h3>
+                                <p className="text-[var(--text-muted)] text-sm">{a}</p>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
 
                 <ServiceProof
@@ -286,74 +248,92 @@ const CustomSoftwareDevelopmentMumbai = () => {
                     intro="Real systems running for Mumbai businesses, with the time each one took to deliver."
                 />
 
-                {/* FAQ Section - Expanded */}
+                {/* Own products */}
                 <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-8">
-                        Frequently Asked Questions
-                    </h2>
-                    <div className="space-y-8">
-                        <div>
-                            <h3 className="font-semibold text-lg">What is custom software development?</h3>
-                            <p className="text-[var(--text-muted)] mt-2">
-                                Custom software development is the process of designing, building, and deploying software applications that are specifically created for your business requirements. Unlike off-the-shelf solutions like Zoho, Salesforce, or Tally, custom software is tailored to match your exact workflows, terminology, and business rules - eliminating the need to adapt your processes to fit a generic tool.
-                            </p>
-                        </div>
-                        <div>
-                            <h3 className="font-semibold text-lg">How long does custom software development take?</h3>
-                            <p className="text-[var(--text-muted)] mt-2">
-                                The timeline depends on the complexity and scope of the project. Simple automation tools and dashboards can be delivered in 4 to 6 weeks. Mid-complexity systems like CRM platforms or inventory management tools typically take 8 to 12 weeks. Enterprise-grade ERP systems and multi-module platforms may take 3 to 6 months. We provide a detailed timeline estimate after the discovery phase.
-                            </p>
-                        </div>
-                        <div>
-                            <h3 className="font-semibold text-lg">How much does custom software cost in Mumbai?</h3>
-                            <p className="text-[var(--text-muted)] mt-2">
-                                Custom software costs vary widely based on features, integrations, and complexity. Most custom software projects with us cost ₹40,000 – ₹60,000. Larger systems such as ERPs are quoted after a requirement call. At CH Digital Solutions, we provide transparent, milestone-based pricing so you always know what you are paying for. See our <a href="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">pricing guide</a> or contact us for an exact quote.
-                            </p>
-                        </div>
-                        <div>
-                            <h3 className="font-semibold text-lg">Can you integrate custom software with existing tools?</h3>
-                            <p className="text-[var(--text-muted)] mt-2">
-                                Yes. We regularly build integrations with third-party services including payment gateways (Razorpay, Stripe), communication tools (WhatsApp API, email services), accounting software (Tally, QuickBooks), CRM platforms, and cloud storage services. Our API-first approach ensures your custom software works seamlessly with your existing technology ecosystem.
-                            </p>
-                        </div>
-                        <div>
-                            <h3 className="font-semibold text-lg">Do you provide source code and ownership?</h3>
-                            <p className="text-[var(--text-muted)] mt-2">
-                                Absolutely. Upon full payment, you receive complete ownership of the source code, database, and all project deliverables. You are free to host, modify, and scale the software independently. We also provide documentation and knowledge transfer to ensure your team can maintain the system. Read our <a href="/terms" className="text-[var(--text-primary)] underline">terms and conditions</a> for complete details on intellectual property rights.
-                            </p>
-                        </div>
+                    <h2 className="text-3xl font-semibold mb-4">Software we build and run ourselves</h2>
+                    <p className="text-[var(--text-muted)] max-w-3xl mb-8">
+                        Besides client projects, we build and operate our own products. That means we maintain software
+                        long after launch, not just deliver it.
+                    </p>
+                    <div className="grid md:grid-cols-3 gap-6">
+                        {[
+                            ["ClassControl", "https://classcontrol.online/", "Management software for coaching institutes: students, batches, attendance and fees."],
+                            ["Outvia", "https://outvia.tech/", "WhatsApp for teams: shared inbox, chatbots, broadcasts, billing and APIs."],
+                            ["Nexamify", "https://nexamify.onrender.com/", "CBT-style practice tests for NEET, JEE and competitive exams."],
+                        ].map(([name, href, text]) => (
+                            <a key={name} href={href} target="_blank" rel="noopener" className={`${card} p-6 hover:border-[var(--border-hover)] transition-colors`}>
+                                <h3 className="font-semibold mb-2">{name}</h3>
+                                <p className="text-[var(--text-muted)] text-sm">{text}</p>
+                            </a>
+                        ))}
                     </div>
                 </div>
 
-                {/* Local SEO Section */}
+                {/* Technologies: real stack only */}
                 <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-6">
-                        Custom Software Development Services Across Mumbai
-                    </h2>
+                    <h2 className="text-3xl font-semibold mb-4">Technologies we use</h2>
                     <p className="text-[var(--text-muted)] max-w-3xl">
-                        We provide custom software development services across Mumbai including South Mumbai, Byculla, Dadar, Lower Parel, Andheri, Bandra, Borivali, Thane, and Navi Mumbai. Our team also works with clients across India through remote collaboration, delivering the same quality and professionalism regardless of location. Whether you need a simple automation tool or a comprehensive business platform, CH Digital Solutions is your trusted software development partner in Mumbai.
+                        Our delivered projects are built with <strong className="text-[var(--text-primary)]">React</strong> and{" "}
+                        <strong className="text-[var(--text-primary)]">Tailwind CSS</strong> on the front end,{" "}
+                        <strong className="text-[var(--text-primary)]">Node.js and Express</strong> REST APIs on the back end,{" "}
+                        <strong className="text-[var(--text-primary)]">MongoDB</strong> for data, Chart.js for dashboards and{" "}
+                        <strong className="text-[var(--text-primary)]">Razorpay</strong> for online payments. It is one well-tested
+                        stack, which keeps projects fast to build and easy to maintain.
                     </p>
+                </div>
+
+                {/* FAQ */}
+                <div className="mt-24">
+                    <h2 className="text-3xl font-semibold mb-8">Frequently asked questions</h2>
+                    <div className="space-y-8">
+                        {FAQS.map(([q, a]) => (
+                            <div key={q}>
+                                <h3 className="font-semibold text-lg">{q}</h3>
+                                <p className="text-[var(--text-muted)] mt-2">{a}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <p className="text-[var(--text-muted)] mt-8 text-sm">
+                        More: <Link to="/terms" className="underline">terms and conditions</Link> ·{" "}
+                        <Link to="/software-company-agripada-byculla" className="underline">visit our Agripada office</Link> ·{" "}
+                        <Link to="/about" className="underline">about us</Link>
+                    </p>
+                </div>
+
+                {/* Related services */}
+                <div className="mt-24">
+                    <h2 className="text-3xl font-semibold mb-6">Related services</h2>
+                    <div className="grid md:grid-cols-3 gap-6">
+                        {[
+                            ["ERP software development", "/erp-software-development-mumbai", "Inventory, billing, staff and reports in one system."],
+                            ["Website development", "/website-development-company-mumbai", "Business websites from ₹10,000, delivered in about 4 weeks."],
+                            ["WhatsApp automation", "/whatsapp-automation", "Auto-replies, chatbots and broadcasts set up for you."],
+                        ].map(([name, to, text]) => (
+                            <Link key={name} to={to} className={`${card} p-6 hover:border-[var(--border-hover)] transition-colors`}>
+                                <h3 className="font-semibold mb-2">{name}</h3>
+                                <p className="text-[var(--text-muted)] text-sm">{text}</p>
+                            </Link>
+                        ))}
+                    </div>
                 </div>
 
                 {/* CTA */}
                 <div className="mt-24 text-center">
-                    <h2 className="text-3xl font-semibold mb-4">
-                        Ready to Build Custom Software?
-                    </h2>
+                    <h2 className="text-3xl font-semibold mb-4">Get a fixed quote for your software</h2>
                     <p className="text-[var(--text-muted)] mb-6 max-w-xl mx-auto">
-                        Tell us about your business challenges and we will design a custom software solution that solves them. Get a free consultation and project estimate today.
+                        Tell us what slows your business down. We will reply with a scope, a fixed price and a delivery date.
                     </p>
                     <Link
                         to="/#contact"
-                        className="px-8 py-3.5 bg-[var(--cta-bg)] text-[var(--cta-text)] rounded-full font-semibold text-sm sm:text-base cursor-pointer hover:bg-[var(--cta-hover)] transition-all active:scale-[0.98] inline-flex items-center justify-center"
+                        className="px-8 py-3.5 bg-[var(--cta-bg)] text-[var(--cta-text)] rounded-full font-semibold text-sm sm:text-base hover:bg-[var(--cta-hover)] transition-all inline-flex items-center justify-center"
                     >
                         Get a Free Quote
                     </Link>
                 </div>
             </div>
             <Footer />
-        </div>
-      </>
+            </div>
+        </>
     );
 };
 
