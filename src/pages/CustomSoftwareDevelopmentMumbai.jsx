@@ -3,6 +3,7 @@ import Navbar from "../components/home/Navbar";
 import Footer from "../components/home/Footer";
 import SEO from "../components/SEO";
 import ServiceProof from "../components/ServiceProof";
+import GoogleReviews from "../components/GoogleReviews";
 
 // Pillar page for "software development company in mumbai" (brief:
 // seo/briefs/software-development-company-mumbai.md). Every claim here must be
@@ -247,6 +248,8 @@ const CustomSoftwareDevelopmentMumbai = () => {
                     heading="Custom software we have built"
                     intro="Real systems running for Mumbai businesses, with the time each one took to deliver."
                 />
+
+                <GoogleReviews ids={['saif', 'meet']} />
 
                 {/* Own products */}
                 <div className="mt-24">

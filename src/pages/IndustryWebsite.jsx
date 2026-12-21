@@ -4,6 +4,7 @@ import Footer from '../components/home/Footer'
 import SEO from '../components/SEO'
 import BackLink from '../components/BackLink'
 import ServiceProof from '../components/ServiceProof'
+import GoogleReviews from '../components/GoogleReviews'
 
 // Industry landing pages for website development. Each entry is one URL.
 // Facts come from the delivered case studies in src/data/projectData.js.
@@ -36,6 +37,7 @@ export const INDUSTRY_PAGES = {
       text: 'A website brings enquiries. To run the institute itself - admissions, batches, attendance, fee instalments and follow-ups - use ClassControl, our coaching institute management software.',
       href: 'https://classcontrol.online/',
       label: 'See ClassControl',
+      reviews: ['gaus'],
     },
     faqs: [
       ['How much does a website for a coaching class cost?', 'A standard coaching class website costs ₹10,000 – ₹15,000 with us. Larger sites with many courses, branches or extra features are quoted on requirements. Maintenance is charged separately.'],
@@ -144,6 +146,9 @@ export default function IndustryWebsite({ slug }) {
                 {page.bridge.label}
               </a>
             </div>
+          )}
+          {page.bridge?.reviews && (
+            <GoogleReviews ids={page.bridge.reviews} heading="What institutes say about ClassControl" className="mt-10" />
           )}
 
           <h2 className="text-3xl font-semibold mt-24 mb-8">Frequently asked questions</h2>

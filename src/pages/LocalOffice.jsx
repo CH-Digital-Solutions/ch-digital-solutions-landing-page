@@ -4,6 +4,7 @@ import Footer from '../components/home/Footer'
 import SEO from '../components/SEO'
 import BackLink from '../components/BackLink'
 import ServiceProof from '../components/ServiceProof'
+import GoogleReviews from '../components/GoogleReviews'
 
 // The one local page, for the area around the real office. Do not clone it
 // for areas where we have no office: that is what the retired doorway pages did.
@@ -108,6 +109,8 @@ export default function LocalOffice() {
             heading="Built for a nearby institute"
             intro="MindSeeds Tutorials runs branches in Byculla and Nagpada. We built their multi-branch system for attendance, fees, staff and admissions."
           />
+
+          <GoogleReviews ids={['saif', 'meet']} />
 
           <h2 className="text-3xl font-semibold mt-24 mb-8">Frequently asked questions</h2>
           <div className="space-y-6">
