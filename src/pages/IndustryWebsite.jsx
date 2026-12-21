@@ -26,6 +26,11 @@ export const INDUSTRY_PAGES = {
     proof: ['muntazar-classes'],
     proofHeading: 'Coaching website we built',
     proofIntro: 'Muntazar Classes in Govandi: 18+ years and 3,000+ alumni, now with a website that shows their toppers, faculty and Hindi and Urdu medium batches.',
+    extraProof: {
+      slugs: ['mindseeds-tutorials', 'dreamers-classes'],
+      heading: 'Systems we built for coaching institutes',
+      intro: 'We also build custom software for coaching institutes: attendance, fee instalments, staff and admissions.',
+    },
     bridge: {
       heading: 'Also need to manage students, fees and attendance?',
       text: 'A website brings enquiries. To run the institute itself - admissions, batches, attendance, fee instalments and follow-ups - use ClassControl, our coaching institute management software.',
@@ -121,6 +126,15 @@ export default function IndustryWebsite({ slug }) {
           </div>
 
           <ServiceProof slugs={page.proof} heading={page.proofHeading} intro={page.proofIntro} />
+
+          {page.extraProof && (
+            <ServiceProof
+              id="extra-proof"
+              slugs={page.extraProof.slugs}
+              heading={page.extraProof.heading}
+              intro={page.extraProof.intro}
+            />
+          )}
 
           {page.bridge && (
             <div className={`${card} mt-16 p-6 text-center`}>

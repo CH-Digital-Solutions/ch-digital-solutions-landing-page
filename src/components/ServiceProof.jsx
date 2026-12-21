@@ -3,13 +3,13 @@ import { projects } from '../data/projectData'
 
 // Real delivered projects shown as proof on a service page.
 // Pass project slugs in the order they should appear.
-export default function ServiceProof({ slugs, heading = 'Projects we have delivered', intro }) {
+export default function ServiceProof({ slugs, heading = 'Projects we have delivered', intro, id = 'service-proof' }) {
   const items = slugs.map((s) => projects.find((p) => p.slug === s)).filter(Boolean)
   if (!items.length) return null
 
   return (
-    <section className="mt-24" aria-labelledby="service-proof-heading">
-      <h2 id="service-proof-heading" className="text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">{heading}</h2>
+    <section className="mt-24" aria-labelledby={`${id}-heading`}>
+      <h2 id={`${id}-heading`} className="text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">{heading}</h2>
       {intro && <p className="mt-3 max-w-2xl text-[var(--text-muted)]">{intro}</p>}
 
       <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
