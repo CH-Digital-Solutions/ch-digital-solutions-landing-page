@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/home/Navbar";
 import Footer from "../components/home/Footer";
 import SEO from "../components/SEO";
+import ServiceProof from "../components/ServiceProof";
 
 const customSoftwareSchema = {
   "@context": "https://schema.org",
@@ -69,8 +70,8 @@ const CustomSoftwareDevelopmentMumbai = () => {
     return (
         <>
             <SEO
-                title="Custom Software Development Company in Mumbai | Bespoke Systems"
-                description="Get tailor-made software solutions for your business. We build secure, scalable, and high-performance custom business systems, APIs, and databases in Mumbai."
+                title="Custom Software Development Company in Mumbai | CH Digital"
+                description="Custom software for Mumbai businesses: dashboards, booking systems and internal tools, typically ₹40,000 – ₹60,000. See our STMS, Zevika and Glamique case studies."
                 keywords="custom software development mumbai, software development company mumbai, custom software solutions, business software mumbai, bespoke software"
                 canonicalPath="/custom-software-development-mumbai"
                 schema={customSoftwareSchema}
@@ -278,6 +279,12 @@ const CustomSoftwareDevelopmentMumbai = () => {
                         </a>
                     </div>
                 </div>
+
+                <ServiceProof
+                    slugs={['stms', 'zevika', 'glamique-by-st']}
+                    heading="Custom software we have built"
+                    intro="Real systems running for Mumbai businesses, with the time each one took to deliver."
+                />
 
                 {/* FAQ Section - Expanded */}
                 <div className="mt-24">

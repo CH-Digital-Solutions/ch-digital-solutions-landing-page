@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/home/Navbar";
 import Footer from "../components/home/Footer";
 import SEO from "../components/SEO";
+import ServiceProof from "../components/ServiceProof";
 
 const erpSchema = {
   "@context": "https://schema.org",
@@ -53,8 +54,8 @@ const ERPSoftwareDevelopmentMumbai = () => {
   return (
     <>
       <SEO
-        title="ERP Software Development Company in Mumbai | Custom ERP Systems"
-        description="Streamline your business operations with our custom ERP software development services in Mumbai. Manage inventory, HR, sales, and accounts in one suite."
+        title="ERP Software Development Company in Mumbai | CH Digital"
+        description="Custom ERP for Mumbai SMEs: inventory, billing, staff and fees in one system, delivered in 6 – 8 weeks for our clients. See the Zevika and STMS case studies."
         keywords="erp software development mumbai, custom erp solutions, erp company mumbai, business management software, enterprise resource planning"
         canonicalPath="/erp-software-development-mumbai"
         schema={erpSchema}
@@ -221,6 +222,12 @@ const ERPSoftwareDevelopmentMumbai = () => {
             Learn more about ERP systems in our detailed guide: <a href="/erp-software-for-small-business" className="text-[var(--text-primary)] underline">ERP Software for Small Business</a>.
           </p>
         </div>
+
+        <ServiceProof
+          slugs={['zevika', 'stms', 'dreamers-classes']}
+          heading="ERP systems we have delivered"
+          intro="Inventory, trading and institute management systems built for real businesses in 6 weeks each."
+        />
 
         {/* FAQ - Expanded */}
         <div className="mt-24">

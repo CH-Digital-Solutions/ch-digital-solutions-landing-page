@@ -3,6 +3,7 @@ import Navbar from "../components/home/Navbar";
 import Footer from "../components/home/Footer";
 import GlassCard from "../components/ui/GlassCard";
 import SEO from "../components/SEO";
+import ServiceProof from "../components/ServiceProof";
 
 const websiteDevSchema = {
   "@context": "https://schema.org",
@@ -70,8 +71,8 @@ const WebsiteDevelopmentMumbai = () => {
   return (
     <>
       <SEO
-        title="Website Development Company in Mumbai | Web Design Services"
-        description="Professional website development company in Mumbai. We design responsive, high-performance, and SEO-friendly custom websites using React, Node.js, and Python."
+        title="Website Development Company in Mumbai | CH Digital"
+        description="Business websites in Mumbai from ₹10,000, delivered in about 4 weeks. See our school, coaching institute and e-commerce case studies, then get a quote on WhatsApp."
         keywords="website development company mumbai, web development services mumbai, custom website development mumbai, web design mumbai, React developer mumbai"
         canonicalPath="/website-development-company-mumbai"
         schema={websiteDevSchema}
@@ -289,6 +290,12 @@ const WebsiteDevelopmentMumbai = () => {
             Want to understand pricing? Read our detailed guide on <a href="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">website development cost in Mumbai</a>.
           </p>
         </div>
+
+        <ServiceProof
+          slugs={['chhota-school', 'muntazar-classes', 'bloomtale']}
+          heading="Websites we have built"
+          intro="Each of these was delivered in about 4 weeks."
+        />
 
         {/* Expanded FAQ */}
         <div className="mt-24">
