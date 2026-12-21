@@ -40,6 +40,8 @@ export const siteRoutes = [
   { path: '/erp-software-development-mumbai', priority: 0.9, changefreq: 'monthly' },
   { path: '/whatsapp-automation', priority: 0.9, changefreq: 'monthly' },
   { path: '/ai-calling-agent', priority: 0.9, changefreq: 'monthly' },
+  { path: '/website-for-coaching-classes', priority: 0.8, changefreq: 'monthly' },
+  { path: '/school-website-development', priority: 0.8, changefreq: 'monthly' },
   
   // Legacy JSX Blog Posts
   { path: '/website-development-cost-mumbai', priority: 0.8, changefreq: 'monthly' },

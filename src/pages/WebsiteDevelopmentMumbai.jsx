@@ -296,6 +296,9 @@ const WebsiteDevelopmentMumbai = () => {
           heading="Websites we have built"
           intro="Each of these was delivered in about 4 weeks."
         />
+        <p className="mt-6 text-[var(--text-muted)]">
+          Websites by industry: <Link to="/website-for-coaching-classes" className="text-[var(--text-primary)] underline">coaching classes and tuition centres</Link> · <Link to="/school-website-development" className="text-[var(--text-primary)] underline">schools and preschools</Link>.
+        </p>
 
         {/* Expanded FAQ */}
         <div className="mt-24">

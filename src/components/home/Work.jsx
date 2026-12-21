@@ -25,7 +25,7 @@ const projects = [
   {
     id: 'mindseeds',
     name: 'MindSeeds Tutorials',
-    category: 'Coaching ERP',
+    category: 'Custom Institute System',
     summary: 'A multi-branch ERP for a coaching institute - attendance, fees, staff and enquiries.',
     url: '/project/mindseeds-tutorials',
     mockupImage: '/Coverpage/Mindseeds Mockup.webp',

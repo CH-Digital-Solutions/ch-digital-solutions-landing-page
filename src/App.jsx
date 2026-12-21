@@ -7,6 +7,7 @@ import MobileActionBar from './components/MobileActionBar'
 // Lazy-loaded routes - each page loads only when visited
 const Projects = lazy(() => import('./pages/Projects'))
 const About = lazy(() => import('./pages/About'))
+const IndustryWebsite = lazy(() => import('./pages/IndustryWebsite'))
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
 const WebsiteDevelopmentMumbai = lazy(() => import('./pages/WebsiteDevelopmentMumbai'))
 const CustomSoftwareDevelopmentMumbai = lazy(() => import('./pages/CustomSoftwareDevelopmentMumbai'))
@@ -102,6 +103,8 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/about" element={<About />} />
+          <Route path="/website-for-coaching-classes" element={<IndustryWebsite slug="website-for-coaching-classes" />} />
+          <Route path="/school-website-development" element={<IndustryWebsite slug="school-website-development" />} />
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/project/:slug" element={<ProjectDetail />} />
           <Route path="/blog/:slug" element={<DynamicBlog />} />
