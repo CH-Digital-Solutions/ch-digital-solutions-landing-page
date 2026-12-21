@@ -337,7 +337,7 @@ export default function AICallingService() {
                                     <span className="text-[11px] font-semibold tracking-wide uppercase" style={{ color: '#4F46E5' }}>AI Calling Agent</span>
                                 </div>
                                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text-primary)] leading-[1.15]">
-                                    AI-Powered Calling<br />Agent That Never<br />Sleeps
+                                    AI-Powered Calling{' '}<br />Agent That Never{' '}<br />Sleeps
                                 </h1>
                                 <p className="text-[var(--text-secondary)] text-sm sm:text-base font-light leading-relaxed mt-5 max-w-lg">
                                     An intelligent voice agent that answers every call, understands customer intent, books appointments, and follows up - all without human intervention.

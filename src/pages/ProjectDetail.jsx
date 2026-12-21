@@ -53,7 +53,7 @@ function ProjectDetail() {
     return (
         <div className="bg-[var(--bg-primary)] min-h-screen">
             <SEO
-                title={`${project.name} Case Study | CH Digital Solutions`}
+                title={`${project.name} Case Study: ${project.category} | CH Digital`}
                 description={project.shortDesc}
                 keywords={`${project.name}, ${project.category}, portfolio project, custom system development, CH Digital Solutions`}
                 canonicalPath={`/project/${project.slug}`}

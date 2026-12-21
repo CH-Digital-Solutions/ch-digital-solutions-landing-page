@@ -43,7 +43,7 @@ function Hero() {
             variants={fadeUp}
             className="mx-auto max-w-md text-[2rem] leading-[1.15] tracking-[-0.025em] text-balance text-[var(--text-primary)] sm:max-w-xl sm:text-5xl md:text-[54px] md:leading-[1.08] lg:mx-0"
           >
-            Software that <span className="text-[var(--brand)]">simplifies</span> your business.
+            Custom software and websites that <span className="text-[var(--brand)]">simplify</span> your business.
           </motion.h1>
 
           <motion.p

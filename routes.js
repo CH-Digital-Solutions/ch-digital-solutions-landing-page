@@ -47,7 +47,6 @@ export const siteRoutes = [
   // Legacy JSX Blog Posts
   { path: '/website-development-cost-mumbai', priority: 0.8, changefreq: 'monthly' },
   { path: '/how-to-build-ecommerce-website', priority: 0.8, changefreq: 'monthly' },
-  { path: '/erp-software-for-small-business', priority: 0.8, changefreq: 'monthly' },
   { path: '/cost-of-custom-software-development-india', priority: 0.8, changefreq: 'monthly' },
   { path: '/react-vs-wordpress-for-startups', priority: 0.8, changefreq: 'monthly' },
 

@@ -48,4 +48,4 @@ If you feel like your operations are being held together by duct tape and Excel 
 
 At **CH Digital Solutions**, we build lightning-fast, custom ERP solutions tailored to Indian businesses. We map out your exact workflows and build software that automates the busywork so you can focus on growth.
 
-[Schedule a free discovery call](/#contact) to see how an ERP can transform your business.
+See how we build them on our [ERP software development](/erp-software-development-mumbai) page, including the Zevika and STMS systems we delivered in 6 weeks each, or [schedule a free discovery call](/#contact).

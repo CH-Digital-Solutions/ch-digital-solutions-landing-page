@@ -219,7 +219,7 @@ const ERPSoftwareDevelopmentMumbai = () => {
             </a>
           </div>
           <p className="text-[var(--text-muted)] mt-6 text-sm">
-            Learn more about ERP systems in our detailed guide: <a href="/erp-software-for-small-business" className="text-[var(--text-primary)] underline">ERP Software for Small Business</a>.
+            Learn more about ERP systems in our detailed guide: <a href="/blog/why-startups-need-custom-erp-software" className="text-[var(--text-primary)] underline">Custom ERP vs Tally for growing businesses</a>.
           </p>
         </div>
 

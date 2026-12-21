@@ -1,6 +1,6 @@
 import './App.css'
 import { useEffect, lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import MobileActionBar from './components/MobileActionBar'
 
@@ -19,7 +19,6 @@ const WhatsAppService = lazy(() => import('./pages/WhatsAppService'))
 const AICallingService = lazy(() => import('./pages/AICallingService'))
 const WebsiteDevelopmentCostMumbai = lazy(() => import('./pages/blog/WebsiteDevelopmentCostMumbai'))
 const HowToBuildEcommerceWebsite = lazy(() => import('./pages/blog/HowToBuildEcommerceWebsite'))
-const ERPSoftwareForSmallBusiness = lazy(() => import('./pages/blog/ERPSoftwareForSmallBusiness'))
 const Terms = lazy(() => import('./pages/Terms'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const ComingSoon = lazy(() => import('./pages/ComingSoon'))
@@ -133,7 +132,7 @@ function App() {
           />
           <Route path="/how-to-build-ecommerce-website" element={<HowToBuildEcommerceWebsite />} />
 
-          <Route path="/erp-software-for-small-business" element={<ERPSoftwareForSmallBusiness />} />
+          <Route path="/erp-software-for-small-business" element={<Navigate to="/blog/why-startups-need-custom-erp-software" replace />} />
           <Route path="/cost-of-custom-software-development-india" element={<CostOfCustomSoftwareDevelopmentIndia />} />
           <Route path="/react-vs-wordpress-for-startups" element={<ReactVsWordpressForStartups />} />
           <Route path="/terms" element={<Terms />} />

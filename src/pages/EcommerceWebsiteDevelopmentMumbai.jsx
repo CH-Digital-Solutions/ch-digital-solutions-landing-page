@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/home/Navbar";
 import Footer from "../components/home/Footer";
 import SEO from "../components/SEO";
+import ServiceProof from "../components/ServiceProof";
 
 const ecommerceSchema = {
   "@context": "https://schema.org",
@@ -45,8 +46,8 @@ const EcommerceWebsiteDevelopmentMumbai = () => {
   return (
     <>
       <SEO
-        title="Ecommerce Website Development Company in Mumbai | Online Stores"
-        description="Boost your online sales with custom ecommerce website development services in Mumbai. Secure payment gateways, high-speed performance, and responsive UI."
+        title="Ecommerce Website Development Company in Mumbai | CH Digital"
+        description="Ecommerce websites for Mumbai brands: start from ₹3,000/month or a custom store from ₹30,000. See our BloomTale and Zevika stores, delivered in 4 – 5 weeks."
         keywords="ecommerce website development mumbai, online store development, Shopify developer mumbai, custom ecommerce mumbai, ecommerce solutions"
         canonicalPath="/ecommerce-website-development-mumbai"
         schema={ecommerceSchema}
@@ -62,7 +63,7 @@ const EcommerceWebsiteDevelopmentMumbai = () => {
       <div className="max-w-6xl mx-auto px-6 pt-40 pb-24">
 
         <h1 className="text-5xl font-semibold mb-6">
-          Ecommerce Website Development Mumbai
+          Ecommerce Website Development in Mumbai
         </h1>
 
         <p className="text-[var(--text-muted)] text-lg max-w-3xl">
@@ -142,6 +143,12 @@ const EcommerceWebsiteDevelopmentMumbai = () => {
             Read our step-by-step guide on <a href="/how-to-build-ecommerce-website" className="text-[var(--text-primary)] underline">how to build an ecommerce website</a> for more details.
           </p>
         </div>
+
+        <ServiceProof
+          slugs={['bloomtale', 'zevika-ecommerce']}
+          heading="Online stores we have built"
+          intro="Real e-commerce stores for Mumbai brands, with the time each took to deliver."
+        />
 
         {/* FAQ - Expanded */}
         <div className="mt-24">

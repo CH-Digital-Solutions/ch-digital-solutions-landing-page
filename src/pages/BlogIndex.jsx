@@ -28,14 +28,6 @@ const legacyBlogs = [
     category: 'Guide'
   },
   {
-    slug: '/erp-software-for-small-business',
-    title: 'ERP Software for Small Business: Everything You Need to Know',
-    description: 'Explore how ERP systems help small businesses automate operations, reduce costs, and scale efficiently.',
-    author: 'CH Digital Solutions',
-    date: '2025-02-01',
-    category: 'ERP'
-  },
-  {
     slug: '/cost-of-custom-software-development-india',
     title: 'Cost of Custom Software Development in India',
     description: 'A detailed breakdown of custom software development costs in India, including factors that affect pricing.',
