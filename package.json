@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "build:spa": "vite build",
-    "prerender": "puppeteer browsers install chrome && node prerender.js"
+    "prerender": "puppeteer browsers install chrome && node prerender.js",
+    "indexnow": "node indexnow.js"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

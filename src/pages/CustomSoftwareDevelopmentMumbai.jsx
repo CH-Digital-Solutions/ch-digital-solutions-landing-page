@@ -9,7 +9,6 @@ import GoogleReviews from "../components/GoogleReviews";
 // seo/briefs/software-development-company-mumbai.md). Every claim here must be
 // backed by a delivered project, the Terms page or an owner-confirmed fact.
 
-const UPDATED = "2026-12-22";
 
 const FACTS = [
   ["Office", "Agripada, Mumbai (near Byculla and Mumbai Central)"],
@@ -66,9 +65,21 @@ const FAQS = [
   ["Should I build custom software or buy a ready-made tool?", "Buy ready-made if a tool already fits how you work. Build custom when your process is specific, when you are paying for many tools that don't talk to each other, or when spreadsheets have become the bottleneck."],
 ];
 
+// Change both when the page content is updated.
+const UPDATED = "2026-12-21";
+const UPDATED_LABEL = "21 December 2026";
+
 const customSoftwareSchema = {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://chdigitalsolutions.in/custom-software-development-mumbai#webpage",
+      "url": "https://chdigitalsolutions.in/custom-software-development-mumbai",
+      "name": "Custom Software Development Company in Mumbai",
+      "dateModified": UPDATED,
+      "publisher": { "@id": "https://chdigitalsolutions.in/#organization" }
+    },
     {
       "@type": "Service",
       "name": "Custom Software Development in Mumbai",
@@ -108,18 +119,18 @@ const CustomSoftwareDevelopmentMumbai = () => {
 
             <div className="max-w-6xl mx-auto px-6 pt-40 pb-24">
 
-                <h1 className="text-4xl sm:text-5xl font-semibold mb-6 leading-tight">
+                <h1 className="text-4xl sm:text-5xl font-semibold mb-3 leading-tight">
                     Custom Software Development Company in Mumbai
                 </h1>
+                <p className="text-sm text-[var(--text-muted)]">
+                    CH Digital Solutions, Agripada, Mumbai · Updated <time dateTime={UPDATED}>{UPDATED_LABEL}</time>
+                </p>
 
                 <p className="text-[var(--text-secondary)] text-lg max-w-3xl mt-6">
                     CH Digital Solutions is a software development company in Mumbai, based in Agripada. We build
                     custom software, ERP systems and web applications for small businesses, institutes and growing
                     brands. We have delivered 9 client projects, from retail ERPs to coaching institute systems, and
                     most custom software projects with us cost ₹40,000 – ₹60,000.
-                </p>
-                <p className="text-sm text-[var(--text-muted)] mt-3">
-                    Updated <time dateTime={UPDATED}>22 December 2026</time>
                 </p>
 
                 {/* Quick facts */}

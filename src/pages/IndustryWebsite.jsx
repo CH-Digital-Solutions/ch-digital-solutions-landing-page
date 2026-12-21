@@ -210,6 +210,11 @@ const INDUSTRY_PAGES = {
 
 const card = 'bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl'
 
+// Last content update for all industry pages. Change both when a page changes,
+// or set `updated` / `updatedLabel` on a single page entry.
+const UPDATED = '2026-12-21'
+const UPDATED_LABEL = '21 December 2026'
+
 const DEFAULT_PARENT = { name: 'Website Development', path: '/website-development-company-mumbai' }
 const DEFAULT_CTA = {
   heading: 'Get a quote for your website',
@@ -221,9 +226,19 @@ export default function IndustryWebsite({ slug }) {
   const path = `/${slug}`
   const parent = page.parent || DEFAULT_PARENT
   const cta = page.cta || DEFAULT_CTA
+  const updated = page.updated || UPDATED
+  const updatedLabel = page.updatedLabel || UPDATED_LABEL
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `https://chdigitalsolutions.in${path}#webpage`,
+        url: `https://chdigitalsolutions.in${path}`,
+        name: page.h1,
+        dateModified: updated,
+        publisher: { '@id': 'https://chdigitalsolutions.in/#organization' },
+      },
       {
         '@type': 'Service',
         name: page.h1,
@@ -262,7 +277,10 @@ export default function IndustryWebsite({ slug }) {
         <div className="max-w-6xl mx-auto px-6 pt-40 pb-24">
           <BackLink />
 
-          <h1 className="text-4xl sm:text-5xl font-semibold mb-6">{page.h1}</h1>
+          <h1 className="text-4xl sm:text-5xl font-semibold mb-3">{page.h1}</h1>
+          <p className="mb-6 text-sm text-[var(--text-muted)]">
+            CH Digital Solutions, Agripada, Mumbai · Updated <time dateTime={updated}>{updatedLabel}</time>
+          </p>
 
           <div className={`${card} p-6 mb-12`}>
             <p className="text-lg text-[var(--text-secondary)]">{page.answer}</p>
