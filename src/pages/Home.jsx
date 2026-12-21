@@ -10,6 +10,7 @@ import Contact from '../components/home/Contact'
 import Footer from '../components/home/Footer'
 import SEO from '../components/SEO'
 import GoogleReviews from '../components/GoogleReviews'
+import QuickAnswers from '../components/home/QuickAnswers'
 
 function Home() {
   return (
@@ -27,6 +28,7 @@ function Home() {
         <div id='work' className='scroll-mt-16'><Work /></div>
         <div id='products' className='scroll-mt-16'><Products /></div>
         <div id='services' className='scroll-mt-16'><Services /></div>
+        <div id='faq' className='scroll-mt-16'><QuickAnswers /></div>
         <div className='mx-auto w-full max-w-[1192px] px-5 py-16 md:py-20'>
           <GoogleReviews ids={['saif', 'meet', 'nikunj']} className='' />
         </div>
