@@ -30,7 +30,7 @@ const PRODUCTS = [
     description: 'Automate replies, send broadcasts and manage customer conversations on WhatsApp.',
     image: '/home/outvia.webp',
     logo: '/products/Outvia Logo square.svg',
-    href: 'https://outvia.tech/',
+    href: 'https://outvia.in/',
   },
   {
     id: 'qp-generator',
