@@ -3,6 +3,19 @@ import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, ExternalLink, Quote, Clock, Users, Building2, X, ChevronDown, Phone, Mail } from 'lucide-react'
 import { projects } from '../data/projectData'
 import Navbar from '../components/home/Navbar'
+
+// One related-service link per case study: the page this project is proof for.
+const RELATED_SERVICE = {
+    'zevika': ['/inventory-billing-software-development', 'Inventory & billing software'],
+    'stms': ['/job-work-management-software', 'Job work & stock tracking software'],
+    'glamique-by-st': ['/salon-booking-website-development', 'Salon & beauty booking websites'],
+    'muntazar-classes': ['/website-for-coaching-classes', 'Websites for coaching classes'],
+    'chhota-school': ['/school-website-development', 'School & preschool websites'],
+    'mindseeds-tutorials': ['/erp-software-development-mumbai', 'ERP software development'],
+    'dreamers-classes': ['/erp-software-development-mumbai', 'ERP software development'],
+    'bloomtale': ['/ecommerce-website-development-mumbai', 'E-commerce website development'],
+    'zevika-ecommerce': ['/ecommerce-website-development-mumbai', 'E-commerce website development'],
+}
 import SEO from '../components/SEO'
 
 
@@ -265,6 +278,14 @@ function ProjectDetail() {
                         <p className="text-[var(--text-muted)] text-[13px] sm:text-sm md:text-[15px] inter font-light leading-6 sm:leading-7 md:leading-8 text-justify">
                             {project.solution}
                         </p>
+                        {RELATED_SERVICE[project.slug] && (
+                            <p className="mt-4 text-[13px] sm:text-sm inter text-[var(--text-muted)]">
+                                Related service:{' '}
+                                <Link to={RELATED_SERVICE[project.slug][0]} className="font-medium text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--brand)]">
+                                    {RELATED_SERVICE[project.slug][1]} →
+                                </Link>
+                            </p>
+                        )}
                     </div>
                 </div>
             </div>

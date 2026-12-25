@@ -12,6 +12,15 @@ const servicesData = [
   { title: 'Maintenance & Support', description: 'Updates, security and help after launch.', href: '/#contact' },
 ]
 
+// Small text links to the industry pages; kept to one line so the section stays clean.
+const INDUSTRY_LINKS = [
+  ['/website-for-coaching-classes', 'Coaching classes'],
+  ['/school-website-development', 'Schools'],
+  ['/inventory-billing-software-development', 'Retail & billing'],
+  ['/job-work-management-software', 'Job work'],
+  ['/salon-booking-website-development', 'Salons'],
+]
+
 export default function Services() {
   return (
     <section className="py-16 md:py-24 bg-[var(--bg-secondary)]" aria-label="Our services">
@@ -25,6 +34,15 @@ export default function Services() {
           </h2>
           <p className="mt-4 max-w-sm text-base md:text-lg leading-relaxed text-[var(--text-secondary)]">
             From a single website to a complete business system.
+          </p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
+            By industry:{' '}
+            {INDUSTRY_LINKS.map(([to, label], i) => (
+              <span key={to}>
+                {i > 0 && ' · '}
+                <Link to={to} className="whitespace-nowrap text-[var(--text-secondary)] underline underline-offset-4 hover:text-[var(--brand)]">{label}</Link>
+              </span>
+            ))}
           </p>
           <a
             href="/#contact"
