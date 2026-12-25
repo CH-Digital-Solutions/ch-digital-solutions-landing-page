@@ -566,3 +566,69 @@ img, svg, video, canvas {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Blog article body. Used by every blog post (markdown and JSX).
+   We style plain HTML here instead of relying on the Tailwind
+   typography plugin, which is not installed.
+   ------------------------------------------------------------------ */
+.article {
+  color: var(--text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.article > * + * { margin-top: 1.25em; }
+.article h2 {
+  margin-top: 2.4em;
+  font-size: 1.625rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+.article h3 {
+  margin-top: 1.8em;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.article h2 + *, .article h3 + * { margin-top: 0.6em; }
+.article strong { color: var(--text-primary); font-weight: 600; }
+.article a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border-hover);
+}
+.article a:hover { color: var(--brand); text-decoration-color: currentColor; }
+.article ul, .article ol { padding-left: 1.4em; }
+.article ul { list-style: disc; }
+.article ol { list-style: decimal; }
+.article li + li { margin-top: 0.5em; }
+.article li::marker { color: var(--text-muted); }
+.article blockquote {
+  border-left: 3px solid var(--brand);
+  background: var(--bg-card);
+  border-radius: 0 12px 12px 0;
+  padding: 0.9em 1.2em;
+  color: var(--text-primary);
+}
+.article hr { border: 0; border-top: 1px solid var(--border-color); margin: 2.5em 0; }
+.article .table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-card);
+}
+.article table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.55; }
+.article th, .article td { padding: 0.8em 1em; text-align: left; vertical-align: top; }
+.article th { color: var(--text-primary); font-weight: 600; border-bottom: 1px solid var(--border-color); }
+.article tr + tr td { border-top: 1px solid var(--border-color); }
+.article .note {
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 1em 1.2em;
+  color: var(--text-primary);
+}

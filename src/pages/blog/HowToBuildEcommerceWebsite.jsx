@@ -1,150 +1,105 @@
-import { Link } from "react-router-dom";
-import Navbar from "../../components/home/Navbar";
-import Footer from "../../components/home/Footer";
-import SEO from "../../components/SEO";
-import BackLink from '../../components/BackLink'
+import { Link } from 'react-router-dom'
+import ArticleShell from '../../components/blog/ArticleShell'
 
-const blogSchema = {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "How to Build an Ecommerce Website (Step by Step Guide)",
-  "description": "Learn how to build an ecommerce website from scratch. Complete step-by-step guide for building an online store.",
-  "image": "https://chdigitalsolutions.in/ch_logo_d.png",
-  "author": {
-    "@type": "Organization",
-    "name": "CH Digital Solutions"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "CH Digital Solutions",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://chdigitalsolutions.in/ch_logo_d.png"
-    }
-  },
-  "datePublished": "2025-01-15T08:00:00+05:30",
-  "dateModified": "2025-01-15T08:00:00+05:30",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://chdigitalsolutions.in/how-to-build-ecommerce-website"
-  }
-};
+export default function HowToBuildEcommerceWebsite() {
+  return (
+    <ArticleShell
+      path="/how-to-build-ecommerce-website"
+      seoTitle="How to Build an E-commerce Website: Step-by-Step Guide"
+      description="A practical, step-by-step guide to building an online store in India: choosing the right setup, products, payments, delivery, the policy pages Razorpay asks for, and launch."
+      title="How to Build an E-commerce Website, Step by Step"
+      category="Guide"
+      published="2025-01-15"
+      updated="2026-12-25"
+      updatedLabel="25 December 2026"
+      readMinutes={6}
+      related={[
+        ['How much an e-commerce website costs in Mumbai', '/blog/cost-of-ecommerce-app-development-mumbai'],
+        ['E-commerce website development in Mumbai', '/ecommerce-website-development-mumbai'],
+        ['WhatsApp automation for small businesses', '/blog/whatsapp-automation-for-small-business-india'],
+      ]}
+    >
+      <p>
+        Building an online store is less about code and more about getting a few decisions right: what you sell, how
+        people pay, how orders reach them and what happens when something goes wrong. These are the steps we follow
+        with every store we build, in the order they matter.
+      </p>
 
-const HowToBuildEcommerceWebsite = () => {
-    return (
-        <>
-            <SEO
-                title="How to Build an Ecommerce Website | Step-by-Step Guide"
-                description="Learn how to build an ecommerce website from scratch. Discover platforms, designs, payment gateway integrations, and launch optimization."
-                keywords="build ecommerce website, online store setup, ecommerce website development guide, shopify vs woocommerce, custom ecommerce"
-                canonicalPath="/how-to-build-ecommerce-website"
-                schema={blogSchema}
-                breadcrumbs={[
-                  { name: "Home", path: "/" },
-                  { name: "Blog", path: "/blog" },
-                  { name: "How to Build Ecommerce Website", path: "/how-to-build-ecommerce-website" }
-                ]}
-            />
-            <div className="bg-[var(--bg-primary)] text-[var(--text-primary)] min-h-screen">
-                <Navbar />
+      <h2>1. Decide what you're selling and to whom</h2>
+      <p>
+        Start with a simple list: how many products you have, whether they come in sizes or colours, and who buys
+        them. Ten products sold to people in Mumbai needs a very different store from five hundred products shipped
+        across India. This one list shapes every decision after it, including the price.
+      </p>
 
+      <h2>2. Pick the right setup</h2>
+      <ul>
+        <li><strong>A ready platform like Shopify</strong> is quick to start, but you pay a monthly fee and work within its limits.</li>
+        <li><strong>A store on a monthly plan</strong> keeps the upfront cost low. With us this starts at ₹3,000 per month.</li>
+        <li><strong>A custom store</strong> gives you your own design and checkout. With us this starts at ₹30,000, paid once, plus hosting.</li>
+      </ul>
+      <p>
+        If you're just testing whether people will buy online, start small. You can move to a custom store once orders
+        are coming in.
+      </p>
 
-            <div className="max-w-5xl mx-auto px-6 pt-40 pb-24">
+      <h2>3. Get your product details ready</h2>
+      <p>This is the step that delays most launches. For each product you need:</p>
+      <ul>
+        <li>Clear photos on a plain background, ideally from a few angles.</li>
+        <li>A short description that answers what a customer would ask in your shop.</li>
+        <li>Price, sizes or variants, and how many you have in stock.</li>
+      </ul>
 
-                <BackLink />
+      <h2>4. Set up payments</h2>
+      <p>
+        In India, most people pay by UPI, cards or cash on delivery. A payment gateway like Razorpay handles UPI and
+        cards. Decide early whether you'll offer cash on delivery, because it affects how you handle returns and
+        failed deliveries.
+      </p>
+      <p>
+        Razorpay checks your website before activating payments, so you'll need clear terms and conditions, a privacy
+        policy, a refund and cancellation policy and a contact page in place.
+      </p>
 
-                <h1 className="text-5xl font-semibold mb-8">
-                    How to Build an Ecommerce Website (Step by Step)
-                </h1>
+      <h2>5. Plan delivery</h2>
+      <p>
+        Decide where you deliver, what you charge for shipping and how long delivery takes. Local stores can start with
+        their own delivery. If you ship across India, a courier aggregator makes it easier to book pickups and share
+        tracking with customers.
+      </p>
 
-                <p className="text-[var(--text-muted)] text-lg mb-8">
-                    Ecommerce websites allow businesses to sell products online
-                    and reach customers globally. With the growth of online
-                    shopping, having a well designed ecommerce website is
-                    essential for modern businesses.
-                </p>
+      <h2>6. Make it easy to buy on a phone</h2>
+      <p>
+        Most of your customers will shop on their phones. Keep the checkout short, make buttons easy to tap and let
+        people log in quickly. For Zevika's store we used a one-time password on WhatsApp instead of a password, so
+        customers don't have to remember one.
+      </p>
 
-                <h2 className="text-3xl font-semibold mt-16 mb-6">
-                    Step 1 - Choose the Right Platform
-                </h2>
+      <h2>7. Test everything before launch</h2>
+      <ul>
+        <li>Place real test orders with each payment method.</li>
+        <li>Check order emails or WhatsApp messages reach both you and the customer.</li>
+        <li>Try the store on a few different phones.</li>
+        <li>Make sure your policy pages and contact details are easy to find.</li>
+      </ul>
 
-                <p className="text-[var(--text-muted)] mb-6">
-                    The first step in building an ecommerce website is choosing
-                    the right platform. Popular ecommerce platforms include
-                    Shopify, WooCommerce and custom development solutions.
-                </p>
+      <h2>8. After launch</h2>
+      <p>
+        Share the store with existing customers first, on WhatsApp and Instagram. Watch which products get viewed but
+        not bought, and fix those pages. Order updates and abandoned-cart reminders on WhatsApp can help once orders
+        pick up; see <Link to="/blog/whatsapp-automation-for-small-business-india">how WhatsApp automation works</Link>.
+      </p>
 
-                <h2 className="text-3xl font-semibold mt-16 mb-6">
-                    Step 2 - Design Your Online Store
-                </h2>
-
-                <p className="text-[var(--text-muted)] mb-6">
-                    Your ecommerce website design plays a crucial role in
-                    customer experience. A clean layout, intuitive navigation
-                    and responsive design help improve conversions.
-                </p>
-
-                <h2 className="text-3xl font-semibold mt-16 mb-6">
-                    Step 3 - Add Products
-                </h2>
-
-                <p className="text-[var(--text-muted)] mb-6">
-                    Each product should include high quality images,
-                    clear descriptions and accurate pricing information.
-                </p>
-
-                <h2 className="text-3xl font-semibold mt-16 mb-6">
-                    Step 4 - Integrate Payment Gateway
-                </h2>
-
-                <p className="text-[var(--text-muted)] mb-6">
-                    Payment gateways allow customers to pay securely
-                    using credit cards, debit cards or digital wallets.
-                </p>
-
-                <h2 className="text-3xl font-semibold mt-16 mb-6">
-                    Step 5 - Launch and Optimize
-                </h2>
-
-                <p className="text-[var(--text-muted)] mb-6">
-                    Once your ecommerce website is ready, test it thoroughly
-                    and optimize it for search engines and performance.
-                </p>
-
-                <div className="mt-16 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl p-8 text-center">
-
-                    <h3 className="text-2xl font-semibold mb-4">
-                        Need Help Building an Ecommerce Website?
-                    </h3>
-
-                    <p className="text-[var(--text-muted)] mt-6">
-                        Businesses looking to launch an online store can explore our
-                        <a
-                            href="/ecommerce-website-development-mumbai"
-                            className="text-[var(--text-primary)] underline ml-1"
-                        >
-                            ecommerce website development services
-                        </a>.
-                    </p>
-
-                    <p className="text-[var(--text-muted)] mb-6">
-                        CH Digital Solutions builds scalable ecommerce
-                        platforms for startups and businesses.
-                    </p>
-
-                    <Link
-                        to="/#contact"
-                        className="bg-[var(--cta-bg)] text-[var(--cta-text)] px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base inline-flex items-center justify-center cursor-pointer hover:bg-[var(--cta-hover)] transition-all active:scale-[0.98]"
-                    >
-                        Contact Us
-                    </Link>
-
-        </div>
-        </div>
-        <Footer />
-        </div>
-      </>
-    );
-};
-
-export default HowToBuildEcommerceWebsite;
+      <h2>What this looked like for our clients</h2>
+      <p>
+        <Link to="/project/bloomtale">BloomTale</Link>, a flower and gifting brand, went from taking orders on phone and
+        WhatsApp to a full online store in 4 weeks. <Link to="/project/zevika-ecommerce">Zevika's store</Link>, with
+        collections, coupons, WhatsApp login and Razorpay checkout, took 5 weeks.
+      </p>
+      <p>
+        If you'd like us to build yours, see our <Link to="/ecommerce-website-development-mumbai">e-commerce website service</Link>.
+      </p>
+    </ArticleShell>
+  )
+}
