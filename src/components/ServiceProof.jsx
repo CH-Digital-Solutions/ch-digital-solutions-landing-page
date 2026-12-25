@@ -6,15 +6,17 @@ import { projects } from '../data/projectData'
 export default function ServiceProof({ slugs, heading = 'Projects we have delivered', intro, id = 'service-proof' }) {
   const items = slugs.map((s) => projects.find((p) => p.slug === s)).filter(Boolean)
   if (!items.length) return null
+  // A single project gets one wide horizontal card instead of a lonely grid column.
+  const single = items.length === 1
 
   return (
     <section className="mt-24" aria-labelledby={`${id}-heading`}>
       <h2 id={`${id}-heading`} className="text-2xl sm:text-3xl font-semibold text-[var(--text-primary)]">{heading}</h2>
       {intro && <p className="mt-3 max-w-2xl text-[var(--text-muted)]">{intro}</p>}
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className={single ? 'mt-8 max-w-4xl' : 'mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3'}>
         {items.map((p) => (
-          <article key={p.slug} className="flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)]">
+          <article key={p.slug} className={`flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] ${single ? 'md:flex-row' : ''}`}>
             {p.coverImage && (
               <img
                 src={p.coverImage}
@@ -23,10 +25,10 @@ export default function ServiceProof({ slugs, heading = 'Projects we have delive
                 height="400"
                 loading="lazy"
                 decoding="async"
-                className="aspect-[16/10] w-full object-cover"
+                className={`aspect-[16/10] w-full object-cover ${single ? 'md:aspect-auto md:w-[42%] md:shrink-0' : ''}`}
               />
             )}
-            <div className="flex flex-1 flex-col p-5">
+            <div className={`flex flex-1 flex-col p-5 ${single ? 'md:p-7' : ''}`}>
               <p className="text-[12px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                 {p.category} · Delivered in {p.duration}
               </p>

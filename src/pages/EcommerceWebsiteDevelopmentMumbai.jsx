@@ -191,7 +191,7 @@ const EcommerceWebsiteDevelopmentMumbai = () => {
         <div className="mt-24">
           <h2 className="text-3xl font-semibold mb-6">Ecommerce Development Services Across Mumbai</h2>
           <p className="text-[var(--text-muted)] max-w-3xl">
-            CH Digital Solutions provides ecommerce website development services across Mumbai including Byculla, Dadar, Lower Parel, Andheri, Bandra, Borivali, Thane, and Navi Mumbai. Whether you are a retail shop looking to go online or a D2C brand scaling your operations, we build ecommerce platforms that drive sales and grow your business.
+            We build online stores for businesses all over Mumbai, and for brands across India. Whether you are a retail shop looking to go online or a D2C brand scaling your operations, we build ecommerce platforms that drive sales and grow your business.
           </p>
         </div>
 

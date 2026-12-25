@@ -7,12 +7,12 @@ import { ChevronDown } from 'lucide-react'
 const QA = [
   {
     q: 'What does CH Digital Solutions do?',
-    a: 'CH Digital Solutions is a software and website development company in Agripada, Mumbai, close to Byculla and Mumbai Central. We build business websites, online stores, custom software, ERP systems, mobile apps and WhatsApp automation for small businesses, coaching institutes, schools and growing brands.',
+    a: 'CH Digital Solutions is a software and website development company in Mumbai. We build business websites, online stores, custom software, ERP systems, mobile apps and WhatsApp automation for small businesses, coaching institutes, schools and growing brands.',
   },
   {
     q: 'Where is your office?',
     a: 'Our office is at Modern Enclave, Shree Sai Co-operative Housing Society, 25, Gell Street, New Police Line, Agripada, Mumbai 400011. We are open Monday to Saturday, 24 hours, and closed on Sunday.',
-    link: ['/software-company-agripada-byculla', 'Visit our Agripada office'],
+    link: ['/software-company-agripada-byculla', 'How to reach our office'],
   },
   {
     q: 'How much does a website or software cost?',
@@ -34,12 +34,7 @@ const QA = [
   },
   {
     q: 'Do you work with businesses outside Mumbai?',
-    a: 'Yes. We work with businesses across Mumbai and India. Clients in Mumbai can also meet us at our office in Agripada.',
-  },
-  {
-    q: 'Is CH Digital Solutions a registered business?',
-    a: 'Yes. CH Digital Solutions is an Udyam-registered MSME, founded on 15 October 2025.',
-    link: ['/about', 'About us'],
+    a: 'Yes. We work with businesses across Mumbai and India. Clients in Mumbai can also meet us at our office.',
   },
 ]
 

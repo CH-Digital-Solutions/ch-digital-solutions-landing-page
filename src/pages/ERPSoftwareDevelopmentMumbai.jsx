@@ -273,7 +273,7 @@ const ERPSoftwareDevelopmentMumbai = () => {
         <div className="mt-24">
           <h2 className="text-3xl font-semibold mb-6">ERP Development Services Across Mumbai</h2>
           <p className="text-[var(--text-muted)] max-w-3xl">
-            CH Digital Solutions provides ERP software development services across Mumbai including Byculla, Dadar, Lower Parel, Andheri, Bandra, Borivali, Thane, and Navi Mumbai. We work with businesses of all sizes - from small retail shops needing basic inventory management to large enterprises requiring comprehensive multi-department ERP platforms.
+            We build ERP systems for businesses all over Mumbai, and for clients across India. We work with businesses of all sizes - from small retail shops needing basic inventory management to large enterprises requiring comprehensive multi-department ERP platforms.
           </p>
         </div>
 

@@ -11,8 +11,8 @@ import GoogleReviews from "../components/GoogleReviews";
 
 
 const FACTS = [
-  ["Office", "Agripada, Mumbai (near Byculla and Mumbai Central)"],
-  ["Founded", "October 2025 · Udyam-registered MSME"],
+  ["Office", "Mumbai · you can visit us to plan your project"],
+  ["Founded", "October 2025"],
   ["Delivered", "9 client projects, plus our own products"],
   ["Typical price", "₹40,000 – ₹60,000 for custom software"],
   ["Typical timeline", "4 weeks (websites) to 6 – 8 weeks (systems, ERPs)"],
@@ -123,11 +123,11 @@ const CustomSoftwareDevelopmentMumbai = () => {
                     Custom Software Development Company in Mumbai
                 </h1>
                 <p className="text-sm text-[var(--text-muted)]">
-                    CH Digital Solutions, Agripada, Mumbai · Updated <time dateTime={UPDATED}>{UPDATED_LABEL}</time>
+                    CH Digital Solutions, Mumbai · Updated <time dateTime={UPDATED}>{UPDATED_LABEL}</time>
                 </p>
 
                 <p className="text-[var(--text-secondary)] text-lg max-w-3xl mt-6">
-                    CH Digital Solutions is a software development company in Mumbai, based in Agripada. We build
+                    CH Digital Solutions is a software development company in Mumbai. We build
                     custom software, ERP systems and web applications for small businesses, institutes and growing
                     brands. We have delivered 9 client projects, from retail ERPs to coaching institute systems, and
                     most custom software projects with us cost ₹40,000 – ₹60,000.
@@ -310,7 +310,7 @@ const CustomSoftwareDevelopmentMumbai = () => {
                     </div>
                     <p className="text-[var(--text-muted)] mt-8 text-sm">
                         More: <Link to="/terms" className="underline">terms and conditions</Link> ·{" "}
-                        <Link to="/software-company-agripada-byculla" className="underline">visit our Agripada office</Link> ·{" "}
+                        <Link to="/software-company-agripada-byculla" className="underline">visit our office</Link> ·{" "}
                         <Link to="/about" className="underline">about us</Link>
                     </p>
                 </div>

@@ -114,7 +114,7 @@ const WebsiteDevelopmentCostMumbai = () => {
           </h1>
 
           <p className="text-sm text-[var(--text-muted)] mb-8">
-            Prices from CH Digital Solutions, Agripada, Mumbai · Updated <time dateTime={UPDATED}>21 December 2026</time>
+            Prices from CH Digital Solutions, Mumbai · Updated <time dateTime={UPDATED}>21 December 2026</time>
           </p>
 
           {/* Answer first */}

@@ -227,7 +227,7 @@ const MobileAppDevelopmentMumbai = () => {
             Mobile App Development Services Across Mumbai
           </h2>
           <p className="text-[var(--text-muted)] max-w-3xl">
-            CH Digital Solutions provides mobile app development services across Mumbai including Byculla, Dadar, Lower Parel, Andheri, Bandra, BKC, Thane, and Navi Mumbai. We also collaborate with clients across India through remote partnerships, delivering the same commitment to quality and on-time delivery regardless of location.
+            We build mobile apps for businesses all over Mumbai, and for clients across India. We also collaborate with clients across India through remote partnerships, delivering the same commitment to quality and on-time delivery regardless of location.
           </p>
         </div>
 

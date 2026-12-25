@@ -275,11 +275,11 @@ export default function IndustryWebsite({ slug }) {
       <div className="bg-[var(--bg-primary)] text-[var(--text-primary)] min-h-screen">
         <Navbar />
         <div className="max-w-6xl mx-auto px-6 pt-40 pb-24">
-          <BackLink />
+          <BackLink to="/" label="Back to home" />
 
           <h1 className="text-4xl sm:text-5xl font-semibold mb-3">{page.h1}</h1>
           <p className="mb-6 text-sm text-[var(--text-muted)]">
-            CH Digital Solutions, Agripada, Mumbai · Updated <time dateTime={updated}>{updatedLabel}</time>
+            CH Digital Solutions, Mumbai · Updated <time dateTime={updated}>{updatedLabel}</time>
           </p>
 
           <div className={`${card} p-6 mb-12`}>

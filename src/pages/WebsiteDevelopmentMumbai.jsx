@@ -345,7 +345,7 @@ const WebsiteDevelopmentMumbai = () => {
             Website Development Services Across Mumbai
           </h2>
           <p className="text-[var(--text-muted)] max-w-3xl">
-            CH Digital Solutions provides website development services across all areas of Mumbai including Byculla, Dadar, Lower Parel, Andheri, Bandra, Borivali, Thane, and Navi Mumbai. Whether you are a local shop owner in South Mumbai or a tech startup in BKC, our team delivers the same level of quality, performance, and professionalism. We also work with clients across India through remote collaboration, ensuring seamless communication and timely delivery regardless of location.
+            We work with businesses all over Mumbai, and with clients across India over calls and WhatsApp. Whether you are a local shop owner in South Mumbai or a tech startup in BKC, our team delivers the same level of quality, performance, and professionalism. We also work with clients across India through remote collaboration, ensuring seamless communication and timely delivery regardless of location.
           </p>
         </div>
 
