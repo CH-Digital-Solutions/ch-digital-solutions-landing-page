@@ -17,7 +17,10 @@ function generateSitemap() {
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
   xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 
-  for (const route of siteRoutes) {
+  // Pages marked noindex must not be listed: it tells Google to index and not index them.
+  const routes = siteRoutes.filter((route) => !route.noindex);
+
+  for (const route of routes) {
     xml += `  <url>\n`;
     xml += `    <loc>${BASE_URL}${route.path}</loc>\n`;
     xml += `    <lastmod>${currentDate}</lastmod>\n`;
@@ -29,7 +32,7 @@ function generateSitemap() {
   xml += `</urlset>`;
 
   writeFileSync(SITEMAP_PATH, xml, 'utf8');
-  console.log(`✅ Sitemap successfully generated at public/sitemap.xml with ${siteRoutes.length} routes.`);
+  console.log(`✅ Sitemap successfully generated at public/sitemap.xml with ${routes.length} routes.`);
 }
 
 generateSitemap();

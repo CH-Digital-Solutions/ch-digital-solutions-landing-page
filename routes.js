@@ -67,7 +67,7 @@ export const siteRoutes = [
   { path: '/project/glamique-by-st', priority: 0.7, changefreq: 'yearly' },
   { path: '/project/chhota-school', priority: 0.7, changefreq: 'yearly' },
 
-  // Legal Pages
-  { path: '/terms', priority: 0.3, changefreq: 'yearly' },
-  { path: '/privacy-policy', priority: 0.3, changefreq: 'yearly' }
+  // Legal Pages (noindex: prerendered, but left out of the sitemap)
+  { path: '/terms', priority: 0.3, changefreq: 'yearly', noindex: true },
+  { path: '/privacy-policy', priority: 0.3, changefreq: 'yearly', noindex: true }
 ];
