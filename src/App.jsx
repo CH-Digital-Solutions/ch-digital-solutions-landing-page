@@ -15,6 +15,7 @@ const CustomSoftwareDevelopmentMumbai = lazy(() => import('./pages/CustomSoftwar
 const MobileAppDevelopmentMumbai = lazy(() => import('./pages/MobileAppDevelopmentMumbai'))
 const EcommerceWebsiteDevelopmentMumbai = lazy(() => import('./pages/EcommerceWebsiteDevelopmentMumbai'))
 const ERPSoftwareDevelopmentMumbai = lazy(() => import('./pages/ERPSoftwareDevelopmentMumbai'))
+const ManufacturerSoftwareMumbai = lazy(() => import('./pages/ManufacturerSoftwareMumbai'))
 const WhatsAppService = lazy(() => import('./pages/WhatsAppService'))
 const AICallingService = lazy(() => import('./pages/AICallingService'))
 const WebsiteDevelopmentCostMumbai = lazy(() => import('./pages/blog/WebsiteDevelopmentCostMumbai'))
@@ -127,6 +128,7 @@ function App() {
           />
           <Route path="/ecommerce-website-development-mumbai" element={<EcommerceWebsiteDevelopmentMumbai />} />
           <Route path="/erp-software-development-mumbai" element={<ERPSoftwareDevelopmentMumbai />} />
+          <Route path="/erp-software-for-manufacturers-mumbai" element={<ManufacturerSoftwareMumbai />} />
           <Route path="/whatsapp-automation" element={<WhatsAppService />} />
           <Route path="/ai-calling-agent" element={<AICallingService />} />
           <Route

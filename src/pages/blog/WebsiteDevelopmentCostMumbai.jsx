@@ -3,8 +3,8 @@ import ArticleShell from '../../components/blog/ArticleShell'
 
 // Single source of truth for CH Digital Solutions pricing. Other pages should
 // link here instead of quoting their own ranges. Update UPDATED when prices change.
-const UPDATED = '2026-12-25'
-const UPDATED_LABEL = '25 December 2026'
+const UPDATED = '2026-12-28'
+const UPDATED_LABEL = '28 December 2026'
 
 const PRICES = [
   ['Business website', '₹10,000 – ₹15,000', 'Shops, clinics, coaching classes, schools and service businesses that need their services, photos, location and an enquiry button online.'],
@@ -25,7 +25,18 @@ const PROJECTS = [
   ['MindSeeds Tutorials', 'mindseeds-tutorials', 'Multi-branch institute system', '8 weeks'],
 ]
 
+// What the ₹10,000 – ₹15,000 website covers. Keep in step with the INCLUDED list
+// on /website-development-company-mumbai and with the Terms page.
+const BUDGET = [
+  ['Pages for your services, photos, prices and location', 'Customer logins and dashboards'],
+  ['Call, WhatsApp and enquiry buttons', 'Online payments and a shopping cart'],
+  ['A design made for phones first', 'Domain and hosting, listed separately in your quote'],
+  ['Page titles and business details Google can read', 'Maintenance after the first 30 days'],
+  ['Free bug fixes for 30 days, and the code is yours', 'Photography and long-form writing'],
+]
+
 const FAQS = [
+  ['What is the cheapest way to get a proper website in Mumbai?', 'Start with a small business website. With us that is ₹10,000 – ₹15,000. You save more by giving us your photos and text ready to use and by adding extra pages later. If you only need a phone number and address online, a free Google Business Profile may be enough for now.'],
   ['How much does a basic website cost in Mumbai?', 'With us, a basic business website costs ₹10,000 – ₹15,000. The final price depends on how many pages you need and extras like a blog, a booking form or WhatsApp buttons.'],
   ['How much does an online store cost?', 'You can start on a monthly plan from ₹3,000 per month, or get a custom store from ₹30,000. A custom store costs more if you need your own design, many product variants or connections to shipping and accounting tools.'],
   ['Is maintenance included?', 'No. Maintenance, like updates, fixes and content changes, is quoted separately, so you only pay for the support you actually use.'],
@@ -38,13 +49,13 @@ export default function WebsiteDevelopmentCostMumbai() {
     <ArticleShell
       path="/website-development-cost-mumbai"
       seoTitle="Website Development Cost in Mumbai (2026) | Real Prices"
-      description="Website development cost in Mumbai: business websites ₹10,000 – ₹15,000, online stores from ₹3,000/month or ₹30,000, custom software ₹40,000 – ₹60,000. See what affects the price."
+      description="Website cost in Mumbai: an affordable small business website is ₹10,000 – ₹15,000, online stores start at ₹3,000 a month. See what is included and how to pay less."
       title="Website Development Cost in Mumbai (2026)"
       category="Pricing"
       published="2026-12-21"
       updated={UPDATED}
       updatedLabel={UPDATED_LABEL}
-      readMinutes={4}
+      readMinutes={6}
       related={[
         ['How much custom software costs in India', '/cost-of-custom-software-development-india'],
         ['How much an e-commerce website costs', '/blog/cost-of-ecommerce-app-development-mumbai'],
@@ -76,6 +87,41 @@ export default function WebsiteDevelopmentCostMumbai() {
         </table>
       </div>
       <p>Every project is priced on what you need. These ranges are where most projects land.</p>
+
+      <h2 id="affordable-website">Affordable website for a small business: what you get for ₹10,000 – ₹15,000</h2>
+      <p>
+        Most small businesses do not need a big website. They need a customer to open the site on a phone, see what is
+        offered and call. This budget covers exactly that.
+      </p>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Included</th><th>Not included</th></tr>
+          </thead>
+          <tbody>
+            {BUDGET.map(([yes, no]) => (
+              <tr key={yes}><td>{yes}</td><td>{no}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h3>How to keep the bill low</h3>
+      <ul>
+        <li><strong>Start with what customers ask for.</strong> Services, prices or fees, photos, timings and location. Add the rest later.</li>
+        <li><strong>Bring your own photos and text.</strong> Clear phone photos of your real shop or work are better than stock pictures, and free.</li>
+        <li><strong>Choose a clean standard layout.</strong> A fully custom design is what usually pushes the price up.</li>
+        <li><strong>Give feedback once, together.</strong> One list of changes is quicker than ten small messages.</li>
+      </ul>
+
+      <h3>Before you pay for a very cheap website</h3>
+      <p>Some quotes are low because part of the cost comes later. Ask these four questions first:</p>
+      <ul>
+        <li>Is the domain registered in my name?</li>
+        <li>What will I pay every year from the second year?</li>
+        <li>Can I move the website to someone else, and will I get the code?</li>
+        <li>Can I open three live websites you have made?</li>
+      </ul>
 
       <h2>What changes the price</h2>
       <ul>

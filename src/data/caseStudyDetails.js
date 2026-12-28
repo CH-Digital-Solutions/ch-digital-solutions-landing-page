@@ -1,0 +1,126 @@
+// Extra case study content, keyed by project slug.
+// Every feature below can be seen in the project's screenshots. Do not add
+// results, numbers or features that we cannot show.
+// shots: image descriptions, in the same order as `screenshots` in projectData.js.
+export const caseStudyDetails = {
+  bloomtale: {
+    title: 'BloomTale: Online Flower & Gift Shop Website | CH Digital',
+    description: 'How we built an online flower and gift shop in 4 weeks: product search, delivery check by pin code, UPI or cash on delivery, and order tracking.',
+    subtitle: 'An online flower and gift shop with delivery check, checkout and service bookings',
+    features: [
+      ['Delivery check by pin code', 'The customer enters a pin code on the product page and sees if BloomTale delivers there and what it costs.'],
+      ['Cart with a free delivery target', 'The cart shows when an order is large enough for free delivery.'],
+      ['UPI or cash on delivery', 'Checkout moves in three clear steps: delivery, review and payment.'],
+      ['My Orders page', 'Customers see each order with its number, amount, payment and status, so they do not have to message to ask.'],
+      ['Service enquiries', 'Wedding decor and event services have their own pages and a short booking form.'],
+    ],
+    shots: ['welcome screen with bouquet categories', 'home page with bestselling flowers', 'product page with price and pin code delivery check', 'shopping cart with free delivery message', 'checkout page with UPI and cash on delivery', 'My Orders page with order status', 'wedding and event services page', 'service booking form'],
+  },
+  stms: {
+    title: 'STMS: Job Work & Stock Software Case Study | CH Digital',
+    description: 'How Super Imli Traders moved from pen and paper to one system for raw stock, worker returns, pending kilos and payments. Built in 6 weeks, in English and Urdu.',
+    subtitle: 'Job work and stock software for a tamarind processing business',
+    features: [
+      ['Stock by the kilo', 'Raw, cleaned, given-out and pending tamarind are shown separately on the dashboard.'],
+      ['Give material to a worker', 'Search the worker by ID or name, type the quantity and save. The date is added automatically.'],
+      ['Record what comes back', 'Returned quantity is entered against the same worker, so pending stock is always clear.'],
+      ['Payments from the cleaned quantity', 'The owner sets a rate, and the system works out what each worker is to be paid.'],
+      ['Bills with GST', 'Weight and rate go in, and taxable amount, CGST, SGST and total are worked out.'],
+      ['English and Urdu', 'One tap changes the language, so everyone at the godown can use it.'],
+    ],
+    shots: ['dashboard with raw, cleaned, given-out and pending stock', 'form to add a worker', 'form to add raw tamarind by weight', 'screen to give material to a worker', 'screen to record returned material, in Urdu', 'list of worker profiles', 'worker payment screen', 'settings page with the rate for cleaned tamarind'],
+  },
+  'mindseeds-tutorials': {
+    title: 'MindSeeds: Multi-Branch Institute ERP Case Study | CH Digital',
+    description: 'How a Byculla and Nagpada coaching institute replaced paper registers in every branch with one system for attendance, fee instalments, staff and enquiries. Built in 8 weeks.',
+    subtitle: 'One system for attendance, fees and enquiries across several branches',
+    features: [
+      ['Every branch on one dashboard', 'Total students, attendance for the day and a chart of students in each branch.'],
+      ['Attendance by batch', 'Staff mark present or absent for a batch, and the owner sees the percentage at once.'],
+      ['Fee instalments', 'Each student’s total, paid and remaining fee, with the due date of every instalment and which one is late.'],
+      ['Payment reminders', 'A reminder can be scheduled before an instalment is due.'],
+      ['Absent call log', 'Staff can see who was absent and note the calls made to parents.'],
+    ],
+    shots: ['admin dashboard with students by branch', 'attendance overview for a batch', 'list of batches on a phone', 'fee details screen with instalments'],
+  },
+  'dreamers-classes': {
+    title: 'Dreamers Classes: Institute System Case Study | CH Digital',
+    description: 'How a coaching institute put attendance, fee instalments, teachers and video lectures in one system instead of paper logs and WhatsApp groups. Built in 6 weeks.',
+    subtitle: 'Attendance, fees, teachers and video lectures in one place',
+    features: [
+      ['Dashboard for the owner', 'Students, money received, fees still to come and the number of students in each class.'],
+      ['Fee panel for each student', 'Record a payment by cash or UPI and see the balance straight away.'],
+      ['Roll call on a phone', 'Choose the class and date, then tap present or absent for each student.'],
+      ['Attendance history', 'Days present, days absent and the percentage for every student.'],
+      ['Video lectures', 'Lectures are arranged by class, subject and chapter, so students find the right one.'],
+      ['Student login', 'Students see their own attendance and progress.'],
+    ],
+    shots: ['admin dashboard with students, revenue and dues', 'student profile page', 'fee panel with payment log', 'roll call screen on a phone', 'teachers list', 'video lectures list by chapter', 'fee payment form', 'student attendance summary'],
+  },
+  'muntazar-classes': {
+    title: 'Muntazar Classes: Coaching Website in Govandi | CH Digital',
+    description: 'How a Govandi coaching institute running since 2008 got a website for its toppers, Hindi and Urdu medium batches and free demo requests. Built in 4 weeks.',
+    subtitle: 'A website for a Govandi coaching institute that has taught since 2008',
+    features: [
+      ['Topper results by year', 'Photos, marks and school names, sorted by SSC, HSC and university.'],
+      ['Free demo request', 'Parents fill in a name, phone number and programme, and the team calls them back.'],
+      ['Hindi and Urdu medium batches', 'Shown on the home page, next to the English medium classes.'],
+      ['Events and felicitations', 'Albums for the annual function, sports and award ceremonies.'],
+      ['Call and WhatsApp on every screen', 'Buttons stay in reach on a phone.'],
+    ],
+    shots: ['home page with a Book Free Demo button', 'page about the founder', 'felicitation and events gallery', 'smart classrooms section on a phone', 'free demo request form', 'SSC results with topper photos'],
+  },
+  zevika: {
+    title: 'Zevika: Billing, Stock & Batch Software Case Study | CH Digital',
+    description: 'How a perfume maker replaced paper ledgers with one system for batches, stock, GST bills, purchases and customer udhaar, all on a phone. Built in 6 weeks.',
+    subtitle: 'Billing, stock and batch costing for a perfume maker, on a phone',
+    features: [
+      ['Batches and ready cost', 'Produce a batch and see what each bottle cost to make, next to its retail and wholesale price.'],
+      ['GST invoices in A4 and A5', 'Print the bill or send it on WhatsApp from the same screen.'],
+      ['Customer udhaar', 'Who owes how much, the due date, and a reminder button.'],
+      ['Low stock warning', 'The stock screen shows which perfumes are running low.'],
+      ['Purchases and expenses', 'Vendor bills, funds and daily expenses are recorded with a running balance.'],
+      ['Reports', 'Retail sales, wholesale sales and estimated profit for today, 7 days, 30 days or any dates.'],
+    ],
+    shots: ['dashboard with sales, profit and udhaar', 'GST invoice ready to print in A4 or A5', 'purchase records from vendors', 'perfume stock with a low stock warning', 'sales and profit report', 'funds and expenses passbook', 'customer account with payment history'],
+  },
+  'zevika-ecommerce': {
+    title: 'Zevika: Perfume Online Store Case Study | CH Digital',
+    description: 'How we built an online perfume store in 5 weeks: WhatsApp code login, filters, coupons, gift vouchers, reward coins, Razorpay and cash on delivery.',
+    subtitle: 'An online perfume store with WhatsApp login and Razorpay',
+    features: [
+      ['Login with a WhatsApp code', 'Customers type their number and get a code. There is no password.'],
+      ['Filters that fit perfume', 'Shop by men, women, attar or room freshener, by size and by what is in stock.'],
+      ['Coupons, vouchers and coins', 'Customers use a code in the cart and earn coins on each order.'],
+      ['Checkout in four steps', 'Cart, delivery, payment and done, with a small saving for paying online.'],
+      ['Customer account', 'Addresses, orders, vouchers, coins, wishlist and reviews in one place.'],
+    ],
+    shots: ['home page with the perfume range', 'collection page with filters', 'cart with coupon box and suggestions', 'customer account page', 'login with a WhatsApp code', 'review and pay screen', 'Razorpay payment screen', 'message from the founder', 'about page'],
+  },
+  'glamique-by-st': {
+    title: 'Glamique by ST: Beauty Booking Website Case Study | CH Digital',
+    description: 'How an at-home beauty brand in Mumbai got a website where clients browse 12 treatments, search their area and request a home visit. Built in 4 weeks.',
+    subtitle: 'A booking website for at-home beauty treatments in Mumbai',
+    features: [
+      ['Treatment list by category', '12 treatments under skin and facial, laser and hair, and more, each with its own page.'],
+      ['Search for a treatment or area', 'One search box finds both.'],
+      ['Home visit request', 'Name, phone, treatment, date and time window go to the team in one form.'],
+      ['Add-on treatments', 'Clients can add extras while they book.'],
+      ['Call, WhatsApp and Book buttons', 'They stay at the bottom of the screen on a phone.'],
+    ],
+    shots: ['home page with a Book a Service button', 'introduction to at-home beauty care', 'about page', 'treatment list on a phone', 'laser hair reduction treatment page', 'home visit request form', 'opening screen with the logo'],
+  },
+  'chhota-school': {
+    title: 'Chhota School: Preschool Website Case Study | CH Digital',
+    description: 'How a preschool and daycare got a website where parents read about each class, see campus photos and book a school visit. Built in 4 weeks.',
+    subtitle: 'A preschool and daycare website where parents can book a visit',
+    features: [
+      ['Classes by age', 'Playgroup, Junior KG, Senior KG and Balvatika, each with the starting age and what children do.'],
+      ['Book a School Visit', 'The button sits in the main menu, so parents do not have to call to ask for a time.'],
+      ['Real campus photos', 'A gallery of classrooms, activities and events.'],
+      ['Both branches', 'Admission details for the two branches in one place.'],
+      ['Parent reviews', 'Parents describe the school in their own words.'],
+    ],
+    shots: ['home page with a Book a Visit button', 'about page with the school building', 'classes by age', 'photo gallery', 'admissions section', 'parent reviews'],
+  },
+}

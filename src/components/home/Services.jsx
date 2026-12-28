@@ -16,6 +16,7 @@ const servicesData = [
 const INDUSTRY_LINKS = [
   ['/website-for-coaching-classes', 'Coaching classes'],
   ['/school-website-development', 'Schools'],
+  ['/erp-software-for-manufacturers-mumbai', 'Manufacturers'],
   ['/inventory-billing-software-development', 'Retail & billing'],
   ['/job-work-management-software', 'Job work'],
   ['/salon-booking-website-development', 'Salons'],

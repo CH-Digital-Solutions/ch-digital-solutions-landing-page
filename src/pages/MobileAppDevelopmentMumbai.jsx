@@ -1,256 +1,154 @@
-import { Link } from "react-router-dom";
-import Navbar from "../components/home/Navbar";
-import Footer from "../components/home/Footer";
-import SEO from "../components/SEO";
+import SEO from '../components/SEO'
+import WorkStage from '../components/service/WorkStage'
+import {
+  BuyerQuestions, ClosingCta, DetailRows, Faq, PriceRows, Section, ServiceHero, ServicePage, Steps, TextLink,
+} from '../components/service/ServiceBlocks'
+import { serviceSchema } from '../components/service/schema'
 
-const mobileAppSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Service",
-      "name": "Mobile App Development Services in Mumbai",
-      "serviceType": "Mobile App Development",
-      "provider": { "@id": "https://chdigitalsolutions.in/#organization" },
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Mumbai"
-      },
-      "description": "CH Digital Solutions specializes in developing high-performance iOS, Android, and cross-platform mobile apps (React Native, Flutter) in Mumbai."
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How much does mobile app development cost in Mumbai?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The cost depends on the app features, design complexity and integrations required."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does it take to build a mobile app?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Mobile app development usually takes between 6–12 weeks depending on project scope."
-          }
-        }
-      ]
-    }
-  ]
-};
+// The projects shown here are phone-first web systems, not store apps, and the
+// page says so. Add a store app as proof only when its listing can be linked.
+// Store fees checked on support.google.com and developer.apple.com, 28 Dec 2026.
+const PATH = '/mobile-app-development-mumbai'
+const UPDATED = '2026-12-28'
+const MESSAGE = 'Hi, I need a mobile app. It is for: '
 
-const MobileAppDevelopmentMumbai = () => {
+const WORK = [
+  {
+    tab: 'For my own work', client: 'Zevika', color: '#D6DEF7', time: '6 weeks', to: '/project/zevika',
+    phone: 'zevika-stock', alt: 'Zevika stock screen on a phone, showing each perfume and how many bottles are left',
+    text: 'The owner of a perfume business bills, checks stock and follows up udhaar from a phone. It opens in the browser, so there is nothing to install.',
+  },
+  {
+    tab: 'For my staff', client: 'MindSeeds Tutorials', color: '#20264D', time: '8 weeks', to: '/project/mindseeds-tutorials',
+    desktop: 'mindseeds', phone: 'mindseeds', alt: 'MindSeeds dashboard showing students by branch and the daily attendance summary',
+    text: 'Staff mark attendance and note fees on a phone, and the owner sees every branch on a computer. Both use one web system.',
+  },
+]
+
+const CHOICES = [
+  ['A website', 'Best when people visit once in a while to see your services, prices or location. It costs the least and Google can show it.'],
+  ['A web app', 'Best for staff and owners. It opens from a link on any phone or computer, changes reach everyone at once, and there is no store approval.'],
+  ['An Android and iPhone app', 'Best when customers come back every week, or when you need notifications, the camera or work without internet.'],
+]
+
+const PRICES = [
+  ['Web app for a phone', 'One job done well, such as billing, booking or attendance.', '₹40,000 – ₹60,000', 'About 6 weeks'],
+  ['Android and iPhone app', 'Priced after we agree the screens, logins, payments and notifications.', 'Quoted for you', 'Agreed in the quote'],
+]
+
+const EXTRA = [
+  ['Google Play account', 'US$25, paid once. The account should be in your name, not ours.'],
+  ['Apple developer account', 'US$99 every year, for as long as the app is on the App Store.'],
+  ['Testing before Google Play', 'A new personal account must run a test with at least 12 people for 14 days in a row. Add this to your launch date.'],
+  ['Server and messages', 'The app needs a server for its data. OTP messages and maps can also have a charge for each use.'],
+  ['Updates', 'Android and iPhone change every year, so an app needs regular upkeep. We quote it separately after the first 30 days.'],
+]
+
+const STEPS = [
+  ['Pick the one main job', 'You tell us who will open the app and what they must finish in it. We remove what can wait.'],
+  ['See the screens', 'You check the screens on your phone before any code is written, and get the price and date in writing.'],
+  ['Build and try it', 'You use a working version while we build, so changes are found early.'],
+  ['Put it in the stores', 'We prepare the listing, photos and privacy details with you. Google and Apple take the final decision.'],
+]
+
+const QUESTIONS = [
+  [
+    'Do I really need an app?',
+    'People do not install an app they will use twice a year. An app nobody installs is the most expensive kind of website.',
+    'if a website or web app will do the job, we will tell you, even though it is a smaller order for us.',
+  ],
+  [
+    'Whose name is the app in?',
+    'If the developer publishes it in their own account, moving to someone else later is slow and needs their help.',
+    'yours. The store accounts are opened in your name, and the code belongs to you once the work is paid for.',
+  ],
+  [
+    'Can I see your work first?',
+    'Ask every company for something you can open and use, not only pictures.',
+    'yes. The two systems on this page are web apps made for phones. Our online stores and websites are live, and you can open them from the projects page.',
+  ],
+]
+
+const FAQS = [
+  ['How much does mobile app development cost in Mumbai?', 'With us a web app that works on phones usually costs ₹40,000 – ₹60,000. An Android and iPhone app is quoted after a requirement call, because logins, payments, notifications and the number of screens change the price.'],
+  ['How long does it take to build a mobile app?', 'Our phone-friendly business systems took 6 to 8 weeks. A store app also needs time for testing and approval by Google and Apple, so we give you a date after we agree the screens.'],
+  ['Can one app work on both Android and iPhone?', 'Yes. With a tool like React Native, most of the code is shared between the two, so you do not pay for two separate apps. Some apps that lean heavily on the phone’s hardware are still better built separately.'],
+  ['Will you put the app on the Play Store and App Store?', 'Yes, we prepare the listing and submit it with you. Approval is decided by Google and Apple, so no developer can promise it on the first try.'],
+  ['Can you turn my website into an app?', 'Often the server and data can be reused, which saves work. Apple may reject an app that only shows a website, so the app should do something the site cannot.'],
+  ['Do you look after the app after launch?', 'Bugs in our work are fixed free for 30 days. After that, updates and new features are quoted separately.'],
+]
+
+export default function MobileAppDevelopmentMumbai() {
   return (
     <>
       <SEO
-        title="Mobile App Development Company in Mumbai | iOS & Android Apps"
-        description="Top mobile app development services in Mumbai. We build high-performance, native and cross-platform (React Native/Flutter) iOS & Android applications."
-        keywords="mobile app development mumbai, app development company mumbai, iOS app development, android app development, React Native development mumbai"
-        canonicalPath="/mobile-app-development-mumbai"
-        schema={mobileAppSchema}
-        breadcrumbs={[
-          { name: "Home", path: "/" },
-          { name: "Mobile App Development Mumbai", path: "/mobile-app-development-mumbai" }
-        ]}
+        title="Mobile App Development Company in Mumbai | CH Digital"
+        description="Do you need a store app or a web app? See what each costs, the Google and Apple fees, and phone-first systems we built for Mumbai businesses in 6 – 8 weeks."
+        keywords="mobile app development company in mumbai, mobile app development mumbai, android app development mumbai, web app development mumbai"
+        canonicalPath={PATH}
+        schema={serviceSchema({
+          path: PATH,
+          name: 'Mobile App Development Company in Mumbai',
+          serviceType: 'Mobile App Development',
+          description: 'Android and iPhone apps, and web apps made for phones, for businesses in Mumbai.',
+          updated: UPDATED,
+          faqs: FAQS,
+        })}
+        breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Mobile App Development Mumbai', path: PATH }]}
       />
-      <div className="bg-[var(--bg-primary)] text-[var(--text-primary)] min-h-screen">
-        <Navbar />
-
-
-      <div className="max-w-6xl mx-auto px-6 pt-40 pb-24">
-
-        <h1 className="text-5xl font-semibold mb-6">
-          Mobile App Development Company in Mumbai
-        </h1>
-
-        <p className="text-[var(--text-muted)] text-lg max-w-3xl">
-          CH Digital Solutions builds high performance mobile applications
-          for startups and businesses. Our mobile apps are designed to be
-          scalable, secure and optimized for user experience.
-        </p>
-
-        {/* Services */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">
-            Mobile App Development Services
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Android App Development</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Native Android apps built with Kotlin and Java, optimized for performance across the entire Android device ecosystem. We build apps that comply with Google Play Store guidelines and deliver smooth user experiences on every screen size.
-              </p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">iOS App Development</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Premium iOS apps built with Swift, designed to meet Apple's Human Interface Guidelines. We focus on performance, security, and the polished user experience that iPhone and iPad users expect.
-              </p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Cross-Platform Apps (React Native)</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                One codebase, two platforms. React Native lets us build iOS and Android apps simultaneously, reducing development time and cost by up to 40% while maintaining near-native performance.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Types of Apps */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">
-            Types of Mobile Apps We Build
-          </h2>
-          <p className="text-[var(--text-muted)] max-w-3xl mb-8">
-            From simple utility apps to complex enterprise platforms, our team builds mobile solutions for every business need. Here are some of the most common types of apps we develop for our clients in Mumbai:
+      <ServicePage>
+        <ServiceHero title="Mobile app development company in Mumbai" message={MESSAGE} secondary={['See the cost', '#cost']}>
+          <p>
+            We build apps for your customers and your staff. First we help you decide if you need an app in the stores, or
+            a web app that opens from a link and costs less.
           </p>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">E-Commerce & Shopping Apps</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Online store apps with product catalogs, cart management, secure payment integration (Razorpay, UPI, Stripe), order tracking, push notifications, and delivery management. See our <a href="/ecommerce-website-development-mumbai" className="text-[var(--text-primary)] underline">ecommerce development services</a> for web-based stores.
-              </p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Business Management Apps</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Internal tools for managing employees, tracking inventory, generating reports, and monitoring business metrics on the go. These apps often connect to <a href="/custom-software-development-mumbai" className="text-[var(--text-primary)] underline">custom backend software</a> we build.
-              </p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">On-Demand Service Apps</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Apps for service-based businesses - booking, scheduling, real-time tracking, and payment processing. Ideal for salons, clinics, home services, food delivery, and logistics businesses.
-              </p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">EdTech & Learning Apps</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Educational platforms with video content, quizzes, progress tracking, offline access, and student-teacher communication tools for coaching institutes and online learning businesses.
-              </p>
-            </div>
-          </div>
+        </ServiceHero>
+
+        <div className="mt-12 md:mt-16">
+          <WorkStage prompt="Who will use it?" items={WORK} />
         </div>
 
-        {/* Technology Stack */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">
-            Technologies We Use for Mobile Development
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <h3 className="font-semibold mb-3">Mobile Frameworks</h3>
-              <ul className="text-[var(--text-muted)] space-y-2">
-                <li>• <strong className="text-[var(--text-primary)]">React Native</strong> - Cross-platform apps with a single JavaScript codebase</li>
-                <li>• <strong className="text-[var(--text-primary)]">Swift</strong> - Native iOS development for premium Apple experiences</li>
-                <li>• <strong className="text-[var(--text-primary)]">Kotlin</strong> - Modern Android development with type safety</li>
-                <li>• <strong className="text-[var(--text-primary)]">Flutter</strong> - Google's UI toolkit for natively compiled apps</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold mb-3">Backend & Services</h3>
-              <ul className="text-[var(--text-muted)] space-y-2">
-                <li>• <strong className="text-[var(--text-primary)]">Node.js & Express</strong> - RESTful APIs and real-time backends</li>
-                <li>• <strong className="text-[var(--text-primary)]">Firebase</strong> - Authentication, push notifications, and cloud storage</li>
-                <li>• <strong className="text-[var(--text-primary)]">MongoDB & PostgreSQL</strong> - Flexible data storage for mobile apps</li>
-                <li>• <strong className="text-[var(--text-primary)]">AWS & Google Cloud</strong> - Scalable hosting and CDN delivery</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        <Section side title="Website, web app or store app?" intro="Most of the cost is decided here, so choose this first.">
+          <DetailRows items={CHOICES} />
+        </Section>
 
-        {/* Related Services */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">
-            Explore Our Other Services
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            <a href="/website-development-company-mumbai" className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 hover:border-[var(--border-hover)] transition-colors">
-              <h3 className="font-semibold mb-2">Website Development</h3>
-              <p className="text-[var(--text-muted)] text-sm">Professional websites and web applications for businesses in Mumbai.</p>
-            </a>
-            <a href="/erp-software-development-mumbai" className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 hover:border-[var(--border-hover)] transition-colors">
-              <h3 className="font-semibold mb-2">ERP Software Development</h3>
-              <p className="text-[var(--text-muted)] text-sm">Custom ERP systems for inventory, HR, billing, and operations management.</p>
-            </a>
-            <a href="/whatsapp-automation" className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 hover:border-[var(--border-hover)] transition-colors">
-              <h3 className="font-semibold mb-2">WhatsApp Automation</h3>
-              <p className="text-[var(--text-muted)] text-sm">AI-powered chatbots and broadcast campaigns for WhatsApp Business.</p>
-            </a>
-          </div>
-        </div>
-
-        {/* FAQ - Expanded */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-8">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-8">
-            <div>
-              <h3 className="font-semibold text-lg">How much does mobile app development cost in Mumbai?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                Mobile app costs depend on the complexity, platform (Android, iOS, or both), features, and integrations. We quote mobile apps after a requirement call, once the screens, features and integrations are agreed, so you get a fixed price before work starts. See our <a href="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">pricing guide</a> for our other prices.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">How long does it take to build a mobile app?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                A simple mobile app takes 6 to 8 weeks to develop. Medium-complexity apps with features like user authentication, payment integration, and push notifications take 8 to 14 weeks. Large-scale apps with admin panels, analytics dashboards, and complex backend systems may take 4 to 6 months. We provide detailed timelines after understanding your project requirements.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">Should I build a native or cross-platform app?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                It depends on your budget and requirements. Cross-platform apps (React Native, Flutter) are ideal if you want to launch on both iOS and Android simultaneously with a single codebase, saving time and money. Native apps are better for performance-critical applications or when you need deep device integration. We help you choose the right approach during our free consultation.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">Do you help with app store submission?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                Yes. We handle the complete app store submission process for both Google Play Store and Apple App Store, including preparing app listings, screenshots, descriptions, privacy policies, and managing the review process to ensure your app gets approved on the first submission.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">Do you provide post-launch maintenance?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                Absolutely. Every app comes with a 30-day warranty for bug fixes. Beyond that, we offer ongoing maintenance packages that include OS compatibility updates, performance optimization, new feature development, and technical support to keep your app running smoothly as Android and iOS release new versions.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Local SEO */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">
-            Mobile App Development Services Across Mumbai
-          </h2>
-          <p className="text-[var(--text-muted)] max-w-3xl">
-            We build mobile apps for businesses all over Mumbai, and for clients across India. We also collaborate with clients across India through remote partnerships, delivering the same commitment to quality and on-time delivery regardless of location.
+        <Section id="cost" title="What it costs" intro="You get a fixed price and a date in writing before work starts, and you pay in stages.">
+          <PriceRows items={PRICES} />
+          <p className="mt-5 max-w-[62ch] text-[16px] leading-relaxed text-[var(--text-secondary)]">
+            See <TextLink to="/website-development-cost-mumbai">all our prices</TextLink>, or read{' '}
+            <TextLink to="/blog/cost-of-ecommerce-app-development-mumbai">what a shopping app costs</TextLink>.
           </p>
-        </div>
+        </Section>
 
-        {/* CTA */}
-        <div className="mt-24 text-center">
-          <h2 className="text-3xl font-semibold mb-4">
-            Ready to Build Your Mobile App?
-          </h2>
-          <p className="text-[var(--text-muted)] mb-6 max-w-xl mx-auto">
-            Contact CH Digital Solutions for a free consultation and project estimate. Let's turn your app idea into a reality.
+        <Section side title="Costs other than the app" intro="Most of these are not paid to us. Ask any developer about them before you sign.">
+          <DetailRows items={EXTRA} />
+        </Section>
+
+        <Section title="How we build it">
+          <Steps items={STEPS} />
+        </Section>
+
+        <Section title="Three things to ask before you pay">
+          <BuyerQuestions items={QUESTIONS} />
+        </Section>
+
+        <Section side title="Common questions">
+          <Faq items={FAQS} />
+          <p className="mt-6 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+            Read more: <TextLink to="/custom-software-development-mumbai">custom software</TextLink>,{' '}
+            <TextLink to="/ecommerce-website-development-mumbai">online stores</TextLink>,{' '}
+            <TextLink to="/erp-software-development-mumbai">ERP software</TextLink> and{' '}
+            <TextLink to="/projects">our projects</TextLink>. Store fees and rules checked on{' '}
+            <time dateTime={UPDATED}>28 December 2026</time>.
           </p>
-          <Link
-            to="/#contact"
-            className="px-8 py-3.5 bg-[var(--cta-bg)] text-[var(--cta-text)] rounded-full font-semibold text-sm sm:text-base cursor-pointer hover:bg-[var(--cta-hover)] transition-all active:scale-[0.98] inline-flex items-center justify-center"
-          >
-            Get a Free Quote
-          </Link>
-        </div>
-      </div>
-      <Footer />
-    </div>
-  </>
-  );
-};
+        </Section>
 
-export default MobileAppDevelopmentMumbai;
+        <ClosingCta
+          title="Tell us what the app should do"
+          text="One or two lines are enough. We will tell you if it should be a website, a web app or a store app, and what it will cost."
+          message={MESSAGE}
+        />
+      </ServicePage>
+    </>
+  )
+}

@@ -145,7 +145,8 @@ export default function ERPSoftwareDevelopmentMumbai() {
         <Section side title="Common questions">
           <Faq items={FAQS} />
           <p className="mt-6 text-[15px] leading-relaxed text-[var(--text-secondary)]">
-            Read more: <TextLink to="/inventory-billing-software-development">inventory and billing software</TextLink>,{' '}
+            Read more: <TextLink to="/erp-software-for-manufacturers-mumbai">software for small manufacturers</TextLink>,{' '}
+            <TextLink to="/inventory-billing-software-development">inventory and billing software</TextLink>,{' '}
             <TextLink to="/job-work-management-software">job work software</TextLink>,{' '}
             <TextLink to="/custom-software-development-mumbai">custom software development</TextLink> and{' '}
             <TextLink to="/blog/why-startups-need-custom-erp-software">custom ERP or Tally</TextLink>. Page checked on{' '}

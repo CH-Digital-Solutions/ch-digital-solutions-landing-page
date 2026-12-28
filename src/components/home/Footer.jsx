@@ -9,10 +9,12 @@ const COLUMNS = [
     title: 'Services',
     links: [
       { label: 'Website Development', to: '/website-development-company-mumbai' },
+      { label: 'Online Stores', to: '/ecommerce-website-development-mumbai' },
       { label: 'Custom Software', to: '/custom-software-development-mumbai' },
       { label: 'ERP Development', to: '/erp-software-development-mumbai' },
       { label: 'Mobile Apps', to: '/mobile-app-development-mumbai' },
       { label: 'WhatsApp Automation', to: '/whatsapp-automation' },
+      { label: 'AI Calling Agent', to: '/ai-calling-agent' },
     ],
   },
   {

@@ -120,6 +120,7 @@ const INDUSTRY_PAGES = {
     ],
     related: [
       ['ERP software development', '/erp-software-development-mumbai'],
+      ['Software for small manufacturers', '/erp-software-for-manufacturers-mumbai'],
       ['Job work and stock tracking software', '/job-work-management-software'],
       ['E-commerce website development', '/ecommerce-website-development-mumbai'],
       ['Software development company in Mumbai', '/custom-software-development-mumbai'],
@@ -165,6 +166,7 @@ const INDUSTRY_PAGES = {
       ['Who owns the software and the data?', 'You do. After final payment you own the source code and all your data.'],
     ],
     related: [
+      ['Software for small manufacturers', '/erp-software-for-manufacturers-mumbai'],
       ['Inventory and billing software', '/inventory-billing-software-development'],
       ['ERP software development', '/erp-software-development-mumbai'],
       ['Software development company in Mumbai', '/custom-software-development-mumbai'],

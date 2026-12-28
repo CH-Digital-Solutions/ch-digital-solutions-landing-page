@@ -95,6 +95,7 @@ const INSTEAD = [
 
 const FAQS = [
   ['How much does a website cost in Mumbai?', 'With us, a business website costs ₹10,000 – ₹15,000. An online store starts at ₹3,000 a month, or ₹30,000 for a custom store. Web applications usually cost ₹40,000 – ₹60,000. The number of pages, custom design, logins and payment connections change the price.'],
+  ['Do you make affordable websites for small businesses?', 'Yes. Most small shops, clinics and classes need our ₹10,000 – ₹15,000 business website, not a big custom project. To keep the bill low, start with the pages your customers ask for, bring your own photos and text, and add more later.'],
   ['How long does it take to build a website?', 'About 4 weeks for a business website. Our online stores took 4 to 5 weeks, and web applications take 6 to 8 weeks. It goes faster when your photos, text and feedback reach us on time.'],
   ['Do you do web design as well as web development?', 'Yes. We plan the pages, design the screens and write the code ourselves, so you do not need a separate web designer and developer.'],
   ['Can you redesign my old website?', 'Yes. Send us the link on WhatsApp. We will tell you what is worth keeping, what should change and what it will cost.'],

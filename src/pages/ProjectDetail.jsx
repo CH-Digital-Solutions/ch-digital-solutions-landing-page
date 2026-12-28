@@ -1,20 +1,23 @@
 import React, { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, ExternalLink, Quote, Clock, Users, Building2, X, ChevronDown, Phone, Mail } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Quote, Clock, Users, Building2, X, ChevronDown, MessageCircle } from 'lucide-react'
 import { projects } from '../data/projectData'
+import { caseStudyDetails } from '../data/caseStudyDetails'
+import { whatsapp } from '../components/service/contact'
 import Navbar from '../components/home/Navbar'
+import Footer from '../components/home/Footer'
 
-// One related-service link per case study: the page this project is proof for.
+// The service pages this project is proof for.
 const RELATED_SERVICE = {
-    'zevika': ['/inventory-billing-software-development', 'Inventory & billing software'],
-    'stms': ['/job-work-management-software', 'Job work & stock tracking software'],
-    'glamique-by-st': ['/salon-booking-website-development', 'Salon & beauty booking websites'],
-    'muntazar-classes': ['/website-for-coaching-classes', 'Websites for coaching classes'],
-    'chhota-school': ['/school-website-development', 'School & preschool websites'],
-    'mindseeds-tutorials': ['/erp-software-development-mumbai', 'ERP software development'],
-    'dreamers-classes': ['/erp-software-development-mumbai', 'ERP software development'],
-    'bloomtale': ['/ecommerce-website-development-mumbai', 'E-commerce website development'],
-    'zevika-ecommerce': ['/ecommerce-website-development-mumbai', 'E-commerce website development'],
+    'zevika': [['/inventory-billing-software-development', 'Inventory & billing software'], ['/erp-software-for-manufacturers-mumbai', 'Software for manufacturers']],
+    'stms': [['/job-work-management-software', 'Job work & stock tracking software'], ['/erp-software-for-manufacturers-mumbai', 'Software for manufacturers']],
+    'glamique-by-st': [['/salon-booking-website-development', 'Salon & beauty booking websites']],
+    'muntazar-classes': [['/website-for-coaching-classes', 'Websites for coaching classes']],
+    'chhota-school': [['/school-website-development', 'School & preschool websites']],
+    'mindseeds-tutorials': [['/erp-software-development-mumbai', 'ERP software development']],
+    'dreamers-classes': [['/erp-software-development-mumbai', 'ERP software development']],
+    'bloomtale': [['/ecommerce-website-development-mumbai', 'E-commerce website development']],
+    'zevika-ecommerce': [['/ecommerce-website-development-mumbai', 'E-commerce website development']],
 }
 import SEO from '../components/SEO'
 
@@ -36,6 +39,9 @@ function ProjectDetail() {
         )
     }
 
+    const details = caseStudyDetails[project.slug]
+    const url = `https://chdigitalsolutions.in/project/${project.slug}`
+
     const visibleScreenshots = showAllScreenshots
         ? project.screenshots
         : project.screenshots.slice(0, 3)
@@ -44,34 +50,29 @@ function ProjectDetail() {
         "@context": "https://schema.org",
         "@type": "CreativeWork",
         "name": project.name,
-        "alternativeHeadline": project.shortDesc,
-        "creator": {
-            "@type": "LocalBusiness",
-            "name": "CH Digital Solutions",
-            "url": "https://chdigitalsolutions.in"
-        },
-        "description": project.intro,
-        "image": `https://chdigitalsolutions.in${project.coverImage}`,
-        "genre": project.category,
-        "publisher": {
-            "@type": "Organization",
-            "name": "CH Digital Solutions",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://chdigitalsolutions.in/ch_logo_d.webp"
-            }
-        }
+        "alternativeHeadline": details.subtitle,
+        "url": url,
+        "creator": { "@id": "https://chdigitalsolutions.in/#organization" },
+        "publisher": { "@id": "https://chdigitalsolutions.in/#organization" },
+        "description": details.description,
+        "image": `https://chdigitalsolutions.in${encodeURI(project.projectDetailImage)}`,
+        "genre": project.category
     };
 
     return (
         <div className="bg-[var(--bg-primary)] min-h-screen">
             <SEO
-                title={`${project.name} Case Study: ${project.category} | CH Digital`}
-                description={project.shortDesc}
+                title={details.title}
+                description={details.description}
                 keywords={`${project.name}, ${project.category}, portfolio project, custom system development, CH Digital Solutions`}
                 canonicalPath={`/project/${project.slug}`}
-                ogImage={project.coverImage}
+                ogImage={encodeURI(project.projectDetailImage)}
                 schema={projectSchema}
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Projects', path: '/projects' },
+                    { name: project.name, path: `/project/${project.slug}` },
+                ]}
             />
             <Navbar />
 
@@ -111,7 +112,7 @@ function ProjectDetail() {
                         <img loading="lazy"
                             src={project.projectDetailImage}
                             className="w-full h-full object-cover"
-                            alt={`${project.name}`}
+                            alt={`${project.name} on a computer, tablet and phone`}
                         />
                     </div>
                 </div>
@@ -124,7 +125,7 @@ function ProjectDetail() {
                             <img loading="lazy"
                                 src={project.projectDetailImage}
                                 className="w-full h-full object-cover rounded-2xl"
-                                alt={`${project.name} logo`}
+                                alt={`${project.name} on a computer, tablet and phone`}
                             />
                         </div>
                     </div>
@@ -137,6 +138,7 @@ function ProjectDetail() {
                         <h1 className="text-[var(--text-primary)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold jakarta leading-tight">
                             {project.name}
                         </h1>
+                        <p className="mt-3 max-w-xl text-base md:text-lg leading-relaxed text-[var(--text-secondary)]">{details.subtitle}</p>
 
                         {/* Meta Info Row */}
                         <div className="flex flex-wrap gap-4 sm:gap-6 md:gap-10 mt-5 md:mt-8">
@@ -189,7 +191,7 @@ function ProjectDetail() {
             {/* Project Intro */}
             <div className="px-5 sm:px-8 md:px-16 lg:px-20 xl:px-28 max-w-6xl mx-auto py-10 md:py-16">
                 <h2 className="text-[var(--text-primary)] text-xl sm:text-2xl md:text-3xl font-bold jakarta mb-4 md:mb-5">About the Project</h2>
-                <p className="text-[var(--text-secondary)] text-[13px] sm:text-sm md:text-base inter font-light leading-6 sm:leading-7 md:leading-8 max-w-3xl text-justify">
+                <p className="text-[var(--text-secondary)] text-base inter leading-7 md:leading-8 max-w-3xl">
                     {project.intro}
                 </p>
             </div>
@@ -213,7 +215,7 @@ function ProjectDetail() {
                                     src={img}
                                     loading="lazy"
                                     className="w-full h-48 sm:h-48 md:h-52 object-cover group-hover:scale-105 transition-transform duration-500"
-                                    alt={`${project.name} screenshot ${i + 1}`}
+                                    alt={`${project.name}: ${details.shots[i]}`}
                                 />
                                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
                                     <span className="text-white text-sm inter font-medium opacity-0 group-hover:opacity-100 transition-opacity">Click to zoom</span>
@@ -250,6 +252,22 @@ function ProjectDetail() {
             {/* Divider */}
             <div className="bg-[var(--divider-color)] w-full h-[0.5px]"></div>
 
+            {/* What the finished project does */}
+            <div className="px-5 sm:px-8 md:px-16 lg:px-20 xl:px-28 max-w-6xl mx-auto py-10 md:py-16">
+                <h2 className="text-[var(--text-primary)] text-xl sm:text-2xl md:text-3xl font-bold jakarta mb-5 md:mb-8">What it does</h2>
+                <dl className="divide-y divide-[var(--border-medium)] border-y border-[var(--border-medium)]">
+                    {details.features.map(([name, text]) => (
+                        <div key={name} className="grid gap-x-10 gap-y-1.5 py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)]">
+                            <dt className="text-lg leading-snug font-semibold text-[var(--text-primary)]">{name}</dt>
+                            <dd className="text-base leading-relaxed text-[var(--text-secondary)]">{text}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
+
+            {/* Divider */}
+            <div className="bg-[var(--divider-color)] w-full h-[0.5px]"></div>
+
             {/* Problem & Solution */}
             <div className="px-5 sm:px-8 md:px-16 lg:px-20 xl:px-28 max-w-6xl mx-auto py-10 md:py-16">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
@@ -262,7 +280,7 @@ function ProjectDetail() {
                             </div>
                             <h3 className="text-[var(--text-primary)] text-base sm:text-lg md:text-xl font-semibold jakarta">The Challenge</h3>
                         </div>
-                        <p className="text-[var(--text-muted)] text-[13px] sm:text-sm md:text-[15px] inter font-light leading-6 sm:leading-7 md:leading-8 text-justify">
+                        <p className="text-[var(--text-muted)] text-base inter leading-7">
                             {project.problem}
                         </p>
                     </div>
@@ -275,15 +293,18 @@ function ProjectDetail() {
                             </div>
                             <h3 className="text-[var(--text-primary)] text-base sm:text-lg md:text-xl font-semibold jakarta">Our Solution</h3>
                         </div>
-                        <p className="text-[var(--text-muted)] text-[13px] sm:text-sm md:text-[15px] inter font-light leading-6 sm:leading-7 md:leading-8 text-justify">
+                        <p className="text-[var(--text-muted)] text-base inter leading-7">
                             {project.solution}
                         </p>
                         {RELATED_SERVICE[project.slug] && (
                             <p className="mt-4 text-[13px] sm:text-sm inter text-[var(--text-muted)]">
-                                Related service:{' '}
-                                <Link to={RELATED_SERVICE[project.slug][0]} className="font-medium text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--brand)]">
-                                    {RELATED_SERVICE[project.slug][1]} →
-                                </Link>
+                                Related:{' '}
+                                {RELATED_SERVICE[project.slug].map(([to, label], n) => (
+                                    <React.Fragment key={to}>
+                                        {n > 0 && ', '}
+                                        <Link to={to} className="font-medium text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--brand)]">{label}</Link>
+                                    </React.Fragment>
+                                ))}
                             </p>
                         )}
                     </div>
@@ -349,32 +370,28 @@ function ProjectDetail() {
                 </div>
             </div>
 
-            {/* Footer */}
-            <div className="bg-[var(--footer-bg)] border-t border-[var(--footer-border)]">
-                <div className="px-5 sm:px-8 md:px-16 lg:px-20 xl:px-28 max-w-6xl mx-auto py-6 md:py-10">
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6">
-
-                        {/* Contact Info */}
-                        <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-8">
-                            <div className="flex items-center gap-2">
-                                <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--text-muted)]" />
-                                <span className="text-[var(--text-secondary)] text-xs sm:text-sm inter">9022863917 | 9313108560</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--text-muted)]" />
-                                <span className="text-[var(--text-secondary)] text-xs sm:text-sm inter break-all">chdigitalsolutions2025@gmail.com</span>
-                            </div>
-                        </div>
-
-                        {/* Copyright */}
-                        <div className="text-[var(--text-muted)] text-[10px] sm:text-xs inter mt-1 md:mt-0">
-                            © 2025 CH Digital Solutions. All rights reserved.
-                        </div>
-
+            {/* Next step */}
+            <div className="px-5 sm:px-8 md:px-16 lg:px-20 xl:px-28 max-w-6xl mx-auto pb-16 md:pb-28">
+                <div className="rounded-[20px] bg-[var(--bg-secondary)] px-6 py-10 md:px-12 md:py-14">
+                    <h2 className="text-2xl md:text-4xl text-[var(--text-primary)]">Need something like this?</h2>
+                    <p className="mt-3 max-w-[52ch] text-base md:text-lg leading-relaxed text-[var(--text-secondary)]">
+                        Tell us how your business works today. You get a fixed price and a date in writing before any work starts.
+                    </p>
+                    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <a
+                            href={whatsapp(`Hi, I saw the ${project.name} project. I need something similar for my business: `)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--cta-bg)] px-6 text-[15px] font-semibold text-[var(--cta-text)] transition-colors hover:bg-[var(--cta-hover)]"
+                        >
+                            <MessageCircle size={18} aria-hidden="true" /> Get a quote on WhatsApp
+                        </a>
+                        <Link to="/projects" className="inline-flex min-h-11 items-center font-semibold text-[var(--text-primary)] underline underline-offset-4">See all projects</Link>
                     </div>
                 </div>
             </div>
 
+            <Footer />
         </div>
     )
 }
