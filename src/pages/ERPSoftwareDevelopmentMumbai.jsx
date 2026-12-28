@@ -1,302 +1,164 @@
-import { Link } from "react-router-dom";
-import Navbar from "../components/home/Navbar";
-import Footer from "../components/home/Footer";
-import SEO from "../components/SEO";
-import ServiceProof from "../components/ServiceProof";
+import SEO from '../components/SEO'
+import WorkStage from '../components/service/WorkStage'
+import {
+  BuyerQuestions, ClosingCta, DetailRows, Faq, PriceRows, Quotes, Section, ServiceHero, ServicePage, Steps, TextLink,
+} from '../components/service/ServiceBlocks'
+import { serviceSchema } from '../components/service/schema'
 
-const erpSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Service",
-      "name": "ERP Software Development Services in Mumbai",
-      "serviceType": "ERP Software Development",
-      "provider": { "@id": "https://chdigitalsolutions.in/#organization" },
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Mumbai"
-      },
-      "description": "Custom ERP software development in Mumbai, helping businesses streamline operations with inventory tracking, billing, staff logs, and workflow automation."
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is ERP software?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ERP software is a system that helps businesses manage multiple operations such as inventory, finance, employees and workflows within a single platform."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does ERP development take?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ERP development timelines depend on project complexity. Most ERP systems take between 4–12 weeks to develop."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can ERP systems be customized?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Our ERP solutions are fully customizable so that businesses can adapt the system according to their operational needs."
-          }
-        }
-      ]
-    }
-  ]
-};
+// Only features that exist in a delivered system are listed here (Zevika, STMS,
+// MindSeeds, Dreamers). ERP prices are quoted per requirement (owner decision).
+const PATH = '/erp-software-development-mumbai'
+const UPDATED = '2026-12-28'
+const MESSAGE = 'Hi, I need an ERP system for my business. My business is: '
 
-const ERPSoftwareDevelopmentMumbai = () => {
+const WORK = [
+  {
+    tab: 'Trading and job work', client: 'STMS', color: '#E8641B', time: '6 weeks', to: '/project/stms',
+    desktop: 'stms', alt: 'STMS dashboard showing raw, cleaned, distributed and pending stock in kilograms',
+    text: 'Super Imli Traders gives raw tamarind to local workers and takes it back cleaned. The system records every kilo that goes out, comes back and is still pending, and what each worker is owed.',
+  },
+  {
+    tab: 'Coaching institute', client: 'MindSeeds Tutorials', color: '#20264D', time: '8 weeks', to: '/project/mindseeds-tutorials',
+    desktop: 'mindseeds', phone: 'mindseeds', alt: 'MindSeeds dashboard showing students by branch and the daily attendance summary',
+    text: 'Branches in Byculla, Nagpada and nearby kept separate paper registers. Attendance, fee instalments, staff and new enquiries for every branch are now in one system.',
+  },
+  {
+    tab: 'Retail and wholesale', client: 'Zevika', color: '#D6DEF5', time: '6 weeks', to: '/project/zevika',
+    phone: 'zevika-erp', alt: 'Zevika reports screen showing retail sales, wholesale sales and customer udhaar',
+    text: 'A perfume business that sells over the counter and in bulk. Billing, raw material, batches, customer udhaar and profit all run from the owner’s phone.',
+  },
+]
+
+const REPLACES = [
+  ['Udhaar diary', 'Every customer’s balance with its due date, and a payment reminder on WhatsApp in one tap.'],
+  ['Bill book', 'GST invoices in A4 or A5, printed at the counter or sent on WhatsApp.'],
+  ['Stock register', 'Live stock of finished goods, raw material and batches, with a warning when something runs low.'],
+  ['Chits for goods given to workers', 'What each worker took, returned and still holds, and how much you need to pay them.'],
+  ['Attendance and fee registers', 'Attendance and fee instalments for every branch, with pending fees on one screen.'],
+  ['Month-end Excel totals', 'Sales, profit and dues for today, this week or this month, without adding anything up.'],
+]
+
+const STEPS = [
+  ['Follow the paper', 'We look at your registers, bills and Excel files and note who fills what, and where mistakes happen.'],
+  ['Choose the first part', 'We pick the part that hurts most, often billing or stock, and give you a fixed price and date for it.'],
+  ['Build and try', 'You see working screens every week and test them with your own entries.'],
+  ['Train and switch', 'We train your staff and fix bugs in our work free for 30 days after launch. More parts can be added later.'],
+]
+
+const COST = [
+  ['ERP system', 'Priced after we map what it must do. The quote is fixed and paid in stages.', 'Quoted for you', '6 – 8 weeks'],
+  ['Smaller business software', 'One job done well, such as bookings, a dashboard or a single register.', '₹40,000 – ₹60,000', '6 – 8 weeks'],
+]
+
+const QUESTIONS = [
+  [
+    'Will Tally or a ready-made ERP do the job?',
+    'If you mainly need accounts and standard bills, buy a ready-made tool. It is usually cheaper and quicker to start. Custom ERP makes sense when your work has a step those tools do not understand, like job work, batches or udhaar with reminders.',
+    <>we will tell you if you do not need us. Coaching institutes, for example, can often use our ready-made product, <a className="font-medium underline underline-offset-4" href="https://classcontrol.online/" target="_blank" rel="noopener">ClassControl</a>.</>,
+  ],
+  [
+    'Will my staff actually use it?',
+    'If a screen is hard to use, people quietly go back to the notebook. Ask to see the screen your staff will open many times a day.',
+    'we design that screen first, in the language your staff is comfortable with. STMS, for example, switches between English and Urdu.',
+  ],
+  [
+    'Can I start small?',
+    'Buying every module at once means paying for parts you may not touch this year.',
+    'yes. Start with one part, use it for a while, then add the next.',
+  ],
+  [
+    'Who owns the software and my data?',
+    'Your customer list and accounts should never be locked inside someone else’s system.',
+    'you do. After the final payment the source code, database and data are yours.',
+  ],
+]
+
+const FAQS = [
+  ['What is ERP software, in simple words?', 'ERP stands for enterprise resource planning. It is one system for the work you now do in separate registers, Excel files and apps: stock, billing, purchases, staff, payments and reports. You enter something once and every part of the business sees it.'],
+  ['How much does ERP software cost in Mumbai?', 'We quote each ERP after a requirement call, because the price depends on how many parts it has, how many kinds of users log in and what it must connect to. You get a fixed, written quote paid in stages. For comparison, our smaller business software usually costs ₹40,000 – ₹60,000.'],
+  ['How long does it take to build an ERP?', 'The ERP systems we have delivered took 6 to 8 weeks each. A larger system is built in parts, so you can use the first part while we build the next.'],
+  ['Is a custom ERP worth it for a small business?', 'It is when mistakes and double entry already cost you money every month. If a ready-made tool covers your work, use that instead.'],
+  ['Can you move our Excel data into the new system?', 'Yes, in most cases. We check your files first, because old records often need cleaning before they can be moved.'],
+  ['Does it work on a phone?', 'Yes. Zevika’s billing, stock and reports all run on a phone. Your staff can use a phone, tablet or computer.'],
+  ['Do you support the ERP after launch?', 'Yes. We train your team and fix bugs in our work free for 30 days. After that, maintenance and new features are quoted separately.'],
+]
+
+export default function ERPSoftwareDevelopmentMumbai() {
   return (
     <>
       <SEO
         title="ERP Software Development Company in Mumbai | CH Digital"
-        description="Custom ERP for Mumbai SMEs: inventory, billing, staff and fees in one system, delivered in 6 – 8 weeks for our clients. See the Zevika and STMS case studies."
-        keywords="erp software development mumbai, custom erp solutions, erp company mumbai, business management software, enterprise resource planning"
-        canonicalPath="/erp-software-development-mumbai"
-        schema={erpSchema}
-        breadcrumbs={[
-          { name: "Home", path: "/" },
-          { name: "ERP Software Development Mumbai", path: "/erp-software-development-mumbai" }
-        ]}
+        description="Custom ERP software in Mumbai for stock, GST billing, udhaar, job work and fees. See 3 systems we delivered in 6 – 8 weeks, and when Tally is enough instead."
+        keywords="erp software development company in mumbai, erp software in mumbai, erp for small business in mumbai"
+        canonicalPath={PATH}
+        schema={serviceSchema({
+          path: PATH,
+          name: 'ERP Software Development Company in Mumbai',
+          serviceType: 'ERP Software Development',
+          description: 'Custom ERP systems for Mumbai businesses: stock, GST billing, customer dues, job work, attendance and fees, delivered in 6 – 8 weeks.',
+          updated: UPDATED,
+          faqs: FAQS,
+        })}
+        breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'ERP Software Development Mumbai', path: PATH }]}
       />
-      <div className="bg-[var(--bg-primary)] text-[var(--text-primary)] min-h-screen">
-        <Navbar />
-
-
-      <div className="max-w-6xl mx-auto px-6 pt-40 pb-24">
-
-        {/* Heading */}
-
-        <h1 className="text-5xl font-semibold mb-6">
-          ERP Software Development Company in Mumbai
-        </h1>
-
-        <p className="text-[var(--text-muted)] text-lg max-w-3xl">
-          CH Digital Solutions develops powerful ERP systems that help
-          businesses manage operations efficiently. Our ERP solutions are
-          designed to integrate multiple business processes including
-          inventory management, billing systems, staff management,
-          reporting and workflow automation.
-        </p>
-
-        <p className="text-[var(--text-muted)] text-lg max-w-3xl mt-6">
-          As a software development company based in Mumbai, we build
-          scalable ERP platforms that allow organizations to streamline
-          their operations and improve productivity. Our systems are
-          designed to handle real world business challenges with
-          flexibility and reliability.
-        </p>
-
-        {/* Services */}
-
-        <div className="mt-24">
-
-          <h2 className="text-3xl font-semibold mb-8">
-            ERP Software Development Services
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-6">
-
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-              <h3 className="font-semibold text-lg mb-2">
-                Custom ERP Development
-              </h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Tailored ERP systems designed specifically for your
-                business processes and operational workflows.
-              </p>
-            </div>
-
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-              <h3 className="font-semibold text-lg mb-2">
-                Inventory Management Systems
-              </h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                ERP solutions that help businesses track products,
-                stock levels and warehouse operations efficiently.
-              </p>
-            </div>
-
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-              <h3 className="font-semibold text-lg mb-2">
-                Billing & Accounting Systems
-              </h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Integrated billing and accounting tools that simplify
-                financial management and reporting.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* ERP Modules */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">ERP Modules We Build</h2>
-          <p className="text-[var(--text-muted)] max-w-3xl mb-8">
-            Our ERP systems are modular - you can start with the modules you need most and add more as your business grows. Here are the core modules we specialize in:
+      <ServicePage>
+        <ServiceHero title="ERP software development company in Mumbai" message={MESSAGE} secondary={['See what it replaces', '#replaces']}>
+          <p>
+            We build one system for your stock, billing, udhaar, staff and fees, shaped around how your business
+            already works. The ERPs we have delivered took 6 to 8 weeks each.
           </p>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Inventory & Warehouse</h3>
-              <p className="text-[var(--text-muted)] text-sm">Real-time stock tracking, purchase orders, warehouse management, low-stock alerts, barcode scanning, and multi-location inventory across branches.</p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">HR & Employee Management</h3>
-              <p className="text-[var(--text-muted)] text-sm">Employee database, attendance tracking, leave management, payroll processing, performance reviews, and document management for HR teams.</p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Billing & Accounting</h3>
-              <p className="text-[var(--text-muted)] text-sm">Invoice generation, GST-compliant billing, expense tracking, profit/loss reports, payment reminders, and integration with Tally and other accounting tools.</p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">CRM & Sales</h3>
-              <p className="text-[var(--text-muted)] text-sm">Lead tracking, deal pipeline management, customer communication history, automated follow-ups, and sales forecasting dashboards.</p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Project Management</h3>
-              <p className="text-[var(--text-muted)] text-sm">Task assignment, milestone tracking, time logs, resource allocation, and project-based billing for service companies and agencies.</p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Reports & Analytics</h3>
-              <p className="text-[var(--text-muted)] text-sm">Custom dashboards, automated report generation, KPI tracking, data visualization, and export to PDF/Excel for management review.</p>
-            </div>
-          </div>
+        </ServiceHero>
+
+        <div className="mt-12 md:mt-16">
+          <WorkStage prompt="What do you run?" items={WORK} />
         </div>
 
-        {/* Industries - Expanded */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-8">Industries We Serve</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Schools & Educational Institutes</h3>
-              <p className="text-[var(--text-muted)] text-sm">Student management, fee collection, attendance, timetable scheduling, exam results, and parent communication portals for schools and coaching classes.</p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Retail & Distribution</h3>
-              <p className="text-[var(--text-muted)] text-sm">Point of sale, multi-store inventory sync, supplier management, purchase orders, and sales reporting. Pair with our <a href="/ecommerce-website-development-mumbai" className="text-[var(--text-primary)] underline">ecommerce development</a> for online selling.</p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Healthcare & Clinics</h3>
-              <p className="text-[var(--text-muted)] text-sm">Patient records, appointment scheduling, billing, prescription management, and lab report tracking for hospitals, clinics, and diagnostic centers.</p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Manufacturing</h3>
-              <p className="text-[var(--text-muted)] text-sm">Production planning, raw material tracking, quality control, machine maintenance scheduling, and output reporting for manufacturing units.</p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Real Estate</h3>
-              <p className="text-[var(--text-muted)] text-sm">Property listings, lead management, site visit scheduling, booking management, payment tracking, and customer communication for builders and brokers.</p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Service Companies</h3>
-              <p className="text-[var(--text-muted)] text-sm">Client management, project tracking, time billing, resource allocation, and financial reporting for IT firms, consultancies, and agencies.</p>
-            </div>
-          </div>
-        </div>
+        <Section id="replaces" side title="From the notebook to one system" intro="You already have an ERP. It is spread over diaries, bill books and Excel files. This is what each one becomes. Every item here is running in a system we built.">
+          <DetailRows items={REPLACES} />
+        </Section>
 
-        {/* Related Services */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">Explore Our Other Services</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            <a href="/custom-software-development-mumbai" className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 hover:border-[var(--border-hover)] transition-colors">
-              <h3 className="font-semibold mb-2">Custom Software</h3>
-              <p className="text-[var(--text-muted)] text-sm">Bespoke business tools, APIs, and automation platforms for specific workflows.</p>
-            </a>
-            <a href="/website-development-company-mumbai" className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 hover:border-[var(--border-hover)] transition-colors">
-              <h3 className="font-semibold mb-2">Website Development</h3>
-              <p className="text-[var(--text-muted)] text-sm">Professional business websites and web applications in Mumbai.</p>
-            </a>
-            <a href="/whatsapp-automation" className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 hover:border-[var(--border-hover)] transition-colors">
-              <h3 className="font-semibold mb-2">WhatsApp Automation</h3>
-              <p className="text-[var(--text-muted)] text-sm">Integrate WhatsApp notifications into your ERP for automated alerts and updates.</p>
-            </a>
-          </div>
-          <p className="text-[var(--text-muted)] mt-6 text-sm">
-            Learn more about ERP systems in our detailed guide: <a href="/blog/why-startups-need-custom-erp-software" className="text-[var(--text-primary)] underline">Custom ERP vs Tally for growing businesses</a>.
+        <Section title="How we build it">
+          <Steps items={STEPS} />
+        </Section>
+
+        <Section title="What it costs" intro="Two shops never need the same ERP, so we do not print one price. You get a fixed quote after one requirement call.">
+          <PriceRows items={COST} />
+          <p className="mt-5 max-w-[62ch] text-[16px] leading-relaxed text-[var(--text-secondary)]">
+            The number of parts, the kinds of users, old data and connections to other tools change the price. See{' '}
+            <TextLink to="/website-development-cost-mumbai">all our prices</TextLink>.
           </p>
-        </div>
+        </Section>
 
-        <ServiceProof
-          slugs={['zevika', 'stms', 'dreamers-classes']}
-          heading="ERP systems we have delivered"
-          intro="Inventory, trading and institute management systems built for real businesses in 6 weeks each."
+        <Section title="What owners say after switching">
+          <Quotes
+            items={[
+              { quote: 'We can generate tax invoices in seconds, monitor our batch compound margins, and follow up on customer udhaar effortlessly.', by: 'Founder, Zevika Fragrances', color: '#D6DEF5', ink: '#15203F' },
+              { quote: 'Managing our classes used to be a lot of work, but now keeping track of attendance, fees, and new admissions is just easy and saves us so much time.', by: 'Founder, MindSeeds Tutorials', color: '#20264D', ink: '#F3F5FF' },
+            ]}
+          />
+        </Section>
+
+        <Section title="Four questions before you buy any ERP" intro="Ask these to every ERP software company in Mumbai you speak to, including us.">
+          <BuyerQuestions items={QUESTIONS} />
+        </Section>
+
+        <Section side title="Common questions">
+          <Faq items={FAQS} />
+          <p className="mt-6 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+            Read more: <TextLink to="/inventory-billing-software-development">inventory and billing software</TextLink>,{' '}
+            <TextLink to="/job-work-management-software">job work software</TextLink>,{' '}
+            <TextLink to="/custom-software-development-mumbai">custom software development</TextLink> and{' '}
+            <TextLink to="/blog/why-startups-need-custom-erp-software">custom ERP or Tally</TextLink>. Page checked on{' '}
+            <time dateTime={UPDATED}>28 December 2026</time>.
+          </p>
+        </Section>
+
+        <ClosingCta
+          title="Show us your registers"
+          text="Send a photo of the diary, bill book or Excel sheet that causes the most trouble. We will tell you what a system could do with it."
+          message={MESSAGE}
         />
-        <p className="text-[var(--text-muted)] mt-6 text-sm">
-          By business type: <a href="/inventory-billing-software-development" className="text-[var(--text-primary)] underline">inventory and billing software for retail and wholesale</a> · <a href="/job-work-management-software" className="text-[var(--text-primary)] underline">job work and stock tracking software</a>.
-        </p>
-
-        {/* FAQ - Expanded */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-8">Frequently Asked Questions</h2>
-          <div className="space-y-8">
-            <div>
-              <h3 className="font-semibold text-lg">What is ERP software?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                ERP (Enterprise Resource Planning) software is a unified platform that integrates all core business operations - inventory, finance, HR, sales, and operations - into a single system. Instead of using separate tools for each department, an ERP system provides a centralized dashboard where all data flows together, enabling better decision-making and operational efficiency.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">How long does ERP development take?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                ERP development timelines depend on the number of modules, integrations, and complexity. A basic ERP with 2 to 3 modules (e.g., inventory + billing) can be delivered in 6 to 10 weeks. A comprehensive multi-module ERP with role-based access, reporting dashboards, and third-party integrations typically takes 3 to 6 months. We deliver in iterative phases so you can start using early modules while development continues.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">How much does custom ERP software cost in Mumbai?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                Custom ERP costs vary based on scope and complexity. We quote ERP projects after a requirement call, because the price depends on the number of modules, user roles, integrations and deployment needs. You get a fixed, milestone-based quote before work starts. See our <a href="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">pricing guide</a> for our other prices.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">Can ERP systems be customized after deployment?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                Yes. Our ERP solutions are built with modular architecture specifically to allow future customization. You can add new modules, modify existing workflows, create new reports, and integrate additional third-party services at any time. This is one of the biggest advantages of custom ERP over off-the-shelf solutions like Zoho or SAP.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">Do you provide training and ongoing support?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                Absolutely. Every ERP project includes comprehensive training sessions for your team, detailed user documentation, and a 30-day post-launch warranty. We also offer annual maintenance contracts that cover bug fixes, performance optimization, new feature development, and priority technical support.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Local SEO */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">ERP Development Services Across Mumbai</h2>
-          <p className="text-[var(--text-muted)] max-w-3xl">
-            We build ERP systems for businesses all over Mumbai, and for clients across India. We work with businesses of all sizes - from small retail shops needing basic inventory management to large enterprises requiring comprehensive multi-department ERP platforms.
-          </p>
-        </div>
-
-        {/* CTA */}
-        <div className="mt-24 text-center">
-          <h2 className="text-3xl font-semibold mb-4">
-            Build a Custom ERP System for Your Business
-          </h2>
-          <p className="text-[var(--text-muted)] mb-6 max-w-xl mx-auto">
-            Streamline your operations with a custom-built ERP platform. Contact CH Digital Solutions for a free consultation and discover how we can transform your business processes.
-          </p>
-          <Link
-            to="/#contact"
-            className="px-8 py-3.5 bg-[var(--cta-bg)] text-[var(--cta-text)] rounded-full font-semibold text-sm sm:text-base cursor-pointer hover:bg-[var(--cta-hover)] transition-all active:scale-[0.98] inline-flex items-center justify-center"
-          >
-            Get a Free Quote
-          </Link>
-        </div>
-      </div>
-      <Footer />
-    </div>
-  </>
-  );
-};
-
-export default ERPSoftwareDevelopmentMumbai;
+      </ServicePage>
+    </>
+  )
+}

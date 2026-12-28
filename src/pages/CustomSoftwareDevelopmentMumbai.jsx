@@ -1,22 +1,63 @@
 import { Link } from "react-router-dom";
-import Navbar from "../components/home/Navbar";
-import Footer from "../components/home/Footer";
 import SEO from "../components/SEO";
-import ServiceProof from "../components/ServiceProof";
 import GoogleReviews from "../components/GoogleReviews";
+import WorkStage from "../components/service/WorkStage";
+import {
+  ClosingCta, DetailRows, Faq, PriceRows, Section, ServiceHero, ServicePage, Steps, TextLink,
+} from "../components/service/ServiceBlocks";
+import { serviceSchema } from "../components/service/schema";
 
 // Pillar page for "software development company in mumbai" (brief:
 // seo/briefs/software-development-company-mumbai.md). Every claim here must be
 // backed by a delivered project, the Terms page or an owner-confirmed fact.
+const PATH = "/custom-software-development-mumbai";
+const UPDATED = "2026-12-28";
+const MESSAGE = "Hi, I need software for my business. My business is: ";
 
+const WORK = [
+  {
+    tab: "Trading and job work", client: "STMS", color: "#E8641B", time: "6 weeks", to: "/project/stms",
+    desktop: "stms", alt: "STMS dashboard showing raw, cleaned, distributed and pending stock in kilograms",
+    text: "Super Imli Traders ran on pen and paper. Now raw stock, work given out, returns and worker payments are tracked in one system.",
+  },
+  {
+    tab: "Coaching institute", client: "MindSeeds Tutorials", color: "#20264D", time: "8 weeks", to: "/project/mindseeds-tutorials",
+    desktop: "mindseeds", phone: "mindseeds", alt: "MindSeeds dashboard showing students by branch and the daily attendance summary",
+    text: "One system for several branches: attendance, fee instalments, staff records and new admission enquiries.",
+  },
+  {
+    tab: "Service bookings", client: "Glamique by ST", color: "#CDB9A6", time: "4 weeks", to: "/project/glamique-by-st",
+    desktop: "glamique", phone: "glamique", alt: "Glamique by ST at-home beauty website home page with a Book a Service button",
+    text: "Clients find a treatment, choose a date and time and request a home visit online.",
+  },
+  {
+    tab: "Online store", client: "Zevika E-Commerce", color: "#5C0F24", time: "5 weeks", to: "/project/zevika-ecommerce",
+    desktop: "zevika", phone: "zevika", alt: "Zevika Fragrances online store home page showing its perfume range",
+    text: "A perfume store with WhatsApp login, coupons and Razorpay payments, built after we delivered the same client’s billing system.",
+  },
+];
 
-const FACTS = [
-  ["Office", "Mumbai · you can visit us to plan your project"],
-  ["Founded", "October 2025"],
-  ["Delivered", "9 client projects, plus our own products"],
-  ["Typical price", "₹40,000 – ₹60,000 for custom software"],
-  ["Typical timeline", "4 weeks (websites) to 6 – 8 weeks (systems, ERPs)"],
-  ["Ownership", "You own the source code and data after final payment"],
+const SERVICE_LINKS = {
+  "/erp-software-development-mumbai": "See ERP software",
+  "/salon-booking-website-development": "See booking websites",
+  "/website-for-coaching-classes": "See websites for coaching classes",
+  "/project/stms": "See the STMS project",
+  "/ecommerce-website-development-mumbai": "See online stores",
+  "/whatsapp-automation": "See WhatsApp automation",
+};
+
+const PRICES = [
+  ["Custom software or web application", "Dashboards, booking systems, internal tools and portals.", "₹40,000 – ₹60,000", "6 – 8 weeks"],
+  ["ERP system", "Stock, billing, staff, fees or operations in one system.", "Quoted for you", "6 – 8 weeks"],
+  ["Mobile app", "Android and iOS apps, priced once we agree on the screens.", "Quoted for you", "Agreed in the quote"],
+  ["Custom online store", "Your own design, catalogue, payments and orders.", "From ₹30,000", "4 – 5 weeks"],
+  ["Business website", "Your services, photos, location and an enquiry button.", "₹10,000 – ₹15,000", "About 4 weeks"],
+];
+
+const PRODUCTS = [
+  ["ClassControl", "https://classcontrol.online/", "Management software for coaching institutes: students, batches, attendance and fees."],
+  ["Outvia", "https://outvia.in/", "WhatsApp for teams: shared inbox, chatbots, broadcasts, billing and APIs."],
+  ["Nexamify", "https://nexamify.onrender.com/", "CBT-style practice tests for NEET, JEE and competitive exams."],
 ];
 
 const SERVICES = [
@@ -25,7 +66,7 @@ const SERVICES = [
   ["Institute management systems", "Admissions, batches, attendance and fee instalments for coaching institutes.", "MindSeeds Tutorials, Dreamers Classes", "/website-for-coaching-classes"],
   ["Dashboards and reports", "Live numbers for owners: sales, dues, stock and staff in one screen.", "STMS", "/project/stms"],
   ["E-commerce and online payments", "Online stores with catalogue, cart and Razorpay payments.", "BloomTale, Zevika E-Commerce", "/ecommerce-website-development-mumbai"],
-  ["WhatsApp and AI automation", "Auto-replies, reminders and broadcasts connected to your system.", "Built on our own platform, Outvia", "/whatsapp-automation"],
+  ["WhatsApp and AI automation", "Auto-replies, reminders and broadcasts connected to your system.", "our own platform, Outvia", "/whatsapp-automation"],
 ];
 
 const INDUSTRIES = [
@@ -38,10 +79,10 @@ const INDUSTRIES = [
 ];
 
 const STEPS = [
-  ["1. Requirement call", "We learn how your business works today: who does what, where the data lives, what slows you down. We then cut the first version down to what you need now."],
-  ["2. Fixed quote and timeline", "You get a written scope, price and delivery date before any work starts. No hourly billing surprises."],
-  ["3. Build with weekly demos", "You see working screens every week and give feedback while changes are still cheap."],
-  ["4. Launch, training and support", "We deploy, train your staff and fix any bugs from our work free for 30 days after launch, as stated in our terms. Ongoing maintenance is quoted separately."],
+  ["Requirement call", "We learn how your business works today: who does what, where the data lives, what slows you down. We then cut the first version down to what you need now."],
+  ["Fixed quote", "You get a written scope, price and delivery date before any work starts. No hourly billing surprises."],
+  ["Weekly demos", "You see working screens every week and give feedback while changes are still cheap."],
+  ["Launch and training", "We deploy, train your staff and fix any bugs from our work free for 30 days after launch, as stated in our terms. Ongoing maintenance is quoted separately."],
 ];
 
 const CHOOSE = [
@@ -65,291 +106,108 @@ const FAQS = [
   ["Should I build custom software or buy a ready-made tool?", "Buy ready-made if a tool already fits how you work. Build custom when your process is specific, when you are paying for many tools that don't talk to each other, or when spreadsheets have become the bottleneck."],
 ];
 
-// Change both when the page content is updated.
-const UPDATED = "2026-12-21";
-const UPDATED_LABEL = "21 December 2026";
+export default function CustomSoftwareDevelopmentMumbai() {
+  return (
+    <>
+      <SEO
+        title="Custom Software Development Company in Mumbai | CH Digital"
+        description="Software development company in Mumbai building custom software, ERPs and web apps, typically ₹40,000 – ₹60,000. See 9 delivered projects. Get a quote."
+        canonicalPath={PATH}
+        schema={serviceSchema({
+          path: PATH,
+          name: "Custom Software Development Company in Mumbai",
+          serviceType: "Custom Software Development",
+          description: "Custom software, ERP and web application development for Mumbai businesses, typically ₹40,000 – ₹60,000 per project, delivered in 4 – 8 weeks.",
+          updated: UPDATED,
+          faqs: FAQS,
+        })}
+        breadcrumbs={[{ name: "Home", path: "/" }, { name: "Custom Software Development Mumbai", path: PATH }]}
+      />
+      <ServicePage>
+        <ServiceHero title="Custom software development company in Mumbai" message={MESSAGE} secondary={["See prices", "#prices"]}>
+          <p>
+            CH Digital Solutions is a software development company in Mumbai. We build custom software, ERP systems and
+            web applications for small businesses, institutes and growing brands. We have delivered 9 client projects.
+          </p>
+        </ServiceHero>
 
-const customSoftwareSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "https://chdigitalsolutions.in/custom-software-development-mumbai#webpage",
-      "url": "https://chdigitalsolutions.in/custom-software-development-mumbai",
-      "name": "Custom Software Development Company in Mumbai",
-      "dateModified": UPDATED,
-      "publisher": { "@id": "https://chdigitalsolutions.in/#organization" }
-    },
-    {
-      "@type": "Service",
-      "name": "Custom Software Development in Mumbai",
-      "serviceType": "Custom Software Development",
-      "provider": { "@id": "https://chdigitalsolutions.in/#organization" },
-      "areaServed": { "@type": "City", "name": "Mumbai" },
-      "description": "Custom software, ERP and web application development for Mumbai businesses, typically ₹40,000 – ₹60,000 per project, delivered in 4 – 8 weeks."
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": FAQS.map(([q, a]) => ({
-        "@type": "Question",
-        "name": q,
-        "acceptedAnswer": { "@type": "Answer", "text": a }
-      }))
-    }
-  ]
-};
+        <div className="mt-12 md:mt-16">
+          <WorkStage prompt="What do you run?" items={WORK} />
+        </div>
 
-const card = "bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl";
+        <Section side title="Software we build for Mumbai businesses" intro="We have already delivered every type of software listed here, so you can see a working example before you order yours.">
+          <DetailRows
+            items={SERVICES.map(([name, text, proof, to]) => [
+              name,
+              <>{text} Example: {proof}. <TextLink to={to}>{SERVICE_LINKS[to]}</TextLink></>,
+            ])}
+          />
+        </Section>
 
-const CustomSoftwareDevelopmentMumbai = () => {
-    return (
-        <>
-            <SEO
-                title="Custom Software Development Company in Mumbai | CH Digital"
-                description="Software development company in Mumbai building custom software, ERPs and web apps, typically ₹40,000 – ₹60,000. See 9 delivered projects. Get a quote."
-                canonicalPath="/custom-software-development-mumbai"
-                schema={customSoftwareSchema}
-                breadcrumbs={[
-                  { name: "Home", path: "/" },
-                  { name: "Custom Software Development Mumbai", path: "/custom-software-development-mumbai" }
-                ]}
-            />
-            <div className="bg-[var(--bg-primary)] text-[var(--text-primary)] min-h-screen">
-                <Navbar />
+        <Section id="prices" title="What software development costs in Mumbai" intro="These are our own prices as a software development company in Mumbai. Most projects land in these ranges, and yours is fixed in writing before work starts.">
+          <PriceRows items={PRICES} />
+          <p className="mt-5 max-w-[66ch] text-[16px] leading-relaxed text-[var(--text-secondary)]">
+            Four things change the price: how many modules you need, how many kinds of users log in, connections such as
+            payments or WhatsApp, and how much old Excel data has to be cleaned and moved. Maintenance is quoted
+            separately. See the full <TextLink to="/website-development-cost-mumbai">pricing guide</TextLink>.
+          </p>
+        </Section>
 
-            <div className="max-w-6xl mx-auto px-6 pt-40 pb-24">
+        <Section title="How we work">
+          <Steps items={STEPS} />
+        </Section>
 
-                <h1 className="text-4xl sm:text-5xl font-semibold mb-3 leading-tight">
-                    Custom Software Development Company in Mumbai
-                </h1>
-                <p className="text-sm text-[var(--text-muted)]">
-                    CH Digital Solutions, Mumbai · Updated <time dateTime={UPDATED}>{UPDATED_LABEL}</time>
-                </p>
+        <Section side title="How to choose a software development company in Mumbai" intro="Ask any company you are considering these six questions. Here are our answers.">
+          <DetailRows items={CHOOSE} />
+        </Section>
 
-                <p className="text-[var(--text-secondary)] text-lg max-w-3xl mt-6">
-                    CH Digital Solutions is a software development company in Mumbai. We build
-                    custom software, ERP systems and web applications for small businesses, institutes and growing
-                    brands. We have delivered 9 client projects, from retail ERPs to coaching institute systems, and
-                    most custom software projects with us cost ₹40,000 – ₹60,000.
-                </p>
+        <Section side title="Industries we have built software for" intro="We list only industries where we have a delivered project you can look at.">
+          <DetailRows
+            items={INDUSTRIES.map(([name, text, slug, client, page, pageLabel]) => [
+              name,
+              <>
+                {text}
+                <span className="mt-1 flex flex-wrap gap-x-5">
+                  <Link to={page} className="inline-flex min-h-11 items-center font-medium text-[var(--text-primary)] underline underline-offset-4 md:min-h-8">{pageLabel}</Link>
+                  <Link to={`/project/${slug}`} className="inline-flex min-h-11 items-center underline underline-offset-4 md:min-h-8">{client} case study</Link>
+                </span>
+              </>,
+            ])}
+          />
+        </Section>
 
-                {/* Quick facts */}
-                <dl className={`${card} mt-10 grid sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 divide-[var(--border-color)]`}>
-                    {FACTS.map(([k, v]) => (
-                        <div key={k} className="p-5">
-                            <dt className="text-[12px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">{k}</dt>
-                            <dd className="mt-1 font-medium">{v}</dd>
-                        </div>
-                    ))}
-                </dl>
+        <GoogleReviews ids={["saif", "meet"]} className="mt-24 md:mt-32" />
 
-                {/* Services */}
-                <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-4">Software we build for Mumbai businesses</h2>
-                    <p className="text-[var(--text-muted)] max-w-3xl mb-8">
-                        Every type of software below is something we have already delivered, so you can see a working
-                        example before you commission yours.
-                    </p>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {SERVICES.map(([name, text, proof, to]) => (
-                            <Link key={name} to={to} className={`${card} p-6 hover:border-[var(--border-hover)] transition-colors`}>
-                                <h3 className="font-semibold mb-2">{name}</h3>
-                                <p className="text-[var(--text-muted)] text-sm">{text}</p>
-                                <p className="mt-3 text-[12px] font-semibold text-[var(--text-secondary)]">Built for: {proof}</p>
-                            </Link>
-                        ))}
-                    </div>
-                </div>
+        <Section side title="Software we build and run ourselves" intro="We also operate our own products, so we know what it takes to keep software running long after launch.">
+          <DetailRows
+            items={PRODUCTS.map(([name, href, text]) => [
+              name,
+              <>{text} <a href={href} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center font-medium text-[var(--text-primary)] underline underline-offset-4 md:min-h-8">Visit {name}</a></>,
+            ])}
+          />
+          <p className="mt-6 max-w-[64ch] text-[16px] leading-relaxed text-[var(--text-secondary)]">
+            Our projects use React and Tailwind CSS on the front end, Node.js and Express on the back end, MongoDB for
+            data and Razorpay for payments. One well-tested stack keeps your software easy to maintain.
+          </p>
+        </Section>
 
-                {/* Industries: proven only */}
-                <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-4">Industries we have built software for</h2>
-                    <p className="text-[var(--text-muted)] max-w-3xl mb-8">
-                        We list only industries where we have a delivered project you can look at.
-                    </p>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {INDUSTRIES.map(([name, text, slug, client, page, pageLabel]) => (
-                            <div key={name} className={`${card} p-6`}>
-                                <h3 className="font-semibold mb-2">{name}</h3>
-                                <p className="text-[var(--text-muted)] text-sm">{text}</p>
-                                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
-                                    <Link to={page} className="inline-block py-1.5 underline underline-offset-4">{pageLabel}</Link>
-                                    <Link to={`/project/${slug}`} className="inline-block py-1.5 text-[var(--text-muted)] underline underline-offset-4">{client} case study</Link>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+        <Section side title="Frequently asked questions">
+          <Faq items={FAQS} />
+          <p className="mt-6 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+            Related: <TextLink to="/erp-software-development-mumbai">ERP software development</TextLink>,{" "}
+            <TextLink to="/website-development-company-mumbai">website development</TextLink>,{" "}
+            <TextLink to="/whatsapp-automation">WhatsApp automation</TextLink>,{" "}
+            <TextLink to="/about">about us</TextLink> and <TextLink to="/terms">terms</TextLink>. Page checked on{" "}
+            <time dateTime={UPDATED}>28 December 2026</time>.
+          </p>
+        </Section>
 
-                {/* Process */}
-                <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-8">How we work</h2>
-                    <div className="grid md:grid-cols-2 gap-6">
-                        {STEPS.map(([name, text]) => (
-                            <div key={name} className={`${card} p-6`}>
-                                <h3 className="font-semibold mb-2">{name}</h3>
-                                <p className="text-[var(--text-muted)] text-sm">{text}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Cost */}
-                <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-4">What software development costs in Mumbai</h2>
-                    <p className="text-[var(--text-muted)] max-w-3xl mb-6">
-                        These are our own prices as a software development company in Mumbai. Every project is quoted
-                        on its requirements; most land in these ranges.
-                    </p>
-                    <div className={`${card} overflow-x-auto`}>
-                        <table className="w-full text-left text-sm sm:text-base">
-                            <thead>
-                                <tr className="border-b border-[var(--border-color)]">
-                                    <th className="p-4 font-semibold">Project</th>
-                                    <th className="p-4 font-semibold whitespace-nowrap">Price</th>
-                                    <th className="p-4 font-semibold whitespace-nowrap">Typical timeline</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {[
-                                    ["Custom software / web application", "₹40,000 – ₹60,000", "6 – 8 weeks"],
-                                    ["ERP system", "Quoted on requirements", "6 – 8 weeks"],
-                                    ["Mobile app", "Quoted on requirements", "Agreed in the quote"],
-                                    ["Business website", "₹10,000 – ₹15,000", "About 4 weeks"],
-                                    ["Custom e-commerce store", "From ₹30,000", "4 – 5 weeks"],
-                                ].map(([a, b, c]) => (
-                                    <tr key={a} className="border-b border-[var(--border-color)] last:border-0">
-                                        <td className="p-4">{a}</td>
-                                        <td className="p-4 whitespace-nowrap">{b}</td>
-                                        <td className="p-4 whitespace-nowrap">{c}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                    <h3 className="font-semibold mt-8 mb-3">What changes the price</h3>
-                    <ul className="space-y-2 text-[var(--text-muted)] max-w-3xl">
-                        <li>• <strong className="text-[var(--text-primary)]">Number of modules:</strong> billing only, or billing plus stock, staff and reports.</li>
-                        <li>• <strong className="text-[var(--text-primary)]">User roles:</strong> owner, staff and customer logins each need their own screens and permissions.</li>
-                        <li>• <strong className="text-[var(--text-primary)]">Integrations:</strong> payments, WhatsApp or existing tools add setup and testing.</li>
-                        <li>• <strong className="text-[var(--text-primary)]">Existing data:</strong> moving years of Excel records takes cleaning and checking.</li>
-                    </ul>
-                    <p className="text-[var(--text-muted)] mt-4">
-                        All our prices are on the <Link to="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">pricing guide</Link>. Maintenance is quoted separately.
-                    </p>
-                </div>
-
-                {/* How to choose */}
-                <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-4">How to choose a software development company in Mumbai</h2>
-                    <p className="text-[var(--text-muted)] max-w-3xl mb-8">
-                        Ask any company you are considering these six questions. Here are our answers.
-                    </p>
-                    <ol className="grid md:grid-cols-2 gap-6">
-                        {CHOOSE.map(([q, a], i) => (
-                            <li key={q} className={`${card} p-6`}>
-                                <h3 className="font-semibold mb-2">{i + 1}. {q}</h3>
-                                <p className="text-[var(--text-muted)] text-sm">{a}</p>
-                            </li>
-                        ))}
-                    </ol>
-                </div>
-
-                <ServiceProof
-                    slugs={['stms', 'zevika', 'glamique-by-st']}
-                    heading="Custom software we have built"
-                    intro="Real systems running for Mumbai businesses, with the time each one took to deliver."
-                />
-
-                <GoogleReviews ids={['saif', 'meet']} />
-
-                {/* Own products */}
-                <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-4">Software we build and run ourselves</h2>
-                    <p className="text-[var(--text-muted)] max-w-3xl mb-8">
-                        Besides client projects, we build and operate our own products. That means we maintain software
-                        long after launch, not just deliver it.
-                    </p>
-                    <div className="grid md:grid-cols-3 gap-6">
-                        {[
-                            ["ClassControl", "https://classcontrol.online/", "Management software for coaching institutes: students, batches, attendance and fees."],
-                            ["Outvia", "https://outvia.tech/", "WhatsApp for teams: shared inbox, chatbots, broadcasts, billing and APIs."],
-                            ["Nexamify", "https://nexamify.onrender.com/", "CBT-style practice tests for NEET, JEE and competitive exams."],
-                        ].map(([name, href, text]) => (
-                            <a key={name} href={href} target="_blank" rel="noopener" className={`${card} p-6 hover:border-[var(--border-hover)] transition-colors`}>
-                                <h3 className="font-semibold mb-2">{name}</h3>
-                                <p className="text-[var(--text-muted)] text-sm">{text}</p>
-                            </a>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Technologies: real stack only */}
-                <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-4">Technologies we use</h2>
-                    <p className="text-[var(--text-muted)] max-w-3xl">
-                        Our delivered projects are built with <strong className="text-[var(--text-primary)]">React</strong> and{" "}
-                        <strong className="text-[var(--text-primary)]">Tailwind CSS</strong> on the front end,{" "}
-                        <strong className="text-[var(--text-primary)]">Node.js and Express</strong> REST APIs on the back end,{" "}
-                        <strong className="text-[var(--text-primary)]">MongoDB</strong> for data, Chart.js for dashboards and{" "}
-                        <strong className="text-[var(--text-primary)]">Razorpay</strong> for online payments. It is one well-tested
-                        stack, which keeps projects fast to build and easy to maintain.
-                    </p>
-                </div>
-
-                {/* FAQ */}
-                <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-8">Frequently asked questions</h2>
-                    <div className="space-y-8">
-                        {FAQS.map(([q, a]) => (
-                            <div key={q}>
-                                <h3 className="font-semibold text-lg">{q}</h3>
-                                <p className="text-[var(--text-muted)] mt-2">{a}</p>
-                            </div>
-                        ))}
-                    </div>
-                    <p className="text-[var(--text-muted)] mt-8 text-sm">
-                        More: <Link to="/terms" className="underline">terms and conditions</Link> ·{" "}
-                        <Link to="/software-company-agripada-byculla" className="underline">visit our office</Link> ·{" "}
-                        <Link to="/about" className="underline">about us</Link>
-                    </p>
-                </div>
-
-                {/* Related services */}
-                <div className="mt-24">
-                    <h2 className="text-3xl font-semibold mb-6">Related services</h2>
-                    <div className="grid md:grid-cols-3 gap-6">
-                        {[
-                            ["ERP software development", "/erp-software-development-mumbai", "Inventory, billing, staff and reports in one system."],
-                            ["Website development", "/website-development-company-mumbai", "Business websites from ₹10,000, delivered in about 4 weeks."],
-                            ["WhatsApp automation", "/whatsapp-automation", "Auto-replies, chatbots and broadcasts set up for you."],
-                        ].map(([name, to, text]) => (
-                            <Link key={name} to={to} className={`${card} p-6 hover:border-[var(--border-hover)] transition-colors`}>
-                                <h3 className="font-semibold mb-2">{name}</h3>
-                                <p className="text-[var(--text-muted)] text-sm">{text}</p>
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-
-                {/* CTA */}
-                <div className="mt-24 text-center">
-                    <h2 className="text-3xl font-semibold mb-4">Get a fixed quote for your software</h2>
-                    <p className="text-[var(--text-muted)] mb-6 max-w-xl mx-auto">
-                        Tell us what slows your business down. We will reply with a scope, a fixed price and a delivery date.
-                    </p>
-                    <Link
-                        to="/#contact"
-                        className="px-8 py-3.5 bg-[var(--cta-bg)] text-[var(--cta-text)] rounded-full font-semibold text-sm sm:text-base hover:bg-[var(--cta-hover)] transition-all inline-flex items-center justify-center"
-                    >
-                        Get a Free Quote
-                    </Link>
-                </div>
-            </div>
-            <Footer />
-            </div>
-        </>
-    );
-};
-
-export default CustomSoftwareDevelopmentMumbai;
+        <ClosingCta
+          title="Get a fixed quote for your software"
+          text="Tell us what slows your business down. We will reply with a scope, a fixed price and a delivery date."
+          message={MESSAGE}
+        />
+      </ServicePage>
+    </>
+  );
+}

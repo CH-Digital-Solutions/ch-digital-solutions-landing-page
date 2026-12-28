@@ -1,0 +1,97 @@
+/* The stage takes the colour of the client's own brand. */
+.work-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 4 / 3.7;
+}
+
+.work-stage__desktop {
+  position: absolute;
+  top: 9%;
+  left: 6%;
+  width: 150%;
+  max-width: none;
+  height: auto;
+  border-radius: 10px;
+}
+
+.work-stage__phone {
+  position: absolute;
+  right: 6%;
+  bottom: -12%;
+  width: 34%;
+  height: auto;
+  border-radius: 16px;
+  border: 5px solid #121110;
+}
+
+/* Projects that live on the phone get one large phone instead. */
+.work-stage__phone--solo {
+  right: auto;
+  bottom: auto;
+  top: 9%;
+  left: 50%;
+  width: 62%;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 768px) {
+  .work-stage {
+    aspect-ratio: 1152 / 500;
+  }
+
+  .work-stage__desktop {
+    top: 10%;
+    left: 5%;
+    width: 78%;
+  }
+
+  .work-stage__phone {
+    right: 6%;
+    top: 20%;
+    bottom: auto;
+    width: 21%;
+    border-width: 7px;
+    border-radius: 24px;
+  }
+
+  .work-stage__phone--solo {
+    top: 10%;
+    left: 50%;
+    right: auto;
+    width: 34%;
+  }
+}
+
+/* A desktop system without a phone screen sits in the middle. */
+@media (min-width: 768px) {
+  .work-stage__desktop--solo {
+    left: 9%;
+    width: 82%;
+  }
+}
+
+/* Plays only when a visitor picks another tab, never on page load. */
+@keyframes stage-phone-in {
+  from { transform: translateY(28px); opacity: 0; }
+}
+
+@keyframes stage-desktop-in {
+  from { opacity: 0; }
+}
+
+.work-stage--switched .work-stage__desktop {
+  animation: stage-desktop-in 0.35s ease-out;
+}
+
+.work-stage--switched .work-stage__phone:not(.work-stage__phone--solo) {
+  animation: stage-phone-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-stage--switched .work-stage__desktop,
+  .work-stage--switched .work-stage__phone {
+    animation: none !important;
+  }
+}

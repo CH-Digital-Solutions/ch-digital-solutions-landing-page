@@ -1,374 +1,194 @@
-import { Link } from "react-router-dom";
-import Navbar from "../components/home/Navbar";
-import Footer from "../components/home/Footer";
-import GlassCard from "../components/ui/GlassCard";
-import SEO from "../components/SEO";
-import ServiceProof from "../components/ServiceProof";
+import SEO from '../components/SEO'
+import WorkStage from '../components/service/WorkStage'
+import {
+  BuyerQuestions, ClosingCta, DetailRows, Faq, PriceRows, Quotes, Section, ServiceHero, ServicePage, Steps, TextLink,
+} from '../components/service/ServiceBlocks'
+import { serviceSchema } from '../components/service/schema'
+import { GOOGLE_REVIEWS_URL } from '../components/service/contact'
 
-const websiteDevSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Service",
-      "name": "Website Development Services in Mumbai",
-      "serviceType": "Website Development",
-      "provider": { "@id": "https://chdigitalsolutions.in/#organization" },
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Mumbai"
-      },
-      "description": "CH Digital Solutions provides modern web design and high-performance custom website development services in Mumbai using React, MERN stack, Node, and Python."
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How much does website development cost in Mumbai?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Website development cost in Mumbai varies based on the type of website, number of pages, features, and integrations required. At CH Digital Solutions a basic business website costs ₹10,000 – ₹15,000. An online store starts at ₹3,000 per month, or ₹30,000 for a custom e-commerce website, and custom web applications typically cost ₹40,000 – ₹60,000. Maintenance is quoted separately."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does it take to build a website?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Most business websites take between 2 to 6 weeks to complete. A simple landing page can be delivered in 1 to 2 weeks. Complex web applications and ecommerce stores may take 6 to 12 weeks."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you build custom business software?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, custom software development is one of our core specializations. We build tailored business systems including CRM platforms, inventory management tools, employee management systems, and workflow automation software."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Will my website be mobile responsive?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Every website we build is fully responsive and optimized for all screen sizes - mobile phones, tablets, laptops, and desktop monitors. With over 70% of web traffic in India coming from mobile devices, mobile-first design is a fundamental requirement in our development process."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you provide website maintenance and support?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Every project comes with a 30-day post-launch warranty that covers bug fixes and minor adjustments. We also offer ongoing maintenance packages that include security updates, content changes, performance monitoring, and technical support."
-          }
-        }
-      ]
-    }
-  ]
-};
+// Every claim here must be backed by a delivered project, the Terms page or the
+// pricing page (/website-development-cost-mumbai is the single price source).
+const PATH = '/website-development-company-mumbai'
+const UPDATED = '2026-12-28'
+const MESSAGE = 'Hi, I need a website for my business. My business is: '
 
-const WebsiteDevelopmentMumbai = () => {
+const WORK = [
+  {
+    tab: 'Preschool', client: 'Chhota School', color: '#F3CF6B', time: '4 weeks', to: '/project/chhota-school',
+    desktop: 'chhota-school', phone: 'chhota-school', alt: 'Chhota School preschool website home page with a Book a School Visit button',
+    text: 'Parents had to call or visit just to ask basic questions. Now they read about each class, look at campus photos and book a school visit from the website.',
+  },
+  {
+    tab: 'Coaching classes', client: 'Muntazar Classes', color: '#0B4A3C', time: '4 weeks', to: '/project/muntazar-classes',
+    desktop: 'muntazar', phone: 'muntazar', alt: 'Muntazar Classes coaching institute website home page with a Book Free Demo button',
+    text: 'This Govandi institute has taught since 2008 but had nowhere online to show its results. The website puts toppers, courses and a free demo form in front of parents.',
+  },
+  {
+    tab: 'Beauty services', client: 'Glamique by ST', color: '#CDB9A6', time: '4 weeks', to: '/project/glamique-by-st',
+    desktop: 'glamique', phone: 'glamique', alt: 'Glamique by ST at-home beauty website home page with a Book a Service button',
+    text: 'Clients choose a treatment, pick a date and time and request a home visit, without ten messages back and forth.',
+  },
+  {
+    tab: 'Online store', client: 'Zevika E-Commerce', color: '#5C0F24', time: '5 weeks', to: '/project/zevika-ecommerce',
+    desktop: 'zevika', phone: 'zevika', alt: 'Zevika Fragrances online store home page showing its perfume range',
+    text: 'Orders used to come in by message. Now customers browse the perfumes, log in with a WhatsApp code and pay online through Razorpay.',
+  },
+]
+
+const PRICES = [
+  ['Business website', 'Your services, photos, location and an enquiry button. For shops, clinics, classes, schools and service businesses.', '₹10,000 – ₹15,000', 'About 4 weeks'],
+  ['Online store on a monthly plan', 'Start selling online without a big payment on day one.', 'From ₹3,000 a month', 'Agreed in the quote'],
+  ['Custom online store', 'Your own design, catalogue, online payments and order management.', 'From ₹30,000', '4 – 5 weeks'],
+  ['Web application', 'Logins, dashboards or bookings, where people sign in and see their own data.', '₹40,000 – ₹60,000', '6 – 8 weeks'],
+]
+
+const INCLUDED = [
+  ['Made for the phone first', 'Many of your customers will open the site on a phone, so we design that screen first and the laptop screen after it.'],
+  ['One clear next step', 'Call, WhatsApp, book or buy. Every page leads to the one action that brings you business.'],
+  ['Ready for Google', 'Proper page titles and headings, business details Google can read, and pages light enough to open fast on mobile data.'],
+  ['Design and development together', 'The people who design your site also build it. What you approve is what goes live.'],
+  ['30 days of free fixes', 'If something we built breaks in the first 30 days after launch, we fix it free. It is written in our terms.'],
+  ['It belongs to you', 'After the final payment the website and its code are yours. You can host it anywhere and give it to any developer.'],
+]
+
+const STEPS = [
+  ['Talk', 'Tell us what you sell, who buys it and what you want visitors to do. A phone call is enough, or visit our office.'],
+  ['Fixed quote', 'You get the pages, price and delivery date in writing. Work starts only after you say yes.'],
+  ['Design and build', 'You see the real site every week and tell us what to change while changing it is still easy.'],
+  ['Launch', 'We put the site live, show you how it works and stay on call for fixes.'],
+]
+
+const QUESTIONS = [
+  [
+    'Can I open a website you made, on my own phone?',
+    'Screenshots hide slow pages and broken buttons. Open two or three of their live sites on mobile data, not office Wi-Fi, and try to send an enquiry.',
+    <>yes. Start with <a className="font-medium underline underline-offset-4" href="https://glamiquebyst.com/" target="_blank" rel="noopener">glamiquebyst.com</a> and <a className="font-medium underline underline-offset-4" href="https://zevika.in/" target="_blank" rel="noopener">zevika.in</a>.</>,
+  ],
+  [
+    'If I leave you next year, what do I take with me?',
+    'If the domain, hosting or code sits in the company’s name, moving away can mean starting again from zero. Ask before you pay, not after.',
+    'the website and its code are yours after the final payment.',
+  ],
+  [
+    'What will I pay after the website is live?',
+    'A low first price can hide yearly charges. Every website has a domain, hosting and some upkeep, so ask for each amount.',
+    'maintenance is quoted separately, so you only pay for the support you use. Ask us to list the domain and hosting in the same quote.',
+  ],
+  [
+    'Is the price fixed before work starts?',
+    '“We will see as we go” usually ends in a bigger bill. You should know the pages, the price and the date before the first payment.',
+    'yes, all three are in the written quote.',
+  ],
+  [
+    'Can you make me number one on Google?',
+    'This is a trick question. Nobody controls Google, so anyone who promises first place is guessing with your money.',
+    'no. We build the site so Google can read it and people enjoy using it. Climbing the results after that takes reviews, useful content and time.',
+  ],
+]
+
+const INSTEAD = [
+  ['You retype the same data in Excel every day', <>You need software, not a website. See <TextLink to="/custom-software-development-mumbai">custom software development</TextLink>.</>],
+  ['Stock, bills and udhaar are in different registers', <>One system can hold all three. See <TextLink to="/erp-software-development-mumbai">ERP software</TextLink>.</>],
+  ['You answer the same WhatsApp questions all day', <>Automatic replies can do that part. See <TextLink to="/whatsapp-automation">WhatsApp automation</TextLink>.</>],
+  ['Customers will use it every day on their phone', <>An app may suit you better. See <TextLink to="/mobile-app-development-mumbai">mobile app development</TextLink>.</>],
+]
+
+const FAQS = [
+  ['How much does a website cost in Mumbai?', 'With us, a business website costs ₹10,000 – ₹15,000. An online store starts at ₹3,000 a month, or ₹30,000 for a custom store. Web applications usually cost ₹40,000 – ₹60,000. The number of pages, custom design, logins and payment connections change the price.'],
+  ['How long does it take to build a website?', 'About 4 weeks for a business website. Our online stores took 4 to 5 weeks, and web applications take 6 to 8 weeks. It goes faster when your photos, text and feedback reach us on time.'],
+  ['Do you do web design as well as web development?', 'Yes. We plan the pages, design the screens and write the code ourselves, so you do not need a separate web designer and developer.'],
+  ['Can you redesign my old website?', 'Yes. Send us the link on WhatsApp. We will tell you what is worth keeping, what should change and what it will cost.'],
+  ['What do you need from me to start?', 'Your logo, photos of your work or shop, a list of your services with prices if you show them, and your contact details. If some of it is missing, tell us and we will plan around it.'],
+  ['Do you work outside South Mumbai?', 'Yes. Our office is in Agripada, near Byculla, and we work with businesses across Mumbai and the rest of India over calls and WhatsApp.'],
+  ['What happens if something breaks after launch?', 'For 30 days after launch we fix bugs in our work free. After that you can take a maintenance plan, which is quoted separately, or call us when you need a change.'],
+]
+
+export default function WebsiteDevelopmentMumbai() {
   return (
     <>
       <SEO
-        title="Website Development Company in Mumbai | CH Digital"
-        description="Business websites in Mumbai from ₹10,000, delivered in about 4 weeks. See our school, coaching institute and e-commerce case studies, then get a quote on WhatsApp."
-        keywords="website development company mumbai, web development services mumbai, custom website development mumbai, web design mumbai, React developer mumbai"
-        canonicalPath="/website-development-company-mumbai"
-        schema={websiteDevSchema}
-        breadcrumbs={[
-          { name: "Home", path: "/" },
-          { name: "Website Development Mumbai", path: "/website-development-company-mumbai" }
-        ]}
+        title="Website Development Company in Mumbai | Design & Build"
+        description="Website design and development for Mumbai schools, classes, salons and shops. Fixed quote, live in about 4 weeks, and you own it. See real client sites."
+        keywords="website development company in mumbai, web development company in mumbai, website design company in mumbai"
+        canonicalPath={PATH}
+        schema={serviceSchema({
+          path: PATH,
+          name: 'Website Development Company in Mumbai',
+          serviceType: 'Website Development',
+          description: 'Website design and development for Mumbai businesses. Business websites cost ₹10,000 – ₹15,000 and take about 4 weeks.',
+          updated: UPDATED,
+          faqs: FAQS,
+        })}
+        breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Website Development Mumbai', path: PATH }]}
       />
-      <div className="bg-[var(--bg-primary)] text-[var(--text-primary)] min-h-screen">
-        <Navbar />
-
-
-      <div className="max-w-6xl mx-auto px-6 pt-40 pb-20">
-
-        <h1 className="text-5xl font-semibold mb-6">
-          Website Development Company in Mumbai
-        </h1>
-
-        <p className="text-[var(--text-muted)] text-lg max-w-3xl mt-6">
-          CH Digital Solutions is a Mumbai based software company specializing in
-          custom website development, business automation systems and scalable digital
-          platforms. Our team focuses on building high performance web solutions that
-          help startups and businesses grow faster in the digital economy.
-        </p>
-
-        {/* Technology Cards */}
-
-        <div className="grid md:grid-cols-4 gap-6 mt-16">
-
-          <GlassCard>React Development</GlassCard>
-          <GlassCard>MERN Stack</GlassCard>
-          <GlassCard>Python Systems</GlassCard>
-          <GlassCard>API Development</GlassCard>
-
-        </div>
-        <div className="mt-24">
-
-          <h2 className="text-3xl font-semibold mb-6">
-            Our Website Development Process
-          </h2>
-
-          <div className="grid md:grid-cols-4 gap-6">
-
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Planning</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Understanding business goals and defining project scope.
-              </p>
-            </div>
-
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Design</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Creating modern UI/UX layouts optimized for conversions.
-              </p>
-            </div>
-
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Development</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Building scalable web applications using modern frameworks.
-              </p>
-            </div>
-
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] backdrop-blur-xl rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Deployment</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Launching secure and optimized systems for real-world use.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Types of Websites */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">
-            Types of Websites We Build in Mumbai
-          </h2>
-          <p className="text-[var(--text-muted)] max-w-3xl mb-8">
-            Every business has different digital needs. Whether you are a startup launching your first product or an established company looking to modernize your online presence, we build websites that are tailored to your goals. Here are the types of websites we specialize in:
+      <ServicePage>
+        <ServiceHero title="Website development company in Mumbai" message={MESSAGE} secondary={['See prices', '#prices']}>
+          <p>
+            We design and build websites that turn visitors into calls, bookings and orders. You get a fixed price in
+            writing, watch the site take shape every week, and own it when it is done.
           </p>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Business & Corporate Websites</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Professional websites for companies that need to establish credibility, showcase services, and generate leads. We focus on fast loading speeds, mobile responsiveness, and clear calls to action that convert visitors into customers.
-              </p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">E-Commerce & Online Stores</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Full-featured online stores with product catalogs, secure payment gateways (Razorpay, Stripe), inventory management, and order tracking. Learn more about our <a href="/ecommerce-website-development-mumbai" className="text-[var(--text-primary)] underline">ecommerce website development services</a>.
-              </p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">SaaS & Web Applications</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                Complex web applications with user authentication, dashboards, real-time data, and API integrations. We build SaaS platforms that can scale from 10 users to 10,000 users without performance degradation.
-              </p>
-            </div>
-            <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6">
-              <h3 className="font-semibold mb-2">Landing Pages & Marketing Sites</h3>
-              <p className="text-[var(--text-muted)] text-sm">
-                High-converting landing pages designed for advertising campaigns, product launches, and lead generation. Every element is optimized for maximum conversion rates.
-              </p>
-            </div>
-          </div>
+        </ServiceHero>
+
+        <div className="mt-12 md:mt-16">
+          <WorkStage prompt="What do you run?" items={WORK} />
         </div>
 
-        {/* Technologies Section - Expanded */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">
-            Technologies We Use for Website Development
-          </h2>
-          <p className="text-[var(--text-muted)] max-w-3xl mb-6">
-            We use modern, industry-standard technologies that ensure your website is fast, secure, and maintainable. Our technology choices are based on your project requirements, budget, and long-term scalability needs.
+        <Section id="prices" title="What a website costs with us" intro="These are the prices our projects land in. Your exact quote comes in writing before work starts.">
+          <PriceRows items={PRICES} />
+          <p className="mt-5 max-w-[62ch] text-[16px] leading-relaxed text-[var(--text-secondary)]">
+            More pages, a fully custom design, logins and payment connections raise the price. The{' '}
+            <TextLink to="/website-development-cost-mumbai">website cost guide</TextLink> explains each one.
           </p>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <h3 className="font-semibold mb-3">Frontend Development</h3>
-              <ul className="text-[var(--text-muted)] space-y-2">
-                <li>• <strong className="text-[var(--text-primary)]">React.js</strong> - Component-based UI development for interactive, single-page applications</li>
-                <li>• <strong className="text-[var(--text-primary)]">Next.js</strong> - Server-side rendering and static site generation for SEO-optimized websites</li>
-                <li>• <strong className="text-[var(--text-primary)]">Tailwind CSS</strong> - Utility-first CSS framework for rapid, responsive design</li>
-                <li>• <strong className="text-[var(--text-primary)]">Framer Motion</strong> - Smooth animations and micro-interactions</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold mb-3">Backend & Infrastructure</h3>
-              <ul className="text-[var(--text-muted)] space-y-2">
-                <li>• <strong className="text-[var(--text-primary)]">Node.js & Express</strong> - Fast, event-driven backend for APIs and real-time applications</li>
-                <li>• <strong className="text-[var(--text-primary)]">MongoDB & PostgreSQL</strong> - Flexible NoSQL and relational databases</li>
-                <li>• <strong className="text-[var(--text-primary)]">Python (Django/Flask)</strong> - Robust backend systems for data-heavy applications</li>
-                <li>• <strong className="text-[var(--text-primary)]">Vercel & AWS</strong> - Cloud deployment with global CDN and auto-scaling</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        </Section>
 
-        {/* Why Businesses Need a Website */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">
-            Why Every Mumbai Business Needs a Professional Website
-          </h2>
-          <p className="text-[var(--text-muted)] max-w-3xl mb-4">
-            In today's digital-first economy, your website is often the first interaction a potential customer has with your brand. A professionally built website does more than just look good - it builds trust, generates leads, and drives revenue. Here's why investing in professional website development is essential for businesses in Mumbai:
+        <Section side title="What you get with every website" intro="The same six things, whether you order five pages or a full online store.">
+          <DetailRows items={INCLUDED} />
+        </Section>
+
+        <Section title="How we work">
+          <Steps items={STEPS} />
+        </Section>
+
+        <Section title="What clients said about their websites">
+          <Quotes
+            items={[
+              { quote: 'The website turned out even better than expected. The design is clean, modern, and professional, with smooth navigation and a great user experience. The team understood my requirements perfectly and paid attention to every little detail.', by: 'Founder, Zevika Fragrances', color: '#5C0F24', ink: '#FFF4EE' },
+              { quote: 'Our new website perfectly represents the legacy and standards of Muntazar Classes. Parents and students from across Govandi can now easily learn about our faculty, view topper achievements, and connect with us online.', by: 'Prof. Farman Raza Syed, Founder and Director, Muntazar Classes', color: '#0B4A3C', ink: '#F1FBF7' },
+            ]}
+          />
+          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+            Read our reviews on Google
+          </a>
+        </Section>
+
+        <Section
+          title="Five questions to ask any website company"
+          intro="Mumbai has hundreds of web design and web development companies, and most of their websites say the same thing. These questions show you the difference. Ask us too."
+        >
+          <BuyerQuestions items={QUESTIONS} />
+        </Section>
+
+        <Section side title="When a website is not what you need" intro="Sometimes the honest answer is something else. If one of these sounds like you, start there.">
+          <DetailRows items={INSTEAD} />
+        </Section>
+
+        <Section side title="Common questions">
+          <Faq items={FAQS} />
+          <p className="mt-6 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+            Read more about websites for <TextLink to="/website-for-coaching-classes">coaching classes</TextLink>,{' '}
+            <TextLink to="/school-website-development">schools</TextLink>,{' '}
+            <TextLink to="/salon-booking-website-development">salons</TextLink> and{' '}
+            <TextLink to="/ecommerce-website-development-mumbai">online stores</TextLink>. Prices checked on{' '}
+            <time dateTime={UPDATED}>28 December 2026</time>.
           </p>
-          <ul className="text-[var(--text-muted)] space-y-3 max-w-3xl">
-            <li>• <strong className="text-[var(--text-primary)]">24/7 Online Presence:</strong> Your website works around the clock, even when your office is closed. Customers can learn about your services, view your portfolio, and contact you at any time.</li>
-            <li>• <strong className="text-[var(--text-primary)]">Credibility & Trust:</strong> 75% of users judge a company's credibility based on its website design. A modern, fast-loading website signals professionalism and reliability.</li>
-            <li>• <strong className="text-[var(--text-primary)]">Lead Generation:</strong> With proper SEO optimization and conversion-focused design, your website becomes your most powerful lead generation tool - working silently to bring in new customers every day.</li>
-            <li>• <strong className="text-[var(--text-primary)]">Competitive Advantage:</strong> Most of your competitors already have websites. Without one, you are invisible to the majority of customers who search online before making purchasing decisions.</li>
-            <li>• <strong className="text-[var(--text-primary)]">Cost-Effective Marketing:</strong> Compared to traditional advertising, a well-optimized website delivers significantly higher ROI through organic search traffic and content marketing.</li>
-          </ul>
-        </div>
+        </Section>
 
-        {/* Why Choose Section - Expanded */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">
-            Why Choose CH Digital Solutions for Website Development
-          </h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <GlassCard>
-              <h3 className="text-xl font-semibold mb-2">Startup Focused</h3>
-              <p className="text-[var(--text-muted)]">
-                We understand the unique challenges startups face - tight budgets, fast timelines, and the need for scalable systems. Our development process is optimized to deliver maximum value within your budget, without compromising on quality or performance.
-              </p>
-            </GlassCard>
-            <GlassCard>
-              <h3 className="text-xl font-semibold mb-2">Scalable Architecture</h3>
-              <p className="text-[var(--text-muted)]">
-                Every website we build is designed to grow with your business. Our architecture decisions ensure that your website can handle increasing traffic, new features, and expanding content without requiring a complete rebuild.
-              </p>
-            </GlassCard>
-            <GlassCard>
-              <h3 className="text-xl font-semibold mb-2">SEO-First Development</h3>
-              <p className="text-[var(--text-muted)]">
-                We build websites with search engine optimization baked in from the start - proper heading structure, meta tags, schema markup, fast loading speeds, and mobile responsiveness are standard on every project.
-              </p>
-            </GlassCard>
-            <GlassCard>
-              <h3 className="text-xl font-semibold mb-2">End-to-End Delivery</h3>
-              <p className="text-[var(--text-muted)]">
-                From initial concept and UI/UX design to development, testing, deployment, and post-launch support - we handle the complete lifecycle of your website project so you can focus on running your business.
-              </p>
-            </GlassCard>
-          </div>
-        </div>
-
-        {/* Related Services - Internal Links */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">
-            Related Services We Offer
-          </h2>
-          <p className="text-[var(--text-muted)] max-w-3xl mb-6">
-            Website development is just one part of what we do. We offer a full suite of digital solutions to help your business grow. Explore our other services:
-          </p>
-          <div className="grid md:grid-cols-3 gap-6">
-            <a href="/custom-software-development-mumbai" className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 hover:border-[var(--border-hover)] transition-colors">
-              <h3 className="font-semibold mb-2">Custom Software Development</h3>
-              <p className="text-[var(--text-muted)] text-sm">Bespoke business systems, APIs, and automation platforms built for your specific workflows.</p>
-            </a>
-            <a href="/mobile-app-development-mumbai" className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 hover:border-[var(--border-hover)] transition-colors">
-              <h3 className="font-semibold mb-2">Mobile App Development</h3>
-              <p className="text-[var(--text-muted)] text-sm">Native and cross-platform iOS & Android apps using React Native and Flutter.</p>
-            </a>
-            <a href="/erp-software-development-mumbai" className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 hover:border-[var(--border-hover)] transition-colors">
-              <h3 className="font-semibold mb-2">ERP Software Development</h3>
-              <p className="text-[var(--text-muted)] text-sm">Custom ERP systems to manage inventory, HR, billing, and operations in one platform.</p>
-            </a>
-          </div>
-          <p className="text-[var(--text-muted)] mt-6 text-sm">
-            Want to understand pricing? Read our detailed guide on <a href="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">website development cost in Mumbai</a>.
-          </p>
-        </div>
-
-        <ServiceProof
-          slugs={['chhota-school', 'muntazar-classes', 'bloomtale']}
-          heading="Websites we have built"
-          intro="Each of these was delivered in about 4 weeks."
+        <ClosingCta
+          title="Tell us what your business does"
+          text="Send one message with your business name and what you want the website to do. We will reply with questions, then a price and a date."
+          message={MESSAGE}
         />
-        <p className="mt-6 text-[var(--text-muted)]">
-          Websites by industry: <Link to="/website-for-coaching-classes" className="text-[var(--text-primary)] underline">coaching classes and tuition centres</Link> · <Link to="/school-website-development" className="text-[var(--text-primary)] underline">schools and preschools</Link> · <Link to="/salon-booking-website-development" className="text-[var(--text-primary)] underline">salons and beauty services</Link>.
-        </p>
-
-        {/* Expanded FAQ */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-8">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-8">
-            <div>
-              <h3 className="font-semibold text-lg">How much does website development cost in Mumbai?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                Website development cost in Mumbai varies based on the type of website, number of pages, features, and integrations required. At CH Digital Solutions a basic business website costs ₹10,000 – ₹15,000. An online store starts at ₹3,000 per month, or ₹30,000 for a custom e-commerce website, and custom web applications typically cost ₹40,000 – ₹60,000. Maintenance is quoted separately. At CH Digital Solutions, we provide transparent quotes after understanding your specific requirements. Read our complete <a href="/website-development-cost-mumbai" className="text-[var(--text-primary)] underline">website development cost guide</a> for detailed pricing information.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">How long does it take to build a website?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                Most business websites take between 2 to 6 weeks to complete, depending on the project scope and complexity. A simple landing page or portfolio website can be delivered in 1 to 2 weeks. Complex web applications, ecommerce stores with payment gateway integrations, and custom software platforms may take 6 to 12 weeks. We follow an agile development process with regular updates so you can track progress throughout the project.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">Do you build custom business software?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                Yes, custom software development is one of our core specializations. We build tailored business systems including CRM platforms, inventory management tools, employee management systems, and workflow automation software. Visit our <a href="/custom-software-development-mumbai" className="text-[var(--text-primary)] underline">custom software development</a> page to learn more about our bespoke solutions.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">Will my website be mobile responsive?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                Absolutely. Every website we build is fully responsive and optimized for all screen sizes - mobile phones, tablets, laptops, and desktop monitors. With over 70% of web traffic in India coming from mobile devices, mobile-first design is not optional - it is a fundamental requirement in our development process.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg">Do you provide website maintenance and support?</h3>
-              <p className="text-[var(--text-muted)] mt-2">
-                Yes. Every project comes with a 30-day post-launch warranty that covers bug fixes and minor adjustments. After that, we offer ongoing maintenance packages that include security updates, content changes, performance monitoring, and technical support. We are committed to building long-term partnerships with our clients.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Local SEO Section */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-semibold mb-6">
-            Website Development Services Across Mumbai
-          </h2>
-          <p className="text-[var(--text-muted)] max-w-3xl">
-            We work with businesses all over Mumbai, and with clients across India over calls and WhatsApp. Whether you are a local shop owner in South Mumbai or a tech startup in BKC, our team delivers the same level of quality, performance, and professionalism. We also work with clients across India through remote collaboration, ensuring seamless communication and timely delivery regardless of location.
-          </p>
-        </div>
-
-        {/* CTA */}
-        <div className="mt-24 text-center">
-          <h2 className="text-3xl font-semibold mb-4">
-            Start Your Website Project Today
-          </h2>
-          <p className="text-[var(--text-muted)] mb-6 max-w-xl mx-auto">
-            Looking for a reliable website development company in Mumbai? Contact CH Digital Solutions today for a free consultation and project quote. Let's build something exceptional together.
-          </p>
-          <Link
-            to="/#contact"
-            className="px-8 py-3.5 bg-[var(--cta-bg)] text-[var(--cta-text)] rounded-full font-semibold text-sm sm:text-base cursor-pointer hover:bg-[var(--cta-hover)] transition-all active:scale-[0.98] inline-flex items-center justify-center"
-          >
-            Get a Free Quote
-          </Link>
-        </div>
-      </div>
-      <Footer />
-    </div>
-  </>
-  );
-};
-
-export default WebsiteDevelopmentMumbai;
+      </ServicePage>
+    </>
+  )
+}

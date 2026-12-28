@@ -17,7 +17,7 @@ const FACTS = [
 
 const PRODUCTS = [
   { name: 'ClassControl', href: 'https://classcontrol.online/', text: 'Management software for coaching institutes: students, batches, attendance, fees and enquiries in one place.' },
-  { name: 'Outvia', href: 'https://outvia.tech/', text: 'WhatsApp for teams: shared inbox, chatbots, broadcast campaigns, billing and API access.' },
+  { name: 'Outvia', href: 'https://outvia.in/', text: 'WhatsApp for teams: shared inbox, chatbots, broadcast campaigns, billing and API access.' },
   { name: 'Nexamify', href: 'https://nexamify.onrender.com/', text: 'CBT-style practice tests for NEET, JEE and competitive exams, with performance reports.' },
 ]
 

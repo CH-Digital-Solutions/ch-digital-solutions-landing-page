@@ -49,6 +49,6 @@ Meta charges for some types of messages, and the rates change from time to time,
 
 ## Done for you, or do it yourself
 
-We set up WhatsApp automation for businesses and connect it to their website or software. See our [WhatsApp automation service](/whatsapp-automation). If you'd rather run it yourself, our own platform [Outvia](https://outvia.tech/) gives you a team inbox, chatbots, broadcasts and API access.
+We set up WhatsApp automation for businesses and connect it to their website or software. See our [WhatsApp automation service](/whatsapp-automation). If you'd rather run it yourself, our own platform [Outvia](https://outvia.in/) gives you a team inbox, chatbots, broadcasts and API access.
 
 Not sure what you need? [Message us](/#contact) with what you want to automate and we'll suggest the simplest setup.

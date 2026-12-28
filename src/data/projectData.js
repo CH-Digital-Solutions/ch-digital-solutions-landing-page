@@ -138,7 +138,7 @@ export const projects = [
         shortDesc: 'A dynamic, high-performance web platform for Govandi’s premier coaching institute, featuring course directories, board topper showcases, event galleries, and automated admission inquiries.',
         coverImage: '/workCover/Logos/muntazar-logo.svg',
         projectDetailImage: '/Coverpage/Muntazar Classes Mockup.webp',
-        link: 'https://muntazarclasses.com/',
+        link: 'https://muntazarclasses.in/',
         hideLink: true,
         techStack: ['React.js', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Express.js'],
         clientName: 'Muntazar Classes',

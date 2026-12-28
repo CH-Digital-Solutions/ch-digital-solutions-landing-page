@@ -20,7 +20,7 @@ const COLUMNS = [
     links: [
       { label: 'ClassControl', href: 'https://www.classcontrol.online/' },
       { label: 'Nexamify', href: 'https://nexamify.onrender.com/' },
-      { label: 'Outvia', href: 'https://outvia.tech/' },
+      { label: 'Outvia', href: 'https://outvia.in/' },
       { label: 'Paper Generator', href: '/#products' },
       { label: 'Paper Checker', href: '/#products' },
     ],

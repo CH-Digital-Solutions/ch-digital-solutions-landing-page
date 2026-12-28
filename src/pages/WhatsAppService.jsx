@@ -351,15 +351,15 @@ export default function WhatsAppService() {
                     </div>
                 </div>
 
-                {/* Product link: the self-serve platform lives on outvia.tech */}
+                {/* Product link: the self-serve platform lives on outvia.in */}
                 <div className="pt-16 md:pt-20 px-4">
                     <div className="max-w-3xl mx-auto p-6 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] text-center">
                         <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">Want to run it yourself?</h2>
                         <p className="text-[var(--text-secondary)] text-sm sm:text-base font-light mt-3">
                             Our setups are built on <strong>Outvia</strong>, our own WhatsApp platform for teams, automation, billing and APIs. If you prefer to manage it yourself or integrate through the API, start directly on Outvia.
                         </p>
-                        <a href="https://outvia.tech/" target="_blank" rel="noopener" className="inline-flex items-center gap-2 mt-5 text-sm font-semibold underline underline-offset-4 text-[var(--text-primary)]">
-                            Visit outvia.tech <ArrowRight className="w-4 h-4" />
+                        <a href="https://outvia.in/" target="_blank" rel="noopener" className="inline-flex items-center gap-2 mt-5 text-sm font-semibold underline underline-offset-4 text-[var(--text-primary)]">
+                            Visit outvia.in <ArrowRight className="w-4 h-4" />
                         </a>
                     </div>
                 </div>
