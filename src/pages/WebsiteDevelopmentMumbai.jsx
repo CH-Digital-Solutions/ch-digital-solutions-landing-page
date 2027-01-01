@@ -9,7 +9,7 @@ import { GOOGLE_REVIEWS_URL } from '../components/service/contact'
 // Every claim here must be backed by a delivered project, the Terms page or the
 // pricing page (/website-development-cost-mumbai is the single price source).
 const PATH = '/website-development-company-mumbai'
-const UPDATED = '2026-12-28'
+const UPDATED = '2027-01-01'
 const MESSAGE = 'Hi, I need a website for my business. My business is: '
 
 const WORK = [
@@ -97,10 +97,10 @@ const FAQS = [
   ['How much does a website cost in Mumbai?', 'With us, a business website costs ₹10,000 – ₹15,000. An online store starts at ₹3,000 a month, or ₹30,000 for a custom store. Web applications usually cost ₹40,000 – ₹60,000. The number of pages, custom design, logins and payment connections change the price.'],
   ['Do you make affordable websites for small businesses?', 'Yes. Most small shops, clinics and classes need our ₹10,000 – ₹15,000 business website, not a big custom project. To keep the bill low, start with the pages your customers ask for, bring your own photos and text, and add more later.'],
   ['How long does it take to build a website?', 'About 4 weeks for a business website. Our online stores took 4 to 5 weeks, and web applications take 6 to 8 weeks. It goes faster when your photos, text and feedback reach us on time.'],
-  ['Do you do web design as well as web development?', 'Yes. We plan the pages, design the screens and write the code ourselves, so you do not need a separate web designer and developer.'],
+  ['Do you do web design as well as web development?', 'Yes. We are a web design and web development company in Mumbai. We plan the pages, design the screens and write the code ourselves, so you do not need a separate web designer and developer.'],
   ['Can you redesign my old website?', 'Yes. Send us the link on WhatsApp. We will tell you what is worth keeping, what should change and what it will cost.'],
   ['What do you need from me to start?', 'Your logo, photos of your work or shop, a list of your services with prices if you show them, and your contact details. If some of it is missing, tell us and we will plan around it.'],
-  ['Do you work outside South Mumbai?', 'Yes. Our office is in Agripada, near Byculla, and we work with businesses across Mumbai and the rest of India over calls and WhatsApp.'],
+  ['Do you work outside South Mumbai?', 'Yes. Our office is in Agripada, near Mumbai Central and Byculla, and we work with businesses across Mumbai, the rest of Maharashtra and India over calls and WhatsApp.'],
   ['What happens if something breaks after launch?', 'For 30 days after launch we fix bugs in our work free. After that you can take a maintenance plan, which is quoted separately, or call us when you need a change.'],
 ]
 
@@ -125,8 +125,8 @@ export default function WebsiteDevelopmentMumbai() {
       <ServicePage>
         <ServiceHero title="Website development company in Mumbai" message={MESSAGE} secondary={['See prices', '#prices']}>
           <p>
-            We design and build websites that turn visitors into calls, bookings and orders. You get a fixed price in
-            writing, watch the site take shape every week, and own it when it is done.
+            CH Digital Solutions is a website design and development company in Mumbai. We build websites that turn
+            visitors into calls, bookings and orders, for a fixed price.
           </p>
         </ServiceHero>
 
@@ -142,7 +142,7 @@ export default function WebsiteDevelopmentMumbai() {
           </p>
         </Section>
 
-        <Section side title="What you get with every website" intro="The same six things, whether you order five pages or a full online store.">
+        <Section side title="What our website design and development includes" intro="The same six things, whether you order five pages or a full online store.">
           <DetailRows items={INCLUDED} />
         </Section>
 
@@ -163,7 +163,7 @@ export default function WebsiteDevelopmentMumbai() {
         </Section>
 
         <Section
-          title="Five questions to ask any website company"
+          title="Five questions to ask any website company in Mumbai"
           intro="Mumbai has hundreds of web design and web development companies, and most of their websites say the same thing. These questions show you the difference. Ask us too."
         >
           <BuyerQuestions items={QUESTIONS} />
@@ -179,8 +179,8 @@ export default function WebsiteDevelopmentMumbai() {
             Read more about websites for <TextLink to="/website-for-coaching-classes">coaching classes</TextLink>,{' '}
             <TextLink to="/school-website-development">schools</TextLink>,{' '}
             <TextLink to="/salon-booking-website-development">salons</TextLink> and{' '}
-            <TextLink to="/ecommerce-website-development-mumbai">online stores</TextLink>. Prices checked on{' '}
-            <time dateTime={UPDATED}>28 December 2026</time>.
+            <TextLink to="/ecommerce-website-development-mumbai">ecommerce websites</TextLink>. Prices checked on{' '}
+            <time dateTime={UPDATED}>1 January 2027</time>.
           </p>
         </Section>
 

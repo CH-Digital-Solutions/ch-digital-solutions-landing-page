@@ -34,7 +34,7 @@ export default function WorkStage({ prompt, items }) {
     <div>
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-5">
         <p id={`${id}-prompt`} className="shrink-0 font-semibold text-[var(--text-primary)]">{prompt}</p>
-        <div role="tablist" aria-labelledby={`${id}-prompt`} onKeyDown={onKeyDown} className="flex flex-wrap gap-2">
+        <div role="tablist" aria-labelledby={`${id}-prompt`} onKeyDown={onKeyDown} className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           {items.map((it, i) => (
             <button
               key={it.tab}
@@ -46,7 +46,7 @@ export default function WorkStage({ prompt, items }) {
               aria-selected={i === active}
               tabIndex={i === active ? 0 : -1}
               onClick={() => pick(i)}
-              className={`min-h-11 cursor-pointer rounded-full border px-4 text-[15px] font-medium transition-colors ${
+              className={`min-h-11 cursor-pointer rounded-full border px-3 text-[14px] leading-tight font-medium transition-colors sm:px-4 sm:text-[15px] ${
                 i === active
                   ? 'border-[var(--cta-bg)] bg-[var(--cta-bg)] text-[var(--cta-text)]'
                   : 'border-[var(--border-medium)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'

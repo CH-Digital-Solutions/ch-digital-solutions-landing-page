@@ -10,7 +10,7 @@ export function ServicePage({ children }) {
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <Navbar />
-      <main className="mx-auto w-full max-w-[1192px] px-5 pt-28 pb-20 md:pt-36 md:pb-28">{children}</main>
+      <main className="mx-auto w-full max-w-[1192px] px-5 pt-24 pb-20 md:pt-36 md:pb-28">{children}</main>
       <Footer />
     </div>
   )
@@ -24,10 +24,10 @@ const secondaryBtn =
 export function ServiceHero({ title, children, message, secondary }) {
   return (
     <header>
-      <h1 className="max-w-[17ch] text-[2.5rem] leading-[1.05] tracking-[-0.035em] text-balance sm:text-[3.5rem] md:max-w-[24ch] lg:text-[4.5rem]">{title}</h1>
-      <div className="mt-6 grid gap-6 md:mt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
-        <div className="max-w-[56ch] text-[17px] leading-relaxed text-[var(--text-secondary)] md:text-xl md:leading-relaxed">{children}</div>
-        <div id="hero-ctas" className="flex flex-wrap gap-3">
+      <h1 className="max-w-[21ch] text-[2rem] leading-[1.12] tracking-[-0.03em] text-balance sm:max-w-[17ch] sm:text-[3.5rem] sm:leading-[1.05] sm:tracking-[-0.035em] md:max-w-[24ch] lg:text-[4.5rem]">{title}</h1>
+      <div className="mt-4 grid gap-6 sm:mt-6 md:mt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+        <div className="max-w-[56ch] text-base leading-relaxed text-pretty text-[var(--text-secondary)] sm:text-[17px] md:text-xl md:leading-relaxed">{children}</div>
+        <div id="hero-ctas" className="grid gap-3 sm:flex sm:flex-wrap">
           <a href={whatsapp(message)} target="_blank" rel="noopener noreferrer" className={primaryBtn}>
             <MessageCircle size={18} aria-hidden="true" /> Get a quote on WhatsApp
           </a>

@@ -7,11 +7,12 @@ import {
 } from "../components/service/ServiceBlocks";
 import { serviceSchema } from "../components/service/schema";
 
-// Pillar page for "software development company in mumbai" (brief:
+// Pillar page for "software development company in mumbai" and "software company
+// in mumbai". The homepage stays city-neutral in its heading, on purpose (brief:
 // seo/briefs/software-development-company-mumbai.md). Every claim here must be
 // backed by a delivered project, the Terms page or an owner-confirmed fact.
 const PATH = "/custom-software-development-mumbai";
-const UPDATED = "2026-12-28";
+const UPDATED = "2027-01-01";
 const MESSAGE = "Hi, I need software for my business. My business is: ";
 
 const WORK = [
@@ -102,7 +103,8 @@ const FAQS = [
   ["We use Excel or Tally today. Do we have to replace them?", "Not necessarily. Many projects start by importing your existing Excel data and replacing only the manual steps that slow you down. Whether a direct Tally integration makes sense is decided in the requirement call."],
   ["Do you work with startups and small businesses?", "Yes. Most of our clients are small businesses and institutes, and our pricing is set for them: custom software typically costs ₹40,000 – ₹60,000."],
   ["What happens after launch?", "We train your team and fix bugs from our work free for 30 days. After that, maintenance, updates and new features are quoted separately based on what you need."],
-  ["Is CH Digital Solutions actually based in Mumbai?", "Yes. Our office is at Modern Enclave, Shree Sai CHS, 25 Gell Street, New Police Line, Agripada, Mumbai 400011, open Monday to Saturday. You can visit us to plan your project."],
+  ["Is CH Digital Solutions actually based in Mumbai?", "Yes. We are a software company in Mumbai with our own office at Modern Enclave, Shree Sai CHS, 25 Gell Street, New Police Line, Agripada, Mumbai 400011, open Monday to Saturday. You can visit us to plan your project."],
+  ["Do you work with businesses outside Mumbai?", "Yes. We work with businesses across India over calls and WhatsApp. Clients in Mumbai can also meet us at our office in Agripada."],
   ["Should I build custom software or buy a ready-made tool?", "Buy ready-made if a tool already fits how you work. Build custom when your process is specific, when you are paying for many tools that don't talk to each other, or when spreadsheets have become the bottleneck."],
 ];
 
@@ -126,8 +128,8 @@ export default function CustomSoftwareDevelopmentMumbai() {
       <ServicePage>
         <ServiceHero title="Custom software development company in Mumbai" message={MESSAGE} secondary={["See prices", "#prices"]}>
           <p>
-            CH Digital Solutions is a software development company in Mumbai. We build custom software, ERP systems and
-            web applications for small businesses, institutes and growing brands. We have delivered 9 client projects.
+            CH Digital Solutions is a software development company in Mumbai. We build custom software, ERPs and web
+            apps for small businesses across India. 9 client projects delivered so far.
           </p>
         </ServiceHero>
 
@@ -135,7 +137,7 @@ export default function CustomSoftwareDevelopmentMumbai() {
           <WorkStage prompt="What do you run?" items={WORK} />
         </div>
 
-        <Section side title="Software we build for Mumbai businesses" intro="We have already delivered every type of software listed here, so you can see a working example before you order yours.">
+        <Section side title="What we build as a software company in Mumbai" intro="We have already delivered every type of software listed here, so you can see a working example before you order yours.">
           <DetailRows
             items={SERVICES.map(([name, text, proof, to]) => [
               name,
@@ -157,7 +159,7 @@ export default function CustomSoftwareDevelopmentMumbai() {
           <Steps items={STEPS} />
         </Section>
 
-        <Section side title="How to choose a software development company in Mumbai" intro="Ask any company you are considering these six questions. Here are our answers.">
+        <Section side title="How to choose a software company in Mumbai" intro="Ask any company you are considering these six questions. Here are our answers.">
           <DetailRows items={CHOOSE} />
         </Section>
 
@@ -198,7 +200,7 @@ export default function CustomSoftwareDevelopmentMumbai() {
             <TextLink to="/website-development-company-mumbai">website development</TextLink>,{" "}
             <TextLink to="/whatsapp-automation">WhatsApp automation</TextLink>,{" "}
             <TextLink to="/about">about us</TextLink> and <TextLink to="/terms">terms</TextLink>. Page checked on{" "}
-            <time dateTime={UPDATED}>28 December 2026</time>.
+            <time dateTime={UPDATED}>1 January 2027</time>.
           </p>
         </Section>
 

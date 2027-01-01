@@ -8,7 +8,7 @@ import { serviceSchema } from '../components/service/schema'
 // Only features that exist in Zevika E-Commerce or BloomTale are listed as built.
 // Prices come from /website-development-cost-mumbai, the single price source.
 const PATH = '/ecommerce-website-development-mumbai'
-const UPDATED = '2026-12-28'
+const UPDATED = '2027-01-01'
 const MESSAGE = 'Hi, I need an online store. I sell: '
 
 const WORK = [
@@ -78,6 +78,7 @@ const FAQS = [
   ['What do I need before I can take online payments?', 'A bank account and business details for Razorpay, plus pages for terms, privacy, refunds, delivery and contact on your website. We tell you what each page must cover.'],
   ['Can customers log in with WhatsApp?', 'Yes. On Zevika’s store a customer enters a mobile number and gets a code on WhatsApp. There is no password to forget.'],
   ['Can the store connect to my billing and stock?', 'It can be planned that way, and it is quoted with the store. We have built both an online store and a billing system for the same client, so we know what each side needs.'],
+  ['Do you build ecommerce websites for brands outside Mumbai?', 'Yes. Our office is in Agripada, Mumbai, and we work with brands across Maharashtra and the rest of India over calls and WhatsApp.'],
   ['Can you add a shop to my existing website?', 'Often yes. Send us the link. Sometimes adding a shop is easy, and sometimes a new store costs less than changing the old site. We will tell you which.'],
 ]
 
@@ -102,8 +103,8 @@ export default function EcommerceWebsiteDevelopmentMumbai() {
       <ServicePage>
         <ServiceHero title="Ecommerce website development company in Mumbai" message={MESSAGE} secondary={['See prices', '#prices']}>
           <p>
-            We build online stores where customers find a product, pay by UPI or cash on delivery, and order again. You
-            get a fixed price in writing, and the store is yours.
+            CH Digital Solutions is an ecommerce website development company in Mumbai. We build online stores that are
+            easy to buy from, with UPI and cash on delivery. The price is fixed, and the store is yours.
           </p>
         </ServiceHero>
 
@@ -111,7 +112,7 @@ export default function EcommerceWebsiteDevelopmentMumbai() {
           <WorkStage prompt="What do you sell?" items={WORK} />
         </div>
 
-        <Section id="prices" title="What an online store costs" intro="Two ways to start. You can begin with the first and move to the second when orders grow.">
+        <Section id="prices" title="What an ecommerce website costs" intro="Two ways to start. You can begin with the first and move to the second when orders grow.">
           <PriceRows items={PRICES} />
           <p className="mt-5 max-w-[62ch] text-[16px] leading-relaxed text-[var(--text-secondary)]">
             For what pushes the price up, read <TextLink to="/blog/cost-of-ecommerce-app-development-mumbai">what an e-commerce website or app costs in Mumbai</TextLink>.
@@ -122,7 +123,7 @@ export default function EcommerceWebsiteDevelopmentMumbai() {
           <DetailRows items={FEATURES} />
         </Section>
 
-        <Section title="How we build it">
+        <Section title="How we build your ecommerce website">
           <Steps items={STEPS} />
         </Section>
 
@@ -150,7 +151,7 @@ export default function EcommerceWebsiteDevelopmentMumbai() {
             <TextLink to="/inventory-billing-software-development">billing and stock software</TextLink>,{' '}
             <TextLink to="/whatsapp-automation">WhatsApp order updates</TextLink> and{' '}
             <TextLink to="/website-development-company-mumbai">business websites</TextLink>. Page checked on{' '}
-            <time dateTime={UPDATED}>28 December 2026</time>.
+            <time dateTime={UPDATED}>1 January 2027</time>.
           </p>
         </Section>
 

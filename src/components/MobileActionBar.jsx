@@ -10,19 +10,6 @@ export default function MobileActionBar() {
   const [visible, setVisible] = useState(() => pathname !== '/')
 
   useEffect(() => {
-    const heroCtas = document.getElementById('hero-ctas')
-    if (!heroCtas) {
-      setVisible(true)
-      return
-    }
-
-    const updateFromRect = () => {
-      const rect = heroCtas.getBoundingClientRect()
-      setVisible(rect.bottom <= 64)
-    }
-
-    updateFromRect()
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         setVisible(!entry.isIntersecting && entry.boundingClientRect.bottom <= 64)
@@ -30,8 +17,27 @@ export default function MobileActionBar() {
       { rootMargin: '-64px 0px 0px 0px', threshold: 0 }
     )
 
-    observer.observe(heroCtas)
-    return () => observer.disconnect()
+    const watchHero = () => {
+      const heroCtas = document.getElementById('hero-ctas')
+      if (heroCtas) observer.observe(heroCtas)
+      return Boolean(heroCtas)
+    }
+
+    // Pages are lazy-loaded, so the hero may not exist yet: wait for it. Pages
+    // without hero buttons keep the bar visible.
+    let pageLoad
+    if (!watchHero()) {
+      setVisible(true)
+      pageLoad = new MutationObserver(() => {
+        if (watchHero()) pageLoad.disconnect()
+      })
+      pageLoad.observe(document.body, { childList: true, subtree: true })
+    }
+
+    return () => {
+      observer.disconnect()
+      pageLoad?.disconnect()
+    }
   }, [pathname])
 
   return (
