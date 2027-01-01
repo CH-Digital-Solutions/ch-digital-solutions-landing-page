@@ -168,7 +168,7 @@ export function ClosingCta({ title, text, message }) {
           <strong className="block font-semibold text-[var(--text-primary)]">Or come and sit with us</strong>
           25 Gell Street, New Police Line, Agripada, Mumbai 400011. Open Monday to Saturday.
           <Link to="/software-company-agripada-byculla" className="mt-1 flex min-h-11 items-center font-semibold text-[var(--text-primary)] underline underline-offset-4">
-            How to reach our office
+            Our office near Mumbai Central and Byculla
           </Link>
         </address>
       </div>

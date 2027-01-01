@@ -31,14 +31,14 @@ const SERVICES = [
 
 const FAQS = [
   ['Can I just walk in?', 'You can, but call or WhatsApp us first so the right person is there to sit with you.'],
-  ['Do you only work with businesses nearby?', 'No. We work with businesses all over Mumbai and India. Being close by just makes meetings, training and support easier for businesses around Byculla, Nagpada and Mumbai Central.'],
+  ['Do you only work with businesses nearby?', 'No. We work with businesses all over Mumbai and India. Being close by just makes meetings, training and support easier for businesses around Mumbai Central, Byculla and Nagpada.'],
   ['How much does a website or software cost?', 'A business website is usually ₹10,000 – ₹15,000, and custom software ₹40,000 – ₹60,000. ERPs and apps are priced after we understand what you need.'],
 ]
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'CH Digital Solutions office near Byculla, Mumbai',
+  name: 'CH Digital Solutions office near Mumbai Central and Byculla',
   url: `https://chdigitalsolutions.in${PATH}`,
   about: { '@id': 'https://chdigitalsolutions.in/#organization' },
 }
@@ -51,8 +51,8 @@ export default function LocalOffice() {
   return (
     <>
       <SEO
-        title="Software Company near Byculla, Mumbai | CH Digital Solutions"
-        description="Meet the CH Digital Solutions team at our office near Byculla and Mumbai Central. Websites, custom software and ERPs for local businesses."
+        title="Software Company near Mumbai Central & Byculla | CH Digital"
+        description="Software company in Agripada, a few minutes from Mumbai Central and Byculla. Visit our office to talk about a website, custom software or an ERP."
         canonicalPath={PATH}
         schema={schema}
         breadcrumbs={[
@@ -70,10 +70,10 @@ export default function LocalOffice() {
             <div>
               <p className={eyebrow}>Our office</p>
               <h1 className="mt-3 text-[2.25rem] leading-[1.1] sm:text-5xl">
-                Software company near Byculla, Mumbai
+                Software company near Mumbai Central and Byculla
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] md:text-lg">
-                Our office is in Agripada, a few minutes from Byculla, Nagpada and Mumbai Central. If you run
+                Our office is in Agripada, a few minutes from Mumbai Central, Byculla and Nagpada. If you run
                 a business nearby, come over and talk to us face to face about your website or software.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">

@@ -99,7 +99,7 @@ export default function Footer() {
               Mon – Sat, 24 hours · Closed Sunday
             </address>
             <Link to="/software-company-agripada-byculla" className="mt-1 inline-block py-1.5 text-sm text-[var(--text-secondary)] underline underline-offset-4 hover:text-[var(--text-primary)]">
-              How to reach our office
+              Software company near Mumbai Central and Byculla
             </Link>
           </div>
 
