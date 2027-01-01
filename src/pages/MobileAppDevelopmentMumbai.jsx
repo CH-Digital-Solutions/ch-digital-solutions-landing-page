@@ -137,7 +137,8 @@ export default function MobileAppDevelopmentMumbai() {
           <p className="mt-6 text-[15px] leading-relaxed text-[var(--text-secondary)]">
             Read more: <TextLink to="/custom-software-development-mumbai">custom software</TextLink>,{' '}
             <TextLink to="/ecommerce-website-development-mumbai">online stores</TextLink>,{' '}
-            <TextLink to="/erp-software-development-mumbai">ERP software</TextLink> and{' '}
+            <TextLink to="/erp-software-development-mumbai">ERP software</TextLink>,{' '}
+            <TextLink to="/blog/ultimate-guide-to-custom-software">how a software project runs</TextLink> and{' '}
             <TextLink to="/projects">our projects</TextLink>. Store fees and rules checked on{' '}
             <time dateTime={UPDATED}>28 December 2026</time>.
           </p>

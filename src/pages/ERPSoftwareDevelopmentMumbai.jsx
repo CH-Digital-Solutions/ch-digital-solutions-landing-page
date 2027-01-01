@@ -148,7 +148,8 @@ export default function ERPSoftwareDevelopmentMumbai() {
             Read more: <TextLink to="/erp-software-for-manufacturers-mumbai">software for small manufacturers</TextLink>,{' '}
             <TextLink to="/inventory-billing-software-development">inventory and billing software</TextLink>,{' '}
             <TextLink to="/job-work-management-software">job work software</TextLink>,{' '}
-            <TextLink to="/custom-software-development-mumbai">custom software development</TextLink> and{' '}
+            <TextLink to="/custom-software-development-mumbai">custom software development</TextLink>,{' '}
+            <TextLink to="/cost-of-custom-software-development-india">custom software cost in India</TextLink> and{' '}
             <TextLink to="/blog/why-startups-need-custom-erp-software">custom ERP or Tally</TextLink>. Page checked on{' '}
             <time dateTime={UPDATED}>28 December 2026</time>.
           </p>

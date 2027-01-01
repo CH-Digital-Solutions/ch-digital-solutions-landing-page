@@ -16,8 +16,8 @@ const RELATED_SERVICE = {
     'chhota-school': [['/school-website-development', 'School & preschool websites']],
     'mindseeds-tutorials': [['/erp-software-development-mumbai', 'ERP software development']],
     'dreamers-classes': [['/erp-software-development-mumbai', 'ERP software development']],
-    'bloomtale': [['/ecommerce-website-development-mumbai', 'E-commerce website development']],
-    'zevika-ecommerce': [['/ecommerce-website-development-mumbai', 'E-commerce website development']],
+    'bloomtale': [['/ecommerce-website-development-mumbai', 'E-commerce website development'], ['/how-to-build-ecommerce-website', 'How to build an online store']],
+    'zevika-ecommerce': [['/ecommerce-website-development-mumbai', 'E-commerce website development'], ['/how-to-build-ecommerce-website', 'How to build an online store']],
 }
 import SEO from '../components/SEO'
 
@@ -109,7 +109,7 @@ function ProjectDetail() {
                 {/* Mobile Project Image */}
                 <div className="lg:hidden mb-6">
                     <div className="w-full h-48 sm:h-56 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] overflow-hidden">
-                        <img loading="lazy"
+                        <img fetchPriority="high"
                             src={project.projectDetailImage}
                             className="w-full h-full object-cover"
                             alt={`${project.name} on a computer, tablet and phone`}
@@ -122,7 +122,7 @@ function ProjectDetail() {
                     {/* Left: Project Image (Desktop Only) */}
                     <div className="hidden lg:flex shrink-0 self-stretch">
                         <div className="w-56 xl:w-100 xl:h-81 rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] overflow-hidden flex items-center justify-center">
-                            <img loading="lazy"
+                            <img fetchPriority="high"
                                 src={project.projectDetailImage}
                                 className="w-full h-full object-cover rounded-2xl"
                                 alt={`${project.name} on a computer, tablet and phone`}

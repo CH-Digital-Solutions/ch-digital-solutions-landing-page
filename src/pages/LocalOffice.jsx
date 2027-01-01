@@ -148,7 +148,7 @@ export default function LocalOffice() {
               <p className={eyebrow}>What we build</p>
               <h2 className="mt-3 text-3xl sm:text-4xl">What we can build for you</h2>
               <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-[var(--text-secondary)]">
-                Websites start at ₹10,000. See the <Link to="/website-development-cost-mumbai" className="underline underline-offset-4">full price list</Link>.
+                Websites start at ₹10,000. See the <Link to="/website-development-cost-mumbai" className="underline underline-offset-4">full price list</Link> or read <Link to="/about" className="underline underline-offset-4">about our company</Link>.
               </p>
             </div>
             <ul className="border-t border-[var(--border-hover)]">

@@ -60,6 +60,8 @@ export default function WebsiteDevelopmentCostMumbai() {
         ['How much custom software costs in India', '/cost-of-custom-software-development-india'],
         ['How much an e-commerce website costs', '/blog/cost-of-ecommerce-app-development-mumbai'],
         ['Website development in Mumbai', '/website-development-company-mumbai'],
+        ['What every clinic website needs', '/blog/clinic-website-guide'],
+        ['How to build an e-commerce website, step by step', '/how-to-build-ecommerce-website'],
       ]}
     >
       <div className="note">
@@ -126,7 +128,7 @@ export default function WebsiteDevelopmentCostMumbai() {
       <h2>What changes the price</h2>
       <ul>
         <li><strong>Number of pages.</strong> A five-page business site costs less than one with a page for every service.</li>
-        <li><strong>Custom design or a clean standard layout.</strong> A fully custom design takes more time.</li>
+        <li><strong>Custom design or a clean standard layout.</strong> A fully custom design takes more time. Our guide on <Link to="/react-vs-wordpress-for-startups">React or WordPress</Link> explains which suits you.</li>
         <li><strong>Logins and dashboards.</strong> Once people sign in and see their own data, it's software rather than a website.</li>
         <li><strong>Payments and connections.</strong> Payment gateways, WhatsApp, SMS, shipping or accounting tools add setup and testing.</li>
         <li><strong>Content.</strong> Projects move faster when your text, photos and product details are ready.</li>

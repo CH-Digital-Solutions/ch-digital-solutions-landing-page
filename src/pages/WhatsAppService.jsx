@@ -3,6 +3,7 @@ import { MessageCircle, Bot, Users, Send, BarChart3, CheckCircle2, ArrowRight, Z
 import Navbar from '../components/home/Navbar'
 import Contact from '../components/home/Contact'
 import SEO from '../components/SEO'
+import { Link } from 'react-router-dom'
 
 const whatsappSchema = {
   "@context": "https://schema.org",
@@ -361,6 +362,9 @@ export default function WhatsAppService() {
                         <a href="https://outvia.in/" target="_blank" rel="noopener" className="inline-flex items-center gap-2 mt-5 text-sm font-semibold underline underline-offset-4 text-[var(--text-primary)]">
                             Visit outvia.in <ArrowRight className="w-4 h-4" />
                         </a>
+                        <p className="text-[var(--text-secondary)] text-sm sm:text-base font-light mt-5">
+                            New to this? Read <Link to="/blog/whatsapp-automation-for-small-business-india" className="font-medium underline underline-offset-4 text-[var(--text-primary)]">how WhatsApp automation works for small businesses</Link>. For phone calls, see our <Link to="/ai-calling-agent" className="font-medium underline underline-offset-4 text-[var(--text-primary)]">AI calling agent</Link>.
+                        </p>
                     </div>
                 </div>
 

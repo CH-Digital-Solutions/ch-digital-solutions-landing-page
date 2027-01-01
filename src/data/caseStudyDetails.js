@@ -112,13 +112,13 @@ export const caseStudyDetails = {
   },
   'chhota-school': {
     title: 'Chhota School: Preschool Website Case Study | CH Digital',
-    description: 'How a preschool and daycare got a website where parents read about each class, see campus photos and book a school visit. Built in 4 weeks.',
-    subtitle: 'A preschool and daycare website where parents can book a visit',
+    description: 'How a preschool and daycare in Surat got a website where parents read about each class, see campus photos and book a school visit. Built in 4 weeks.',
+    subtitle: 'A website for a preschool and daycare in Surat, where parents can book a visit',
     features: [
       ['Classes by age', 'Playgroup, Junior KG, Senior KG and Balvatika, each with the starting age and what children do.'],
       ['Book a School Visit', 'The button sits in the main menu, so parents do not have to call to ask for a time.'],
       ['Real campus photos', 'A gallery of classrooms, activities and events.'],
-      ['Both branches', 'Admission details for the two branches in one place.'],
+      ['Both branches', 'Admission details for the two Surat branches, Unn Gam and Bhanodra, in one place.'],
       ['Parent reviews', 'Parents describe the school in their own words.'],
     ],
     shots: ['home page with a Book a Visit button', 'about page with the school building', 'classes by age', 'photo gallery', 'admissions section', 'parent reviews'],

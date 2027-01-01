@@ -151,7 +151,8 @@ export default function CustomSoftwareDevelopmentMumbai() {
           <p className="mt-5 max-w-[66ch] text-[16px] leading-relaxed text-[var(--text-secondary)]">
             Four things change the price: how many modules you need, how many kinds of users log in, connections such as
             payments or WhatsApp, and how much old Excel data has to be cleaned and moved. Maintenance is quoted
-            separately. See the full <TextLink to="/website-development-cost-mumbai">pricing guide</TextLink>.
+            separately. See the full <TextLink to="/website-development-cost-mumbai">pricing guide</TextLink>, or read{" "}
+            <TextLink to="/cost-of-custom-software-development-india">what custom software costs in India</TextLink>.
           </p>
         </Section>
 
@@ -199,6 +200,7 @@ export default function CustomSoftwareDevelopmentMumbai() {
             Related: <TextLink to="/erp-software-development-mumbai">ERP software development</TextLink>,{" "}
             <TextLink to="/website-development-company-mumbai">website development</TextLink>,{" "}
             <TextLink to="/whatsapp-automation">WhatsApp automation</TextLink>,{" "}
+            <TextLink to="/blog/ultimate-guide-to-custom-software">our custom software guide</TextLink>,{" "}
             <TextLink to="/about">about us</TextLink> and <TextLink to="/terms">terms</TextLink>. Page checked on{" "}
             <time dateTime={UPDATED}>1 January 2027</time>.
           </p>

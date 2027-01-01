@@ -14,12 +14,12 @@ export const projects = [
         teamSize: '4 developers',
         screenshots: [
             '/workCover/BloomTale-overview.webp',
-            '/workCover/BloomTale-Landing.webp',
-            '/workCover/Bloomtale-product.webp',
+            '/workCover/BloomTale-Landing-1440.webp',
+            '/workCover/Bloomtale-product-1440.webp',
             '/workCover/BllomTale-Cart.webp',
             '/workCover/Bloomtale-Payment.webp',
             '/workCover/BloomTale-Order.webp',
-            '/workCover/BloomTale-Services.webp',
+            '/workCover/BloomTale-Services-1440.webp',
             '/workCover/BloomTale-Form.webp',
         ],
         intro: 'BloomTale is a modern e-commerce platform designed for a boutique flower and gifting business. The goal was to create a visually stunning online store that captures the elegance of the brand while providing customers with a seamless and enjoyable shopping experience from browsing to checkout.',
@@ -29,7 +29,7 @@ export const projects = [
             quote: 'CH Digital Solutions transformed our business. The website they built perfectly captures our brand and our customers love the shopping experience. Orders have increased significantly since launch.',
             author: 'BloomTale Team',
             role: 'Founder, BloomTale',
-            logo: '/workCover/Logos/bloomtale-logo.svg'
+            logo: '/clients/bloomtale.webp'
         }
     },
     {
@@ -63,7 +63,7 @@ export const projects = [
             quote: 'The STMS platform built by CH Digital Solutions has completely transformed how we manage our operations at Tamarind. It\'s intuitive, fast, and has saved us countless hours every week.',
             author: 'STMS Team',
             role: 'Founder, STMS',
-            logo: '/workCover/Logos/stms-logo.svg'
+            logo: '/clients/stms.webp'
         }
     },
     {
@@ -72,7 +72,7 @@ export const projects = [
         name: 'MindSeeds Tutorials',
         category: 'Custom Multi-Branch Institute System',
         shortDesc: 'A comprehensive educational ERP system built for coaching institutes to manage student attendance, staff, fee payments, and inquiry pipelines.',
-        coverImage: '/workCover/Mindseed.svg',
+        coverImage: '/workCover/mindseeds-cover.webp',
         projectDetailImage: '/Coverpage/Mindseeds Mockup.webp',
         link: 'https://mindsys.cloud/',
         hideLink: true,
@@ -93,7 +93,7 @@ export const projects = [
             quote: 'Having this system really made a huge difference for us. Managing our classes used to be a lot of work, but now keeping track of attendance, fees, and new admissions is just easy and saves us so much time.',
             author: 'Saif sir',
             role: 'Founder, MindSeeds Tutorials',
-            logo: '/workCover/Logos/mindseeds-logo.svg'
+            logo: '/clients/mindseeds-tutorials.webp'
         }
     },
     {
@@ -102,7 +102,7 @@ export const projects = [
         name: 'Dreamers Classes',
         category: 'Custom Institute Operations System',
         shortDesc: 'A unified coaching ERP built for Dreamers Classes to manage batch admissions, daily attendance, split-fee installments, teacher assignments, and video lectures.',
-        coverImage: '/workCover/Logos/dreamers-logo.svg',
+        coverImage: '/workCover/Logos/dreamers-logo.webp',
         projectDetailImage: '/Coverpage/Dreamers Classes Mockup.webp',
         link: 'https://dreamersclasses.in/',
         hideLink: true,
@@ -127,7 +127,7 @@ export const projects = [
             quote: 'The ERP platform developed by CH Digital Solutions has completely streamlined how our coaching institute operates. From tracking student fee dues to roll-call attendance and video lectures, everything is organized and easily manageable.',
             author: 'Dreamers Classes Team',
             role: 'Director, Dreamers Classes',
-            logo: '/workCover/Logos/dreamers-logo.svg'
+            logo: '/clients/dreamers-classes.webp'
         }
     },
     {
@@ -136,7 +136,7 @@ export const projects = [
         name: 'Muntazar Classes',
         category: 'Educational Institute Website',
         shortDesc: 'A dynamic, high-performance web platform for Govandi’s premier coaching institute, featuring course directories, board topper showcases, event galleries, and automated admission inquiries.',
-        coverImage: '/workCover/Logos/muntazar-logo.svg',
+        coverImage: '/workCover/Logos/muntazar-logo.webp',
         projectDetailImage: '/Coverpage/Muntazar Classes Mockup.webp',
         link: 'https://muntazarclasses.in/',
         hideLink: true,
@@ -159,7 +159,7 @@ export const projects = [
             quote: 'Our new website perfectly represents the legacy and standards of Muntazar Classes. Parents and students from across Govandi can now easily learn about our faculty, view topper achievements, and connect with us online.',
             author: 'Prof. Farman Raza Syed',
             role: 'Founder & Director, Muntazar Classes',
-            logo: '/workCover/Logos/muntazar-logo.svg'
+            logo: '/clients/muntazar.webp'
         }
     },
     {
@@ -168,7 +168,7 @@ export const projects = [
         name: 'Zevika',
         category: 'Inventory & Retail ERP',
         shortDesc: 'A specialized business management and billing system built for Zevika Premium Fragrance to manage batch production, retail sales, customer credit ledgers (Udhaar), and vendor procurement.',
-        coverImage: '/workCover/Logos/zevika-logo.svg',
+        coverImage: '/workCover/Logos/zevika-logo.webp',
         projectDetailImage: '/Coverpage/Zevika Mockup.webp',
         link: 'https://zevika.in/',
         hideLink: true,
@@ -192,7 +192,7 @@ export const projects = [
             quote: 'The software CH Digital Solutions built for Zevika revolutionized our daily operations. We can generate tax invoices in seconds, monitor our batch compound margins, and follow up on customer udhaar effortlessly.',
             author: 'Hammad Waris',
             role: 'Founder, Zevika Fragrances',
-            logo: '/workCover/Logos/zevika-logo.svg'
+            logo: '/clients/zevika.webp'
         }
     },
     {
@@ -201,9 +201,9 @@ export const projects = [
         name: 'Chhota School',
         category: 'Preschool & Daycare Website',
         shortDesc: 'A vibrant, child-friendly web portal designed for Chhota School to showcase playgroup curriculums, campus facilities, photo galleries, and facilitate parent school visit scheduling.',
-        coverImage: '/workCover/Logos/chhota-school-logo.svg',
+        coverImage: '/workCover/Logos/chhota-school-logo.webp',
         projectDetailImage: '/Coverpage/Chhota School Mockup.webp',
-        link: 'https://chhotaschool.com/',
+        link: 'https://www.chhotaschool.in/',
         hideLink: true,
         techStack: ['React.js', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Express.js'],
         clientName: 'Chhota School (Decent Classes)',
@@ -217,14 +217,14 @@ export const projects = [
             '/workCover/ChhotaSchool/facilities.webp',
             '/workCover/ChhotaSchool/admissions.webp'
         ],
-        intro: 'Chhota School is a delightful, accessible web platform built for Chhota School preschool and daycare. Designed to communicate warmth, creativity, and foundational play-based learning, the portal gives parents complete visibility into early education programs, campus safety, and daily student activities.',
+        intro: 'Chhota School is a delightful, accessible website built for Chhota School, a preschool and daycare with two branches in Surat, Gujarat. Designed to communicate warmth, creativity, and foundational play-based learning, the portal gives parents complete visibility into early education programs, campus safety, and daily student activities.',
         problem: 'Chhota School wanted to modernize their parent outreach and admissions pipeline. Parents had limited visibility into classroom environments, curriculum structure for Playgroup, Nursery, Jr. KG, and Sr. KG, and required phone calls or physical visits simply to ask for preliminary details.',
         solution: 'We built a cheerful, highly engaging responsive website featuring age-specific program guides, a real-life campus photo gallery of joyful student activities, clear facility safety credentials, and an effortless "Book a School Visit" workflow that allows parents to easily schedule campus walkthroughs.',
         testimonial: {
             quote: 'Parents love the new website! It is colorful, warm, and gives them complete confidence when enrolling their toddlers. The visit booking system has helped us welcome many new families this term.',
             author: 'Chhota School Team',
             role: 'Director, Chhota School',
-            logo: '/workCover/Logos/chhota-school-logo.svg'
+            logo: '/clients/chhota-school-logo.webp'
         }
     },
     {
@@ -233,7 +233,7 @@ export const projects = [
         name: 'Zevika E-Commerce',
         category: 'E-Commerce',
         shortDesc: 'A luxury fragrance e-commerce platform built for Zevika Fragrances featuring passwordless WhatsApp OTP login, smart cart & coupon flows, Razorpay checkout, and a refined shopping experience.',
-        coverImage: '/workCover/Logos/zevika-logo.svg',
+        coverImage: '/workCover/Logos/zevika-logo.webp',
         projectDetailImage: '/Coverpage/Zevika Ecommerce Mockup.webp',
         link: 'https://zevika.in/',
         techStack: ['React.js', 'Tailwind CSS', 'Node.js', 'MongoDB', 'Express.js', 'Razorpay'],
@@ -258,7 +258,7 @@ export const projects = [
             quote: 'Absolutely loved the work! The website turned out even better than expected. The design is clean, modern, and professional, with smooth navigation and a great user experience. The team understood my requirements perfectly and paid attention to every little detail. Their professionalism, creativity, and dedication really made a difference. It was a pleasure working with them, and I\'m genuinely happy with the final result. Highly recommended to anyone looking for quality website development!',
             author: 'Hammad Warsi',
             role: 'Founder, Zevika Fragrances',
-            logo: '/workCover/Logos/zevika-logo.svg'
+            logo: '/clients/zevika.webp'
         }
     },
     {
@@ -267,7 +267,7 @@ export const projects = [
         name: 'Glamique by ST',
         category: 'Service Booking Website',
         shortDesc: 'An elegant service-booking website for Mumbai’s at-home beauty and aesthetic care brand, featuring treatment directories, add-on service options, instant search, and in-home appointment booking.',
-        coverImage: '/workCover/Logos/glamique-logo.svg',
+        coverImage: '/workCover/Logos/glamique-logo.webp',
         projectDetailImage: '/Coverpage/Glamique Mockup.webp',
         link: 'https://glamiquebyst.com/',
         techStack: ['React.js', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Express.js'],
@@ -290,7 +290,7 @@ export const projects = [
             quote: 'Excellent work, Team. I sincerely appreciate your dedication, professionalism, and collaborative efforts. Your commitment to delivering quality results is truly valued. Keep up the great work.',
             author: 'Glamique by ST Team',
             role: 'Founder, Glamique by ST',
-            logo: '/workCover/Logos/glamique-logo.svg'
+            logo: '/clients/glamique-by-st.webp'
         }
     }
 ]

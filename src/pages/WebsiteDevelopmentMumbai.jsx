@@ -100,7 +100,7 @@ const FAQS = [
   ['Do you do web design as well as web development?', 'Yes. We are a web design and web development company in Mumbai. We plan the pages, design the screens and write the code ourselves, so you do not need a separate web designer and developer.'],
   ['Can you redesign my old website?', 'Yes. Send us the link on WhatsApp. We will tell you what is worth keeping, what should change and what it will cost.'],
   ['What do you need from me to start?', 'Your logo, photos of your work or shop, a list of your services with prices if you show them, and your contact details. If some of it is missing, tell us and we will plan around it.'],
-  ['Do you work outside South Mumbai?', 'Yes. Our office is in Agripada, near Mumbai Central and Byculla, and we work with businesses across Mumbai, the rest of Maharashtra and India over calls and WhatsApp.'],
+  ['Do you work outside South Mumbai?', 'Yes. Our office is in Agripada, near Mumbai Central and Byculla, and we work with businesses across Mumbai, the rest of Maharashtra and India over calls and WhatsApp. For example, we built the website of Chhota School, a preschool in Surat.'],
   ['What happens if something breaks after launch?', 'For 30 days after launch we fix bugs in our work free. After that you can take a maintenance plan, which is quoted separately, or call us when you need a change.'],
 ]
 
@@ -179,7 +179,10 @@ export default function WebsiteDevelopmentMumbai() {
             Read more about websites for <TextLink to="/website-for-coaching-classes">coaching classes</TextLink>,{' '}
             <TextLink to="/school-website-development">schools</TextLink>,{' '}
             <TextLink to="/salon-booking-website-development">salons</TextLink> and{' '}
-            <TextLink to="/ecommerce-website-development-mumbai">ecommerce websites</TextLink>. Prices checked on{' '}
+            <TextLink to="/ecommerce-website-development-mumbai">ecommerce websites</TextLink>, or our guides on{' '}
+            <TextLink to="/blog/clinic-website-guide">what a clinic website needs</TextLink> and{' '}
+            <TextLink to="/react-vs-wordpress-for-startups">choosing React or WordPress</TextLink>. You can also read{' '}
+            <TextLink to="/about">about our company</TextLink>. Prices checked on{' '}
             <time dateTime={UPDATED}>1 January 2027</time>.
           </p>
         </Section>

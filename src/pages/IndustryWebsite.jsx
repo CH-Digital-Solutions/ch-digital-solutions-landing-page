@@ -63,7 +63,7 @@ const INDUSTRY_PAGES = {
     ],
     proof: ['chhota-school'],
     proofHeading: 'School website we built',
-    proofIntro: 'Chhota School, a preschool and daycare: age-wise programme guides, a campus gallery and a "Book a School Visit" flow that brought in new families.',
+    proofIntro: 'Chhota School, a preschool and daycare in Surat: age-wise programme guides, a campus gallery and a "Book a School Visit" flow that brought in new families.',
     bridge: null,
     faqs: [
       ['How much does a school website cost?', 'A standard school or preschool website costs ₹10,000 – ₹15,000 with us. Bigger sites with many sections or integrations are quoted on requirements. Maintenance is charged separately.'],
@@ -204,6 +204,7 @@ const INDUSTRY_PAGES = {
     related: [
       ['Website development company in Mumbai', '/website-development-company-mumbai'],
       ['WhatsApp automation', '/whatsapp-automation'],
+      ['What small businesses automate on WhatsApp', '/blog/whatsapp-automation-for-small-business-india'],
       ['Website prices in Mumbai', '/website-development-cost-mumbai'],
     ],
     cta: { heading: 'Get a quote for your booking website', text: 'Tell us about your salon or service and we will reply with a fixed price and timeline.' },
